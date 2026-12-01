@@ -798,10 +798,13 @@
       document.body.prepend(bar);
     }
     let ticking = false;
+    let cachedTotal = 0;
     const updateProgress = () => {
       ticking = false;
-      const scrollTotal = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = scrollTotal > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollTotal)) : 0;
+      if (!cachedTotal) {
+        cachedTotal = document.documentElement.scrollHeight - window.innerHeight;
+      }
+      const ratio = cachedTotal > 0 ? Math.min(1, Math.max(0, window.scrollY / cachedTotal)) : 0;
       bar.style.transform = `scaleX(${ratio})`;
     };
     const scheduleUpdate = () => {
@@ -811,7 +814,7 @@
       }
     };
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    scheduleUpdate();
+    window.addEventListener("resize", () => { cachedTotal = 0; }, { passive: true });
   }
 
   function initBackToTop() {

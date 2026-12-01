@@ -19,8 +19,8 @@
   <link rel="preload" as="image" href="logo.png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></noscript>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Pacifico&family=Outfit:wght@300;400;600;700;800;900&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Pacifico&family=Outfit:wght@300;400;600;700;800;900&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet"></noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Pacifico&family=Outfit:wght@300;400;600;700;800;900&family=Fira+Code:wght@400;600&display=optional" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Pacifico&family=Outfit:wght@300;400;600;700;800;900&family=Fira+Code:wght@400;600&display=optional" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="site-polish.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="site-polish.css"></noscript>
   <style>
@@ -56,7 +56,7 @@
     h1, h2, h3, h4, h5, h6 { font-weight: 700; line-height: 1.2; margin-bottom: 1rem; }
     img, video, iframe, canvas, svg { max-width: 100% !important; height: auto; }
     [data-cl-lang]:not(.cl-active-lang) { display: none !important; }
-    .fa-solid, .fa-brands { display: inline-block; min-width: 1em; text-align: center; }
+    .fa-solid, .fa-brands { display: inline-block; min-width: 1em; min-height: 1em; line-height: 1; text-align: center; vertical-align: middle; }
 
     /* Critical Header & UI Styles (matches site-polish.css to prevent CLS) */
     .cl-site-header { position: fixed !important; top: 0 !important; left: 0 !important; right: 0 !important; z-index: 1000 !important; height: 88px !important; background: var(--cl-surface-glass) !important; backdrop-filter: blur(12px) !important; -webkit-backdrop-filter: blur(12px) !important; border-bottom: 1px solid var(--cl-line) !important; transition: var(--cl-transition); }
@@ -101,7 +101,7 @@
     @media (max-width: 480px) { .cl-site-header { height: 76px !important; } .cl-brand img { height: 38px !important; width: 38px !important; } .cl-brand span { font-size: 1.15rem !important; } .cl-lang-btn { padding: 6px 8px !important; font-size: 0.78rem !important; } .theme-toggle, .cl-mobile-menu-btn { width: 38px !important; height: 38px !important; } }
 
     /* Splash Screen */
-    #splash { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #020617 !important; z-index: 10000; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.14s ease-out, visibility 0.14s; }
+    #splash { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #020617 !important; z-index: 10000; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.14s ease-out; }
     .splash-logo { width: 120px !important; height: 120px !important; border-radius: 50% !important; object-fit: cover !important; border: none !important; box-shadow: none !important; background: transparent !important; padding: 0 !important; animation: splash-pulse 1.5s infinite ease-in-out; }
     .splash-loader { width: 200px; height: 3px; background: rgba(255,255,255,0.1); border-radius: 10px; margin-top: 30px; overflow: hidden; position: relative; }
     .splash-loader::after { content: ''; position: absolute; inset: 0; width: 100%; height: 100%; background: #38bdf8; will-change: transform; animation: loading 1.2s infinite ease-in-out; }
