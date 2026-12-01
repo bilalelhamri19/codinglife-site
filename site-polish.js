@@ -7,10 +7,10 @@
     adsensePublisherId: "", // e.g. "ca-pub-xxxxxxxxxxxxxxxx" after AdSense approval
     adsenseAdSlot: "",
     socialLinks: [
-      { href: "https://www.facebook.com/profile.php?id=100087855939787", icon: "fab fa-facebook-f" },
-      { href: "https://www.instagram.com/codinglife_1?igsh=eXU4ZHZ4MWY5dXR6", icon: "fab fa-instagram" },
-      { href: "https://youtube.com/@codinglife-d2l1g?si=MyyMZK9QRau3E9jk", icon: "fab fa-youtube" },
-      { href: "https://www.linkedin.com/in/coding-life-965996397?utm_source=share_via&utm_content=profile&utm_medium=member_android", icon: "fab fa-linkedin-in" }
+      { href: "https://www.facebook.com/profile.php?id=100087855939787", icon: "fab fa-facebook-f", label: "Coding Life on Facebook" },
+      { href: "https://www.instagram.com/codinglife_1?igsh=eXU4ZHZ4MWY5dXR6", icon: "fab fa-instagram", label: "Coding Life on Instagram" },
+      { href: "https://youtube.com/@codinglife-d2l1g?si=MyyMZK9QRau3E9jk", icon: "fab fa-youtube", label: "Coding Life on YouTube" },
+      { href: "https://www.linkedin.com/in/coding-life-965996397?utm_source=share_via&utm_content=profile&utm_medium=member_android", icon: "fab fa-linkedin-in", label: "Coding Life on LinkedIn" }
     ]
   };
 
@@ -318,7 +318,7 @@
     return `
       <div class="cl-header-inner">
         <a href="index.html" class="cl-brand">
-          <img src="${CONFIG.logoPath}" alt="Logo">
+          <img src="${CONFIG.logoPath}" alt="Coding Life Logo" width="44" height="44" decoding="async">
           <span>${CONFIG.brandName}</span>
         </a>
         <nav class="cl-nav">
@@ -392,7 +392,7 @@
     drawer.innerHTML = `
       <div class="cl-mobile-drawer-header">
         <a href="index.html" class="cl-brand" style="font-size:1.4rem;">
-          <img src="${CONFIG.logoPath}" alt="Logo" style="height:40px; width:40px; border-radius:50%; object-fit:cover;">
+          <img src="${CONFIG.logoPath}" alt="Coding Life Logo" width="40" height="40" decoding="async" style="height:40px; width:40px; border-radius:50%; object-fit:cover;">
           <span>${CONFIG.brandName}</span>
         </a>
         <button class="cl-mobile-drawer-close" id="clMobileDrawerClose" aria-label="Close menu">&times;</button>
@@ -532,11 +532,11 @@
           <span class="footer-brand">${CONFIG.brandName}</span>
           <p>${tr.tagline}</p>
           <div class="social-links" style="margin-top: 24px;">
-            ${CONFIG.socialLinks.map(s => `<a href="${s.href}"><i class="${s.icon}"></i></a>`).join('')}
+            ${CONFIG.socialLinks.map(s => `<a href="${s.href}" aria-label="${s.label}" title="${s.label}" target="_blank" rel="noopener noreferrer"><i class="${s.icon}" aria-hidden="true"></i></a>`).join('')}
           </div>
         </div>
         <div class="footer-links">
-          <h4>${tr.platform}</h4>
+          <h2>${tr.platform}</h2>
           <a href="index.html">${tr.home}</a>
           <a href="dorous-albarmaja.html">${tr.allCourses}</a>
           <a href="quiz.html">${tr.quiz}</a>
@@ -545,7 +545,7 @@
           <a href="blog.html">${tr.blog}</a>
         </div>
         <div class="footer-links">
-          <h4>${tr.support}</h4>
+          <h2>${tr.support}</h2>
           <a href="contact.html">${tr.contactUs}</a>
           <a href="about.html">${tr.about}</a>
           <a href="privacy.html">${tr.privacy}</a>
@@ -797,13 +797,21 @@
       bar.id = "cl-scroll-progress";
       document.body.prepend(bar);
     }
+    let ticking = false;
     const updateProgress = () => {
+      ticking = false;
       const scrollTotal = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = scrollTotal > 0 ? (window.scrollY / scrollTotal) * 100 : 0;
-      bar.style.width = Math.min(100, Math.max(0, progress)) + "%";
+      const ratio = scrollTotal > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollTotal)) : 0;
+      bar.style.transform = `scaleX(${ratio})`;
     };
-    window.addEventListener("scroll", updateProgress, { passive: true });
-    updateProgress();
+    const scheduleUpdate = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateProgress);
+      }
+    };
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    scheduleUpdate();
   }
 
   function initBackToTop() {
