@@ -21,30 +21,8 @@
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></noscript>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Pacifico&family=Outfit:wght@300;400;600;700;800;900&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Pacifico&family=Outfit:wght@300;400;600;700;800;900&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="site-polish.css" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="site-polish.css"></noscript>
+  <link rel="stylesheet" href="site-polish.css">
   <style>
-    :root { --cl-bg: #f8fafc; --cl-surface: #ffffff; --cl-surface-glass: rgba(255, 255, 255, 0.88); --cl-ink: #0f172a; --cl-text: #0f172a; --cl-muted: #64748b; --cl-line: #e2e8f0; --cl-brand: #0284c7; --cl-brand-dark: #0369a1; --cl-brand-soft: rgba(2, 132, 199, 0.1); --cl-radius: 12px; --cl-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
-    [data-theme="dark"] { --cl-bg: #020617; --cl-surface: #0f172a; --cl-surface-glass: rgba(15, 23, 42, 0.88); --cl-ink: #f8fafc; --cl-text: #f8fafc; --cl-muted: #94a3b8; --cl-line: #1e293b; --cl-brand: #38bdf8; --cl-brand-dark: #0284c7; --cl-brand-soft: rgba(56, 189, 248, 0.14); }
-    [data-cl-lang]:not(.cl-active-lang) { display: none !important; }
-    a, a *, span, div { text-decoration: none !important; border-bottom: none !important; }
-    .cl-site-header { position: fixed !important; top: 0 !important; left: 0 !important; right: 0 !important; z-index: 1000 !important; height: 88px !important; background: var(--cl-surface-glass) !important; backdrop-filter: blur(12px) !important; -webkit-backdrop-filter: blur(12px) !important; border-bottom: 1px solid var(--cl-line) !important; }
-    .cl-header-inner { max-width: 1200px; height: 100%; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; }
-    .cl-brand { display: flex; align-items: center; gap: 12px; text-decoration: none !important; }
-    .cl-brand img { height: 44px; width: 44px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(56, 189, 248, 0.4); }
-    [data-theme="dark"] .cl-brand img { border: 2px solid #38bdf8; box-shadow: 0 0 14px rgba(56, 189, 248, 0.45); }
-    .cl-brand span { display: inline-block !important; font-family: "Outfit", "Outfit Fallback", "Cairo", sans-serif; font-size: 1.4rem; font-weight: 800; color: var(--cl-ink) !important; letter-spacing: -0.5px; }
-    .cl-nav { display: flex !important; gap: 8px !important; align-items: center; }
-    .cl-nav a { padding: 10px 16px !important; border-radius: var(--cl-radius) !important; font-weight: 600 !important; font-size: 0.95rem !important; color: var(--cl-muted) !important; display: flex; align-items: center; gap: 8px; }
-    .cl-lang-switcher { position: relative; }
-    .cl-lang-btn { background: var(--cl-brand-soft); border: none; color: var(--cl-brand); padding: 8px 16px; border-radius: var(--cl-radius); cursor: pointer; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 0.9rem; }
-    .theme-toggle { background: var(--cl-brand-soft); border: none; color: var(--cl-brand); width: 40px; height: 40px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-    .cl-mobile-menu-btn { display: none; background: var(--cl-brand-soft); border: 1px solid var(--cl-line); color: var(--cl-brand); width: 42px; height: 42px; border-radius: var(--cl-radius); align-items: center; justify-content: center; font-size: 1.2rem; cursor: pointer; }
-    #cl-scroll-progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; transform: scaleX(0); transform-origin: left center; will-change: transform; background: linear-gradient(90deg, var(--cl-brand), #38bdf8, #a855f7); z-index: 10001; }
-    .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
-    .reveal.active { opacity: 1; transform: translateY(0); }
-    @media (max-width: 900px) { .cl-nav { display: none !important; } .cl-mobile-menu-btn { display: flex !important; } .cl-header-inner { padding: 0 16px !important; } .cl-brand span { font-size: 1.25rem !important; } }
-    @media (max-width: 480px) { .cl-site-header { height: 76px !important; } .cl-brand img { height: 38px !important; width: 38px !important; } .cl-brand span { font-size: 1.15rem !important; } .cl-lang-btn { padding: 6px 8px !important; font-size: 0.78rem !important; } .theme-toggle, .cl-mobile-menu-btn { width: 38px !important; height: 38px !important; } }
     @font-face {
       font-family: 'Outfit Fallback';
       src: local('Segoe UI'), local('Roboto'), local('Arial');
@@ -53,7 +31,7 @@
       line-gap-override: 0%;
       size-adjust: 99%;
     }
-    body { font-family: 'Outfit', 'Outfit Fallback', 'Cairo', sans-serif !important; overflow-x: hidden; margin: 0; padding: 0; background: var(--cl-bg); color: var(--cl-ink); }
+    body { font-family: 'Outfit', 'Outfit Fallback', 'Cairo', sans-serif !important; overflow-x: hidden; margin: 0; padding: 0; background: #020617; }
     .fa-solid, .fa-brands { display: inline-block; min-width: 1em; text-align: center; }
 
     /* Splash Screen */
@@ -378,9 +356,9 @@
       })();
     </script>
     <div class="hero-content">
-      <div class="reveal">
+      <div>
         <!-- English Hero -->
-        <div data-cl-lang="en">
+        <div data-cl-lang="en" class="cl-active-lang">
           <span class="hero-tag"><i class="fa-solid fa-bolt"></i> Elite Developer Ecosystem</span>
           <h1>Code Your Future With <span style="color: #38bdf8;">Excellence</span></h1>
           <p>Your premier roadmap for modern full-stack engineering, interactive tooling, and developer wellness. Master practical skills at your own pace.</p>
@@ -415,7 +393,7 @@
       </div>
 
       <!-- Interactive Code Preview -->
-      <div class="hero-visual reveal">
+      <div class="hero-visual">
         <div class="visual-card">
           <div class="editor-tabs">
             <div class="window-dots">
