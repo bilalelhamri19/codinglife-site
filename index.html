@@ -16,12 +16,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-  <link rel="preload" as="image" href="logo.png" fetchpriority="high">
+  <link rel="preload" as="image" href="logo.png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></noscript>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Pacifico&family=Outfit:wght@300;400;600;700;800;900&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Pacifico&family=Outfit:wght@300;400;600;700;800;900&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="site-polish.css">
+  <link rel="stylesheet" href="site-polish.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="site-polish.css"></noscript>
   <style>
     @font-face {
       font-family: 'Outfit Fallback';
@@ -31,11 +32,76 @@
       line-gap-override: 0%;
       size-adjust: 99%;
     }
-    body { font-family: 'Outfit', 'Outfit Fallback', 'Cairo', sans-serif !important; overflow-x: hidden; margin: 0; padding: 0; background: #020617; }
+    :root {
+      --cl-bg: #f8fafc; --cl-surface: #ffffff; --cl-surface-glass: rgba(255, 255, 255, 0.88);
+      --cl-ink: #0f172a; --cl-text: #0f172a; --cl-muted: #64748b; --cl-line: #e2e8f0;
+      --cl-brand: #0284c7; --cl-brand-dark: #0369a1; --cl-brand-soft: rgba(2, 132, 199, 0.1);
+      --cl-accent: #f59e0b; --cl-accent-soft: #fffbeb; --cl-success: #10b981; --cl-error: #ef4444;
+      --cl-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --cl-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --cl-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+      --cl-shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+      --cl-radius: 12px; --cl-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    [data-theme="dark"] {
+      --cl-bg: #020617; --cl-surface: #0f172a; --cl-surface-glass: rgba(15, 23, 42, 0.88);
+      --cl-ink: #f8fafc; --cl-text: #f8fafc; --cl-muted: #94a3b8; --cl-line: #1e293b;
+      --cl-brand: #38bdf8; --cl-brand-dark: #0284c7; --cl-brand-soft: rgba(56, 189, 248, 0.14);
+      --cl-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4); --cl-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.5);
+    }
+    *, *::before, *::after { box-sizing: border-box !important; }
+    a, a *, span, div { text-decoration: none !important; border-bottom: none !important; }
+    html { scroll-behavior: smooth; font-size: 16px; overflow-x: hidden !important; width: 100% !important; max-width: 100vw !important; }
+    body { background: var(--cl-bg) !important; color: var(--cl-ink) !important; font-family: 'Outfit', 'Outfit Fallback', 'Cairo', system-ui, -apple-system, sans-serif !important; line-height: 1.7; overflow-x: hidden !important; width: 100% !important; max-width: 100vw !important; margin: 0; padding: 0; }
+    h1, h2, h3, h4, h5, h6 { font-weight: 700; line-height: 1.2; margin-bottom: 1rem; }
+    img, video, iframe, canvas, svg { max-width: 100% !important; height: auto; }
+    [data-cl-lang]:not(.cl-active-lang) { display: none !important; }
     .fa-solid, .fa-brands { display: inline-block; min-width: 1em; text-align: center; }
 
+    /* Critical Header & UI Styles (matches site-polish.css to prevent CLS) */
+    .cl-site-header { position: fixed !important; top: 0 !important; left: 0 !important; right: 0 !important; z-index: 1000 !important; height: 88px !important; background: var(--cl-surface-glass) !important; backdrop-filter: blur(12px) !important; -webkit-backdrop-filter: blur(12px) !important; border-bottom: 1px solid var(--cl-line) !important; transition: var(--cl-transition); }
+    .cl-header-inner { max-width: 1200px; height: 100%; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; }
+    .cl-brand { display: flex; align-items: center; gap: 12px; text-decoration: none !important; }
+    .cl-brand img { height: 44px; width: 44px; border-radius: 50%; object-fit: cover; }
+    .cl-brand-logo, .splash-logo, a.cl-brand img, .cl-site-header img { border: none !important; outline: none !important; box-shadow: none !important; }
+    .cl-brand span { display: inline-block !important; font-family: "Outfit", "Cairo", sans-serif; font-size: 1.4rem; font-weight: 800; color: var(--cl-ink) !important; letter-spacing: -0.5px; }
+    .cl-nav { display: flex !important; gap: 8px !important; align-items: center; }
+    .cl-nav a { padding: 10px 16px !important; border-radius: var(--cl-radius) !important; font-weight: 600 !important; font-size: 0.95rem !important; color: var(--cl-muted) !important; display: flex; align-items: center; gap: 8px; }
+    .cl-nav a.active { background: #0f172a !important; color: #38bdf8 !important; border: 1px solid rgba(56, 189, 248, 0.25) !important; }
+    :root:not([data-theme="dark"]) .cl-nav a.active, [data-theme="light"] .cl-nav a.active { background: rgba(2, 132, 199, 0.12) !important; color: #0284c7 !important; border: 1px solid rgba(2, 132, 199, 0.25) !important; }
+    .cl-lang-switcher { position: relative; }
+    .cl-lang-btn { background: var(--cl-brand-soft); border: none; color: var(--cl-brand); padding: 8px 16px; border-radius: var(--cl-radius); cursor: pointer; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 0.9rem; }
+    .cl-lang-dropdown { position: absolute; top: calc(100% + 12px); right: 0; background: var(--cl-surface); border: 1px solid var(--cl-line); border-radius: var(--cl-radius); box-shadow: var(--cl-shadow-lg); width: 160px; display: none; flex-direction: column; overflow: hidden; z-index: 1001; }
+    .cl-lang-dropdown.open { display: flex; }
+    [dir="rtl"] .cl-lang-dropdown { right: auto; left: 0; }
+    .theme-toggle { background: var(--cl-brand-soft); border: none; color: var(--cl-brand); width: 40px; height: 40px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .cl-mobile-menu-btn { display: none; background: var(--cl-brand-soft); border: 1px solid var(--cl-line); color: var(--cl-brand); width: 42px; height: 42px; border-radius: var(--cl-radius); align-items: center; justify-content: center; font-size: 1.2rem; cursor: pointer; }
+    #cl-scroll-progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; transform: scaleX(0); transform-origin: left center; will-change: transform; background: linear-gradient(90deg, var(--cl-brand), #38bdf8, #a855f7); z-index: 10001; }
+    [dir="rtl"] #cl-scroll-progress { transform-origin: right center; }
+    .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+    .cl-cookie-banner { position: fixed; bottom: 24px; left: 24px; max-width: 520px; background: var(--cl-surface); border: 1px solid var(--cl-line); box-shadow: 0 20px 40px rgba(0,0,0,0.4); border-radius: 18px; padding: 24px; z-index: 10005; display: flex; flex-direction: column; gap: 16px; }
+    body.rtl .cl-cookie-banner { left: auto; right: 24px; }
+    .cl-cookie-banner-title { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--cl-ink); font-size: 1.05rem; }
+    .cl-cookie-banner p { margin: 0; font-size: 0.9rem; line-height: 1.6; color: var(--cl-muted); }
+    .cl-cookie-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+    .cl-cookie-btn { padding: 8px 18px; border-radius: 10px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+    .cl-cookie-accept { background: #0f172a; color: #ffffff; border: 1px solid rgba(56, 189, 248, 0.4); }
+    .cl-cookie-decline { background: transparent; color: var(--cl-muted); border: 1px solid var(--cl-line); }
+    .cl-mobile-overlay { position: fixed; inset: 0; background: rgba(2,6,23,0.7); z-index: 2000; opacity: 0; pointer-events: none; }
+    .cl-mobile-drawer { position: fixed; top: 0; bottom: 0; right: 0; width: min(320px, 85vw); background: var(--cl-surface); border-left: 1px solid var(--cl-line); z-index: 2001; transform: translateX(100%); display: flex; flex-direction: column; padding: 24px; }
+    body.rtl .cl-mobile-drawer { right: auto; left: 0; border-left: none; border-right: 1px solid var(--cl-line); transform: translateX(-100%); }
+    .cl-daily-tip-banner { background: linear-gradient(135deg, rgba(15,23,42,0.95), rgba(30,41,59,0.95)); border: 1px solid rgba(56,189,248,0.3); border-radius: 18px; padding: 16px 24px; margin: 24px auto; max-width: 1200px; display: flex; align-items: center; gap: 16px; }
+    .cl-tip-badge { background: var(--cl-brand); color: #ffffff; padding: 6px 14px; border-radius: 8px; font-size: 0.8rem; font-weight: 800; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .cl-tip-text { font-size: 0.95rem; color: #f1f5f9; flex: 1; line-height: 1.6; }
+    .pillar-card { background: var(--cl-surface) !important; border: 1px solid var(--cl-line) !important; color: var(--cl-ink) !important; }
+    .tech-symbol { background: var(--cl-surface) !important; border: 1px solid var(--cl-line) !important; border-radius: 16px !important; }
+    @media (max-width: 900px) { .cl-header-inner { padding: 0 16px !important; } .cl-brand span { font-size: 1.25rem !important; } .cl-nav { display: none !important; } .cl-mobile-menu-btn { display: flex !important; } }
+    @media (max-width: 768px) { .cl-cookie-banner { left: 12px !important; right: 12px !important; bottom: 12px !important; max-width: none !important; width: auto !important; padding: 18px !important; } .cl-daily-tip-banner { margin: 16px 12px !important; padding: 14px 16px !important; flex-direction: column !important; align-items: flex-start !important; } }
+    @media (max-width: 480px) { .cl-site-header { height: 76px !important; } .cl-brand img { height: 38px !important; width: 38px !important; } .cl-brand span { font-size: 1.15rem !important; } .cl-lang-btn { padding: 6px 8px !important; font-size: 0.78rem !important; } .theme-toggle, .cl-mobile-menu-btn { width: 38px !important; height: 38px !important; } }
+
     /* Splash Screen */
-    #splash { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #020617 !important; z-index: 10000; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.12s ease-out, visibility 0.12s; }
+    #splash { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #020617 !important; z-index: 10000; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.14s ease-out, visibility 0.14s; }
     .splash-logo { width: 120px !important; height: 120px !important; border-radius: 50% !important; object-fit: cover !important; border: none !important; box-shadow: none !important; background: transparent !important; padding: 0 !important; animation: splash-pulse 1.5s infinite ease-in-out; }
     .splash-loader { width: 200px; height: 3px; background: rgba(255,255,255,0.1); border-radius: 10px; margin-top: 30px; overflow: hidden; position: relative; }
     .splash-loader::after { content: ''; position: absolute; inset: 0; width: 100%; height: 100%; background: #38bdf8; will-change: transform; animation: loading 1.2s infinite ease-in-out; }
@@ -325,10 +391,32 @@
 
   <!-- Splash Screen -->
   <div id="splash">
-    <img src="logo.png" alt="Coding Life Logo" width="120" height="120" fetchpriority="high" decoding="async" class="splash-logo">
+    <img src="logo.png" alt="Coding Life Logo" width="120" height="120" decoding="async" class="splash-logo">
     <p style="color: white; font-family: 'Pacifico', cursive; font-size: 2rem; margin-top: 20px; margin-bottom: 0; font-weight: normal;">Coding Life</p>
     <div class="splash-loader"></div>
   </div>
+  <script>
+    (function () {
+      var s = document.getElementById('splash');
+      if (!s) return;
+      try {
+        if (localStorage.getItem('splashShown')) { s.style.display = 'none'; return; }
+      } catch (e) {}
+      var done = false;
+      function hideSplashEarly() {
+        if (done) return;
+        done = true;
+        s.style.opacity = '0';
+        s.style.visibility = 'hidden';
+        setTimeout(function () {
+          s.style.display = 'none';
+          try { localStorage.setItem('splashShown', 'true'); } catch (e) {}
+        }, 150);
+      }
+      requestAnimationFrame(function () { setTimeout(hideSplashEarly, 40); });
+      setTimeout(hideSplashEarly, 400);
+    })();
+  </script>
 
   <!-- Hero Section -->
   <div class="hero-premium">
@@ -349,11 +437,17 @@
           var p = v.play();
           if (p && p.catch) p.catch(function () {});
         }
-        window.addEventListener("load", function () {
-          setTimeout(function () {
+        var vTimer = null;
+        function scheduleHeroVideo() {
+          if (vTimer) return;
+          vTimer = setTimeout(function () {
             if ("requestIdleCallback" in window) { requestIdleCallback(loadHero, { timeout: 2000 }); }
             else { loadHero(); }
-          }, 2200);
+          }, 5500);
+        }
+        window.addEventListener("load", scheduleHeroVideo, { once: true });
+        ["pointerdown", "keydown", "scroll"].forEach(function (ev) {
+          window.addEventListener(ev, loadHero, { once: true, passive: true });
         });
       })();
     </script>
@@ -721,30 +815,6 @@
 
   <script src="site-polish.js" defer></script>
   <script>
-    // Splash screen handler
-    (function() {
-      const splash = document.getElementById('splash');
-      if (!splash) return;
-      if (localStorage.getItem('splashShown')) { splash.style.display = 'none'; return; }
-      let done = false;
-      function hideSplash() {
-        if (done) return;
-        done = true;
-        splash.style.opacity = '0';
-        splash.style.visibility = 'hidden';
-        setTimeout(() => {
-          splash.style.display = 'none';
-          try { localStorage.setItem('splashShown', 'true'); } catch (e) {}
-        }, 130);
-      }
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', () => setTimeout(hideSplash, 20));
-      } else {
-        setTimeout(hideSplash, 20);
-      }
-      setTimeout(hideSplash, 700);
-    })();
-
     // Interactive Code Tabs
     const snippets = {
       js: `<span style="color: #c084fc;">const</span> platform = {<br>
