@@ -501,12 +501,12 @@
 
   <!-- Certificates Vault -->
   <div class="prof-section-header">
-    <div class="prof-section-title">
+    <h2 class="prof-section-title" style="margin:0;">
       <i class="fa-solid fa-certificate" style="color:#f59e0b;"></i>
       <span data-cl-lang="en">Verified Developer Certificates Vault</span>
       <span data-cl-lang="ar">خزينة الشهادات البرمجية المعتمدة</span>
       <span data-cl-lang="fr">Coffre-fort des Certificats</span>
-    </div>
+    </h2>
   </div>
 
   <div class="prof-certs-grid">
@@ -602,7 +602,7 @@
         <span data-cl-lang="ar">استرجاع / استيراد نسخة</span>
         <span data-cl-lang="fr">Restaurer une sauvegarde</span>
       </button>
-      <input type="file" id="importFileInput" accept=".json" style="display:none;">
+      <input type="file" id="importFileInput" aria-label="Import profile backup JSON file" accept=".json" style="display:none;">
 
       <button class="prof-btn prof-btn-secondary" id="resetProgressBtn" style="color:#ef4444; border-color:rgba(239,68,68,0.3);">
         <i class="fa-solid fa-trash-can"></i>
@@ -638,10 +638,10 @@
     </div>
 
     <label style="font-size:0.82rem; font-weight:700; color:var(--cl-muted); text-transform:uppercase;">Nickname:</label>
-    <input type="text" id="nicknameInput" class="prof-input" placeholder="e.g. CodeNinja, Bilal">
+    <input type="text" id="nicknameInput" aria-label="Developer display name" class="prof-input" placeholder="e.g. CodeNinja, Bilal">
 
     <label style="font-size:0.82rem; font-weight:700; color:var(--cl-muted); text-transform:uppercase;">Bio / Title:</label>
-    <input type="text" id="bioInput" class="prof-input" placeholder="e.g. Full-Stack Dev, Computer Science Student">
+    <input type="text" id="bioInput" aria-label="Developer title or bio" class="prof-input" placeholder="e.g. Full-Stack Dev, Computer Science Student">
 
     <div style="display:flex; gap:10px; margin-top:20px;">
       <button class="prof-btn prof-btn-primary" style="flex:1; justify-content:center;" id="saveProfileBtn">

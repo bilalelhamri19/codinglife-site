@@ -620,11 +620,11 @@
       <!-- Aspect Ratio Tool Body (Hidden by default) -->
       <div id="calc-aspect-body" class="aspect-panel-box">
         <div data-cl-lang="en">
-          <h3 style="margin-bottom: 8px;">Screen & Video Aspect Ratio</h3>
+          <h2 style="font-size: 1.15rem; margin-bottom: 8px;">Screen & Video Aspect Ratio</h2>
           <p style="color: var(--cl-muted); font-size: 0.9rem; margin-bottom: 16px;">Calculate pixel dimensions and aspect ratios for design, video, and gaming.</p>
         </div>
         <div data-cl-lang="ar">
-          <h3 style="margin-bottom: 8px;">حاسبة نسب أبعاد الشاشات والفيديو</h3>
+          <h2 style="font-size: 1.15rem; margin-bottom: 8px;">حاسبة نسب أبعاد الشاشات والفيديو</h2>
           <p style="color: var(--cl-muted); font-size: 0.9rem; margin-bottom: 16px;">حساب دقيق لأبعاد البكسل ونسب العرض إلى الارتفاع للشاشات والمحتوى.</p>
         </div>
 
@@ -634,14 +634,14 @@
               <span data-cl-lang="en">Width (Pixels)</span>
               <span data-cl-lang="ar">العرض (بكسل)</span>
             </label>
-            <input type="number" id="aspectWidth" value="1920" oninput="calcAspectRatio()">
+            <input type="number" id="aspectWidth" aria-label="Aspect ratio width" value="1920" oninput="calcAspectRatio()">
           </div>
           <div class="aspect-field">
             <label>
               <span data-cl-lang="en">Height (Pixels)</span>
               <span data-cl-lang="ar">الارتفاع (بكسل)</span>
             </label>
-            <input type="number" id="aspectHeight" value="1080" oninput="calcAspectRatio()">
+            <input type="number" id="aspectHeight" aria-label="Aspect ratio height" value="1080" oninput="calcAspectRatio()">
           </div>
         </div>
 

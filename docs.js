@@ -193,9 +193,9 @@
     let metaHtml = '';
 
     if (courseHeader) {
-      const h1 = courseHeader.querySelector('h1');
+      const h1 = courseHeader.querySelector(`[data-cl-lang="${currentLang}"] h1`) || courseHeader.querySelector('h1');
       if (h1) courseTitle = h1.textContent.trim();
-      const p = courseHeader.querySelector('p');
+      const p = courseHeader.querySelector(`[data-cl-lang="${currentLang}"] p`) || courseHeader.querySelector('p');
       if (p) courseLead = p.textContent.trim();
       const meta = courseHeader.querySelector('.course-meta');
       if (meta) metaHtml = meta.outerHTML;
@@ -475,7 +475,6 @@
     // Expose global helpers
     window.CL_DOCS = {
       activateLink,
-      navigateLesson,
       toggleSidebarDrawer
     };
 
