@@ -156,153 +156,193 @@
   </div>
 
   <div class="chapters" id="sqlLessons">
-    <!-- Lessons will be injected here -->
-  </div>
-</div>
-
-<script>
-  const sqlLessons = [
-    {
-      icon: "fa-info-circle",
-      badge: "badge-modern",
-      t_fr: "1. Qu'est-ce que SQL ?",
-      d_fr: "SQL (Structured Query Language) est le langage standard pour gérer les bases de données relationnelles.",
-      t_en: "1. What is SQL?",
-      d_en: "SQL (Structured Query Language) is the standard language for managing relational databases.",
-      t_ar: "1. ما هو SQL؟",
-      d_ar: "SQL هي اللغة القياسية لإدارة قواعد البيانات العلائقية."
-    },
-    {
-      icon: "fa-table",
-      badge: "badge-important",
-      t_fr: "2. Bases de Données et Tables",
-      d_fr: "Apprenez à créer des bases de données et des tables pour stocker vos données.",
-      code: "CREATE DATABASE shop;\nCREATE TABLE users (\n    id INT PRIMARY KEY,\n    name VARCHAR(50)\n);",
-      t_en: "2. Databases & Tables",
-      d_en: "Learn how to create databases and define tables to store your structured data.",
-      t_ar: "2. قواعد البيانات والجداول",
-      d_ar: "تعلم كيفية إنشاء قواعد البيانات والجداول لتخزين بياناتك."
-    },
-    {
-      icon: "fa-search",
-      badge: "badge-important",
-      t_fr: "3. SELECT : Récupérer des Données",
-      d_fr: "Utilisez SELECT pour extraire des informations d'une table.",
-      code: "SELECT name, email FROM users\nWHERE id = 1;",
-      t_en: "3. SELECT: Fetching Data",
-      d_en: "Use the SELECT statement to retrieve specific information from a database table.",
-      t_ar: "3. SELECT: جلب البيانات",
-      d_ar: "استخدم SELECT لاستخراج معلومات محددة من جدول."
-    },
-    {
-      icon: "fa-plus-circle",
-      badge: "badge-modern",
-      t_fr: "4. INSERT, UPDATE et DELETE",
-      d_fr: "Modifiez vos données : insérez de nouveaux enregistrements ou mettez-les à jour.",
-      code: "INSERT INTO users (name) VALUES ('Ali');\nUPDATE users SET name = 'Omar' WHERE id = 1;",
-      t_en: "4. Modifying Data",
-      d_en: "Modify your data using INSERT to add records, UPDATE to change them, and DELETE to remove them.",
-      t_ar: "4. تعديل البيانات",
-      d_ar: "عدل بياناتك باستخدام INSERT للإضافة، UPDATE للتحديث، و DELETE للحذف."
-    },
-    {
-      icon: "fa-filter",
-      badge: "badge-modern",
-      t_fr: "5. Filtrage et Tri",
-      d_fr: "Utilisez WHERE, AND, OR, et ORDER BY pour organiser vos résultats.",
-      code: "SELECT * FROM products\nORDER BY price DESC;",
-      t_en: "5. Filtering & Sorting",
-      d_en: "Use WHERE, AND, OR, and ORDER BY to organize and refine your query results.",
-      t_ar: "5. التصفية والفرز",
-      d_ar: "استخدم WHERE و ORDER BY لتنظيم وتصفية نتائجك."
-    },
-    {
-      icon: "fa-link",
-      badge: "badge-pro",
-      t_fr: "6. Les JOINS (Jointures)",
-      d_fr: "Combinez les données de plusieurs tables en utilisant INNER JOIN, LEFT JOIN, etc.",
-      code: "SELECT orders.id, users.name\nFROM orders\nINNER JOIN users ON orders.user_id = users.id;",
-      t_en: "6. JOINS",
-      d_en: "Combine data from multiple tables using INNER JOIN, LEFT JOIN, and other join types.",
-      t_ar: "6. الربط (JOINS)",
-      d_ar: "اجمع البيانات من جداول متعددة باستخدام أنواع الربط المختلفة."
-    },
-    {
-      icon: "fa-calculator",
-      badge: "badge-modern",
-      t_fr: "7. Fonctions d'Agrégation",
-      d_fr: "Calculez des sommes, des moyennes ou comptez des lignes avec SUM, AVG, COUNT.",
-      code: "SELECT COUNT(*) FROM users;\nSELECT AVG(price) FROM products;",
-      t_en: "7. Aggregate Functions",
-      d_en: "Perform calculations like sums, averages, or row counts using SUM, AVG, and COUNT.",
-      t_ar: "7. دوال التجميع",
-      d_ar: "قم بإجراء حسابات مثل المجموع أو المتوسط باستخدام SUM و AVG."
-    },
-    {
-      icon: "fa-layer-group",
-      badge: "badge-pro",
-      t_fr: "8. GROUP BY et HAVING",
-      d_fr: "Groupez vos résultats par catégorie et filtrez les groupes.",
-      code: "SELECT category, COUNT(*)\nFROM products\nGROUP BY category\nHAVING COUNT(*) > 5;",
-      t_en: "8. GROUP BY & HAVING",
-      d_en: "Group your results by specific categories and filter those groups using HAVING.",
-      t_ar: "8. التجميع والفلترة",
-      d_ar: "جمع نتائجك حسب الفئة وقم بفلترة المجموعات."
-    },
-    {
-      icon: "fa-key",
-      badge: "badge-important",
-      t_fr: "9. Index et Performance",
-      d_fr: "Optimisez vos requêtes en utilisant des Index sur les colonnes fréquemment recherchées.",
-      code: "CREATE INDEX idx_name ON users(name);",
-      t_en: "9. Indexes & Performance",
-      d_en: "Optimize your queries by using Indexes on columns that are frequently searched.",
-      t_ar: "9. الفهارس والأداء",
-      d_ar: "حسن أداء استعلاماتك باستخدام الفهارس (Indexes)."
-    },
-    {
-      icon: "fa-shield-alt",
-      badge: "badge-pro",
-      t_fr: "10. Sécurité et Transactions",
-      d_fr: "Utilisez les transactions (BEGIN, COMMIT, ROLLBACK) pour garantir l'intégrité des données.",
-      t_en: "10. Security & Transactions",
-      d_en: "Use transactions (BEGIN, COMMIT, ROLLBACK) to ensure data integrity and security.",
-      t_ar: "10. الأمان والمعاملات",
-      d_ar: "استخدم المعاملات (Transactions) لضمان سلامة وأمان البيانات."
-    }
-  ];
-
-  const chaptersContainer = document.getElementById('sqlLessons');
-  
-  function render(lesson) {
-    const div = document.createElement('div');
-    div.className = 'lesson-card reveal';
-    
-    let badgeHtml = lesson.badge ? `<span class="badge ${lesson.badge}">${lesson.badge.split('-')[1]}</span>` : '';
-    let codeHtml = lesson.code ? `<div class="code-block"><pre>${lesson.code.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre></div>` : '';
-    
-    div.innerHTML = `
-      <div class="lesson-header">
-        <div class="lesson-icon"><i class="fas ${lesson.icon}"></i></div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-info-circle"></i></div>
         <div class="lesson-info">
-          <div data-cl-lang="fr"><h3>${lesson.t_fr}</h3></div>
-          <div data-cl-lang="en"><h3>${lesson.t_en}</h3></div>
-          <div data-cl-lang="ar"><h3>${lesson.t_ar}</h3></div>
-          ${badgeHtml}
+          <div data-cl-lang="fr"><h3>1. Qu'est-ce que SQL ?</h3></div>
+          <div data-cl-lang="en"><h3>1. What is SQL?</h3></div>
+          <div data-cl-lang="ar"><h3>1. ما هو SQL؟</h3></div>
+          <span class="badge badge-modern">modern</span>
         </div>
       </div>
       <div class="lesson-content">
-        <div data-cl-lang="fr">${lesson.d_fr || ''}</div>
-        <div data-cl-lang="en">${lesson.d_en || ''}</div>
-        <div data-cl-lang="ar">${lesson.d_ar || ''}</div>
-        ${codeHtml}
+        <div data-cl-lang="fr">SQL (Structured Query Language) est le langage standard pour gérer les bases de données relationnelles.</div>
+        <div data-cl-lang="en">SQL (Structured Query Language) is the standard language for managing relational databases.</div>
+        <div data-cl-lang="ar">SQL هي اللغة القياسية لإدارة قواعد البيانات العلائقية.</div>
+        
       </div>
-    `;
-    chaptersContainer.appendChild(div);
-  }
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-table"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>2. Bases de Données et Tables</h3></div>
+          <div data-cl-lang="en"><h3>2. Databases & Tables</h3></div>
+          <div data-cl-lang="ar"><h3>2. قواعد البيانات والجداول</h3></div>
+          <span class="badge badge-important">important</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Apprenez à créer des bases de données et des tables pour stocker vos données.</div>
+        <div data-cl-lang="en">Learn how to create databases and define tables to store your structured data.</div>
+        <div data-cl-lang="ar">تعلم كيفية إنشاء قواعد البيانات والجداول لتخزين بياناتك.</div>
+        <div class="code-block"><pre>CREATE DATABASE shop;
+CREATE TABLE users (
+    id INT PRIMARY KEY,
+    name VARCHAR(50)
+);</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-search"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>3. SELECT : Récupérer des Données</h3></div>
+          <div data-cl-lang="en"><h3>3. SELECT: Fetching Data</h3></div>
+          <div data-cl-lang="ar"><h3>3. SELECT: جلب البيانات</h3></div>
+          <span class="badge badge-important">important</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Utilisez SELECT pour extraire des informations d'une table.</div>
+        <div data-cl-lang="en">Use the SELECT statement to retrieve specific information from a database table.</div>
+        <div data-cl-lang="ar">استخدم SELECT لاستخراج معلومات محددة من جدول.</div>
+        <div class="code-block"><pre>SELECT name, email FROM users
+WHERE id = 1;</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-plus-circle"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>4. INSERT, UPDATE et DELETE</h3></div>
+          <div data-cl-lang="en"><h3>4. Modifying Data</h3></div>
+          <div data-cl-lang="ar"><h3>4. تعديل البيانات</h3></div>
+          <span class="badge badge-modern">modern</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Modifiez vos données : insérez de nouveaux enregistrements ou mettez-les à jour.</div>
+        <div data-cl-lang="en">Modify your data using INSERT to add records, UPDATE to change them, and DELETE to remove them.</div>
+        <div data-cl-lang="ar">عدل بياناتك باستخدام INSERT للإضافة، UPDATE للتحديث، و DELETE للحذف.</div>
+        <div class="code-block"><pre>INSERT INTO users (name) VALUES ('Ali');
+UPDATE users SET name = 'Omar' WHERE id = 1;</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-filter"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>5. Filtrage et Tri</h3></div>
+          <div data-cl-lang="en"><h3>5. Filtering & Sorting</h3></div>
+          <div data-cl-lang="ar"><h3>5. التصفية والفرز</h3></div>
+          <span class="badge badge-modern">modern</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Utilisez WHERE, AND, OR, et ORDER BY pour organiser vos résultats.</div>
+        <div data-cl-lang="en">Use WHERE, AND, OR, and ORDER BY to organize and refine your query results.</div>
+        <div data-cl-lang="ar">استخدم WHERE و ORDER BY لتنظيم وتصفية نتائجك.</div>
+        <div class="code-block"><pre>SELECT * FROM products
+ORDER BY price DESC;</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-link"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>6. Les JOINS (Jointures)</h3></div>
+          <div data-cl-lang="en"><h3>6. JOINS</h3></div>
+          <div data-cl-lang="ar"><h3>6. الربط (JOINS)</h3></div>
+          <span class="badge badge-pro">pro</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Combinez les données de plusieurs tables en utilisant INNER JOIN, LEFT JOIN, etc.</div>
+        <div data-cl-lang="en">Combine data from multiple tables using INNER JOIN, LEFT JOIN, and other join types.</div>
+        <div data-cl-lang="ar">اجمع البيانات من جداول متعددة باستخدام أنواع الربط المختلفة.</div>
+        <div class="code-block"><pre>SELECT orders.id, users.name
+FROM orders
+INNER JOIN users ON orders.user_id = users.id;</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-calculator"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>7. Fonctions d'Agrégation</h3></div>
+          <div data-cl-lang="en"><h3>7. Aggregate Functions</h3></div>
+          <div data-cl-lang="ar"><h3>7. دوال التجميع</h3></div>
+          <span class="badge badge-modern">modern</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Calculez des sommes, des moyennes ou comptez des lignes avec SUM, AVG, COUNT.</div>
+        <div data-cl-lang="en">Perform calculations like sums, averages, or row counts using SUM, AVG, and COUNT.</div>
+        <div data-cl-lang="ar">قم بإجراء حسابات مثل المجموع أو المتوسط باستخدام SUM و AVG.</div>
+        <div class="code-block"><pre>SELECT COUNT(*) FROM users;
+SELECT AVG(price) FROM products;</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-layer-group"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>8. GROUP BY et HAVING</h3></div>
+          <div data-cl-lang="en"><h3>8. GROUP BY & HAVING</h3></div>
+          <div data-cl-lang="ar"><h3>8. التجميع والفلترة</h3></div>
+          <span class="badge badge-pro">pro</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Groupez vos résultats par catégorie et filtrez les groupes.</div>
+        <div data-cl-lang="en">Group your results by specific categories and filter those groups using HAVING.</div>
+        <div data-cl-lang="ar">جمع نتائجك حسب الفئة وقم بفلترة المجموعات.</div>
+        <div class="code-block"><pre>SELECT category, COUNT(*)
+FROM products
+GROUP BY category
+HAVING COUNT(*) &gt; 5;</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-key"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>9. Index et Performance</h3></div>
+          <div data-cl-lang="en"><h3>9. Indexes & Performance</h3></div>
+          <div data-cl-lang="ar"><h3>9. الفهارس والأداء</h3></div>
+          <span class="badge badge-important">important</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Optimisez vos requêtes en utilisant des Index sur les colonnes fréquemment recherchées.</div>
+        <div data-cl-lang="en">Optimize your queries by using Indexes on columns that are frequently searched.</div>
+        <div data-cl-lang="ar">حسن أداء استعلاماتك باستخدام الفهارس (Indexes).</div>
+        <div class="code-block"><pre>CREATE INDEX idx_name ON users(name);</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-shield-alt"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>10. Sécurité et Transactions</h3></div>
+          <div data-cl-lang="en"><h3>10. Security & Transactions</h3></div>
+          <div data-cl-lang="ar"><h3>10. الأمان والمعاملات</h3></div>
+          <span class="badge badge-pro">pro</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Utilisez les transactions (BEGIN, COMMIT, ROLLBACK) pour garantir l'intégrité des données.</div>
+        <div data-cl-lang="en">Use transactions (BEGIN, COMMIT, ROLLBACK) to ensure data integrity and security.</div>
+        <div data-cl-lang="ar">استخدم المعاملات (Transactions) لضمان سلامة وأمان البيانات.</div>
+        
+      </div>
+    </div>
+  </div>
+</div>
 
-  sqlLessons.forEach(l => render(l));
-</script>
+
 
 <script src="docs.js" defer></script>
   <script src="site-polish.js" defer></script>

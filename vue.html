@@ -48,154 +48,265 @@
   </div>
 
   <div class="chapters" id="courseLessons">
-    <!-- Lessons rendered via JS -->
-  </div>
-</div>
-
-<script>
-  const courseLessons = [
-  {
-    "icon": "fa-v",
-    "badge": "badge-modern",
-    "t_en": "1. The Modern Vue 3 & Composition API Paradigm",
-    "t_ar": "1. أساسيات Vue 3 ونظام Composition API الحديث",
-    "t_fr": "1. Vue 3 & Composition API Moderne",
-    "d_en": "Discover why Vue is celebrated for its approachable, performant, and versatile developer experience. Learn Single File Components (.vue) and \\x3Cscript setup>.",
-    "d_ar": "تعرف على إطار عمل Vue 3 ومميزاته الفائقة وسهولة تعلمه، مع التركيز على نمط Composition API وكتابة الكود داخل ملفات .vue النظيفة.",
-    "d_fr": "Découvrez la puissance et l'élégance de Vue 3 grâce aux composants monofichiers (.vue) et à la syntaxe \\x3Cscript setup>.",
-    "code": "\\x3Cscript setup>\nimport { ref } from 'vue';\nconst message = ref('Welcome to Vue 3 at Coding Life!');\n\\x3C/script>\n\n<template>\n  <h1 class=\"title\">{{ message }}</h1>\n</template>"
-  },
-  {
-    "icon": "fa-arrows-rotate",
-    "badge": "badge-important",
-    "t_en": "2. Reactivity Core: ref, reactive & toRefs",
-    "t_ar": "2. إدارة الحالة التفاعلية عبر ref و reactive",
-    "t_fr": "2. Réactivité Fondamentale (ref, reactive)",
-    "d_en": "Understand Vue's ES6 Proxy reactivity system. Differentiate primitive value tracking with ref() vs complex object reactivity with reactive().",
-    "d_ar": "كيف يعمل نظام التفاعل التلقائي في Vue 3 بالاعتماد على Javascript Proxies، والفرق بين ref للقيم البسيطة و reactive للكائنات المعقدة.",
-    "d_fr": "Maîtrisez le moteur de réactivité de Vue 3 basé sur les Proxies JavaScript pour synchroniser l'état et l'interface.",
-    "code": "\\x3Cscript setup>\nimport { ref, reactive } from 'vue';\n\nconst count = ref(0);\nconst state = reactive({ user: 'Bilal', role: 'Engineer' });\n\nfunction increment() {\n  count.value++;\n}\n\\x3C/script>"
-  },
-  {
-    "icon": "fa-code",
-    "badge": "badge-modern",
-    "t_en": "3. Directives Mastery: v-if, v-for, v-model & v-bind",
-    "t_ar": "3. توجيهات القوالب الأساسية (v-if, v-for, v-model)",
-    "t_fr": "3. Directives Essentielles (v-if, v-for, v-model)",
-    "d_en": "Control DOM rendering conditionally with v-if/v-show, render dynamic lists with v-for and keys, and bind two-way form data seamlessly with v-model.",
-    "d_ar": "التحكم في عناصر الصفحة: العرض الشرطي (v-if)، تكرار القوائم (v-for)، والربط ثنائي الاتجاه مع نماذج الإدخال عبر (v-model).",
-    "d_fr": "Contrôlez le DOM de manière déclarative avec les directives natives pour les conditions, les boucles et les formulaires.",
-    "code": "<template>\n  <input v-model=\"searchQuery\" placeholder=\"Search lessons...\" />\n  <ul v-if=\"results.length > 0\">\n    <li v-for=\"item in results\" :key=\"item.id\">{{ item.name }}</li>\n  </ul>\n  <p v-else>No results found.</p>\n</template>"
-  },
-  {
-    "icon": "fa-calculator",
-    "badge": "badge-modern",
-    "t_en": "4. Computed Properties & Side-Effect Watchers",
-    "t_ar": "4. القيم المحسوبة (computed) ومراقبة المتغيرات (watch)",
-    "t_fr": "4. Propriétés Calculées & Observateurs (watch)",
-    "d_en": "Compute cached derived state automatically with computed(). Monitor variable changes, trigger API requests, and handle side effects with watch() and watchEffect().",
-    "d_ar": "حساب القيم المشتقة تلقائياً مع ميزة الـ Cache عبر computed()، ومراقبة التغيرات في المتغيرات لتنفيذ دوال برمجية عبر watch().",
-    "d_fr": "Optimisez vos calculs dérivés grâce au cache intelligent de computed() et interceptez les changements d'état avec watch().",
-    "code": "\\x3Cscript setup>\nimport { ref, computed, watch } from 'vue';\n\nconst price = ref(100);\nconst discount = ref(0.2);\nconst finalPrice = computed(() => price.value * (1 - discount.value));\n\nwatch(finalPrice, (newVal) => {\n  console.log('Price updated to:', newVal);\n});\n\\x3C/script>"
-  },
-  {
-    "icon": "fa-puzzle-piece",
-    "badge": "badge-modern",
-    "t_en": "5. Component Props, Custom Events ($emit) & Slots",
-    "t_ar": "5. المكونات، تبادل البيانات (Props) والأحداث ($emit)",
-    "t_fr": "5. Composants, Props & Événements ($emit)",
-    "d_en": "Architect scalable component hierarchies. Pass data down via defineProps, emit custom events up via defineEmits, and customize templates with Slots.",
-    "d_ar": "بناء مكونات قابلة لإعادة الاستخدام: إرسال البيانات من الأب إلى الابن عبر Props، وإرسال الأحداث للأعلى عبر emit، واستخدام الـ Slots للقوالب المرنة.",
-    "d_fr": "Communiquez efficacement entre composants parents et enfants avec defineProps, defineEmits et les slots personnalisables.",
-    "code": "\\x3Cscript setup>\ndefineProps<{ title: string; views: number }>();\nconst emit = defineEmits<['like']>();\n\\x3C/script>\n\n<template>\n  <div class=\"card\">\n    <h3>{{ title }}</h3>\n    <button @click=\"emit('like')\">Like ({{ views }})</button>\n  </div>\n</template>"
-  },
-  {
-    "icon": "fa-cubes-stacked",
-    "badge": "badge-modern",
-    "t_en": "6. Custom Composables & Code Reuse",
-    "t_ar": "6. دوال الـ Composables المخصصة لإعادة استخدام الكود",
-    "t_fr": "6. Composables Personnalisés & Réutilisabilité",
-    "d_en": "Extract and share stateful business logic across multiple components using composable functions (Vue's answer to React custom hooks).",
-    "d_ar": "استخراج منطق العمل التفاعلي وإعادة استخدامه في مكونات مختلفة عبر دوال Composables (المقابلة لـ Custom Hooks في ريآكت).",
-    "d_fr": "Encapsulez et partagez de la logique réactive entre vos composants grâce aux fonctions composables (ex: useFetch).",
-    "code": "// composables/useMouse.js\nimport { ref, onMounted, onUnmounted } from 'vue';\n\nexport function useMouse() {\n  const x = ref(0);\n  const y = ref(0);\n  function update(e) { x.value = e.pageX; y.value = e.pageY; }\n  onMounted(() => window.addEventListener('mousemove', update));\n  onUnmounted(() => window.removeEventListener('mousemove', update));\n  return { x, y };\n}"
-  },
-  {
-    "icon": "fa-database",
-    "badge": "badge-important",
-    "t_en": "7. Global State Management with Pinia",
-    "t_ar": "7. إدارة الحالة العامة للتطبيق عبر Pinia",
-    "t_fr": "7. Gestion d'État Globale avec Pinia",
-    "d_en": "The official, intuitive state management library for Vue. Learn Pinia Stores: state, getters, and asynchronous actions with full TypeScript auto-completion.",
-    "d_ar": "المكتبة الرسمية لإدارة حالة التطبيق في Vue: إنشاء Stores لمشاركة بيانات تسجيل الدخول وسلة المشتريات بين جميع الصفحات بسهولة تامة.",
-    "d_fr": "Gérez l'état global de vos applications complexes avec Pinia, la bibliothèque officielle moderne et typée.",
-    "code": "import { defineStore } from 'pinia';\n\nexport const useCartStore = defineStore('cart', {\n  state: () => ({ items: [] }),\n  getters: {\n    totalCount: (state) => state.items.length,\n  },\n  actions: {\n    addItem(item) { this.items.push(item); }\n  }\n});"
-  },
-  {
-    "icon": "fa-signs-post",
-    "badge": "badge-modern",
-    "t_en": "8. SPA Navigation with Vue Router & Navigation Guards",
-    "t_ar": "8. التوجيه وحماية الروابط عبر Vue Router",
-    "t_fr": "8. Navigation SPA & Vue Router",
-    "d_en": "Configure Single Page Application (SPA) routing, dynamic URL parameters, nested routes, and secure private pages using beforeEach Navigation Guards.",
-    "d_ar": "بناء تطبيقات الصفحة الواحدة (SPA) والتنقل الفوري بين الصفحات دون إعادة تحميل، وحماية لوحة التحكم عبر Navigation Guards.",
-    "d_fr": "Gérez la navigation sans rechargement de page avec Vue Router et sécurisez les accès avec les gardes de navigation.",
-    "code": "import { createRouter, createWebHistory } from 'vue-router';\n\nconst router = createRouter({\n  history: createWebHistory(),\n  routes: [{ path: '/dashboard', component: Dashboard, meta: { requiresAuth: true } }]\n});\n\nrouter.beforeEach((to, from, next) => {\n  if (to.meta.requiresAuth && !isAuthenticated()) next('/login');\n  else next();\n});"
-  },
-  {
-    "icon": "fa-film",
-    "badge": "badge-modern",
-    "t_en": "9. Transitions & Animations in Vue",
-    "t_ar": "9. الحركات والمؤثرات الانتقالية (Transition & TransitionGroup)",
-    "t_fr": "9. Transitions & Animations Déclaratives",
-    "d_en": "Create delightful, fluid UI transitions when elements enter or leave the DOM using Vue's built-in <Transition> and <TransitionGroup> wrapper components.",
-    "d_ar": "إضافة حركات بصرية ناعمة عند ظهور أو اختفاء العناصر في الواجهة باستخدام مكونات Transition المدمجة في Vue.",
-    "d_fr": "Animez l'entrée et la sortie des éléments du DOM en toute simplicité avec les composants natifs <Transition>.",
-    "code": "<template>\n  <Transition name=\"fade\">\n    <div v-if=\"isOpen\" class=\"modal\">Modal Content</div>\n  </Transition>\n</template>\n\n<style>\n.fade-enter-active, .fade-leave-active { transition: opacity 0.3s ease; }\n.fade-enter-from, .fade-leave-to { opacity: 0; }\n</style>"
-  },
-  {
-    "icon": "fa-rocket",
-    "badge": "badge-modern",
-    "t_en": "10. Tooling with Vite & Production Deployment",
-    "t_ar": "10. التجميع فائق السرعة عبر Vite والنشر في الإنتاج",
-    "t_fr": "10. Outillage Vite & Déploiement en Production",
-    "d_en": "Develop with blazing-fast Hot Module Replacement (HMR) powered by Vite. Build optimized production bundles, and deploy seamlessly to Vercel, Netlify, or Nginx.",
-    "d_ar": "تطوير التطبيقات بأعلى سرعة بفضل محرك Vite، وبناء نسخ الإنتاج المحسنة ونشرها على منصات الاستضافة السحابية.",
-    "d_fr": "Profitez de la rapidité extrême de Vite en développement et préparez vos builds de production optimisés pour le déploiement.",
-    "code": "# Build for production with Vite\nnpm run build\n\n# Preview production build locally\nnpm run preview"
-  }
-];
-
-  const container = document.getElementById('courseLessons');
-  if (container) {
-    courseLessons.forEach(lesson => {
-      const div = document.createElement('div');
-      div.className = 'lesson-card reveal';
-      
-      let badgeHtml = lesson.badge ? `<span class="badge ${lesson.badge}">${lesson.badge.split('-')[1]}</span>` : '';
-      let codeHtml = lesson.code ? `<div class="code-block"><pre>${lesson.code.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre></div>` : '';
-      
-      div.innerHTML = `
-        <div class="lesson-header">
-          <div class="lesson-icon"><i class="fas ${lesson.icon}"></i></div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+          <div class="lesson-icon"><i class="fas fa-v"></i></div>
           <div class="lesson-info">
-            <div data-cl-lang="fr"><h3>${lesson.t_fr}</h3></div>
-            <div data-cl-lang="en"><h3>${lesson.t_en}</h3></div>
-            <div data-cl-lang="ar"><h3>${lesson.t_ar}</h3></div>
-            ${badgeHtml}
+            <div data-cl-lang="fr"><h3>1. Vue 3 & Composition API Moderne</h3></div>
+            <div data-cl-lang="en"><h3>1. The Modern Vue 3 & Composition API Paradigm</h3></div>
+            <div data-cl-lang="ar"><h3>1. أساسيات Vue 3 ونظام Composition API الحديث</h3></div>
+            <span class="badge badge-modern">modern</span>
           </div>
         </div>
         <div class="lesson-content">
-          <div data-cl-lang="fr">${lesson.d_fr || ''}</div>
-          <div data-cl-lang="en">${lesson.d_en || ''}</div>
-          <div data-cl-lang="ar">${lesson.d_ar || ''}</div>
-          ${codeHtml}
+          <div data-cl-lang="fr">Découvrez la puissance et l'élégance de Vue 3 grâce aux composants monofichiers (.vue) et à la syntaxe \x3Cscript setup>.</div>
+          <div data-cl-lang="en">Discover why Vue is celebrated for its approachable, performant, and versatile developer experience. Learn Single File Components (.vue) and \x3Cscript setup>.</div>
+          <div data-cl-lang="ar">تعرف على إطار عمل Vue 3 ومميزاته الفائقة وسهولة تعلمه، مع التركيز على نمط Composition API وكتابة الكود داخل ملفات .vue النظيفة.</div>
+          <div class="code-block"><pre>\x3Cscript setup&gt;
+import { ref } from 'vue';
+const message = ref('Welcome to Vue 3 at Coding Life!');
+\x3C/script&gt;
+
+&lt;template&gt;
+  &lt;h1 class="title"&gt;{{ message }}&lt;/h1&gt;
+&lt;/template&gt;</pre></div>
         </div>
-      `;
-      container.appendChild(div);
-    });
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+          <div class="lesson-icon"><i class="fas fa-arrows-rotate"></i></div>
+          <div class="lesson-info">
+            <div data-cl-lang="fr"><h3>2. Réactivité Fondamentale (ref, reactive)</h3></div>
+            <div data-cl-lang="en"><h3>2. Reactivity Core: ref, reactive & toRefs</h3></div>
+            <div data-cl-lang="ar"><h3>2. إدارة الحالة التفاعلية عبر ref و reactive</h3></div>
+            <span class="badge badge-important">important</span>
+          </div>
+        </div>
+        <div class="lesson-content">
+          <div data-cl-lang="fr">Maîtrisez le moteur de réactivité de Vue 3 basé sur les Proxies JavaScript pour synchroniser l'état et l'interface.</div>
+          <div data-cl-lang="en">Understand Vue's ES6 Proxy reactivity system. Differentiate primitive value tracking with ref() vs complex object reactivity with reactive().</div>
+          <div data-cl-lang="ar">كيف يعمل نظام التفاعل التلقائي في Vue 3 بالاعتماد على Javascript Proxies، والفرق بين ref للقيم البسيطة و reactive للكائنات المعقدة.</div>
+          <div class="code-block"><pre>\x3Cscript setup&gt;
+import { ref, reactive } from 'vue';
+
+const count = ref(0);
+const state = reactive({ user: 'Bilal', role: 'Engineer' });
+
+function increment() {
+  count.value++;
+}
+\x3C/script&gt;</pre></div>
+        </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+          <div class="lesson-icon"><i class="fas fa-code"></i></div>
+          <div class="lesson-info">
+            <div data-cl-lang="fr"><h3>3. Directives Essentielles (v-if, v-for, v-model)</h3></div>
+            <div data-cl-lang="en"><h3>3. Directives Mastery: v-if, v-for, v-model & v-bind</h3></div>
+            <div data-cl-lang="ar"><h3>3. توجيهات القوالب الأساسية (v-if, v-for, v-model)</h3></div>
+            <span class="badge badge-modern">modern</span>
+          </div>
+        </div>
+        <div class="lesson-content">
+          <div data-cl-lang="fr">Contrôlez le DOM de manière déclarative avec les directives natives pour les conditions, les boucles et les formulaires.</div>
+          <div data-cl-lang="en">Control DOM rendering conditionally with v-if/v-show, render dynamic lists with v-for and keys, and bind two-way form data seamlessly with v-model.</div>
+          <div data-cl-lang="ar">التحكم في عناصر الصفحة: العرض الشرطي (v-if)، تكرار القوائم (v-for)، والربط ثنائي الاتجاه مع نماذج الإدخال عبر (v-model).</div>
+          <div class="code-block"><pre>&lt;template&gt;
+  &lt;input v-model="searchQuery" placeholder="Search lessons..." /&gt;
+  &lt;ul v-if="results.length &gt; 0"&gt;
+    &lt;li v-for="item in results" :key="item.id"&gt;{{ item.name }}&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;p v-else&gt;No results found.&lt;/p&gt;
+&lt;/template&gt;</pre></div>
+        </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+          <div class="lesson-icon"><i class="fas fa-calculator"></i></div>
+          <div class="lesson-info">
+            <div data-cl-lang="fr"><h3>4. Propriétés Calculées & Observateurs (watch)</h3></div>
+            <div data-cl-lang="en"><h3>4. Computed Properties & Side-Effect Watchers</h3></div>
+            <div data-cl-lang="ar"><h3>4. القيم المحسوبة (computed) ومراقبة المتغيرات (watch)</h3></div>
+            <span class="badge badge-modern">modern</span>
+          </div>
+        </div>
+        <div class="lesson-content">
+          <div data-cl-lang="fr">Optimisez vos calculs dérivés grâce au cache intelligent de computed() et interceptez les changements d'état avec watch().</div>
+          <div data-cl-lang="en">Compute cached derived state automatically with computed(). Monitor variable changes, trigger API requests, and handle side effects with watch() and watchEffect().</div>
+          <div data-cl-lang="ar">حساب القيم المشتقة تلقائياً مع ميزة الـ Cache عبر computed()، ومراقبة التغيرات في المتغيرات لتنفيذ دوال برمجية عبر watch().</div>
+          <div class="code-block"><pre>\x3Cscript setup&gt;
+import { ref, computed, watch } from 'vue';
+
+const price = ref(100);
+const discount = ref(0.2);
+const finalPrice = computed(() =&gt; price.value * (1 - discount.value));
+
+watch(finalPrice, (newVal) =&gt; {
+  console.log('Price updated to:', newVal);
+});
+\x3C/script&gt;</pre></div>
+        </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+          <div class="lesson-icon"><i class="fas fa-puzzle-piece"></i></div>
+          <div class="lesson-info">
+            <div data-cl-lang="fr"><h3>5. Composants, Props & Événements ($emit)</h3></div>
+            <div data-cl-lang="en"><h3>5. Component Props, Custom Events ($emit) & Slots</h3></div>
+            <div data-cl-lang="ar"><h3>5. المكونات، تبادل البيانات (Props) والأحداث ($emit)</h3></div>
+            <span class="badge badge-modern">modern</span>
+          </div>
+        </div>
+        <div class="lesson-content">
+          <div data-cl-lang="fr">Communiquez efficacement entre composants parents et enfants avec defineProps, defineEmits et les slots personnalisables.</div>
+          <div data-cl-lang="en">Architect scalable component hierarchies. Pass data down via defineProps, emit custom events up via defineEmits, and customize templates with Slots.</div>
+          <div data-cl-lang="ar">بناء مكونات قابلة لإعادة الاستخدام: إرسال البيانات من الأب إلى الابن عبر Props، وإرسال الأحداث للأعلى عبر emit، واستخدام الـ Slots للقوالب المرنة.</div>
+          <div class="code-block"><pre>\x3Cscript setup&gt;
+defineProps&lt;{ title: string; views: number }&gt;();
+const emit = defineEmits&lt;['like']&gt;();
+\x3C/script&gt;
+
+&lt;template&gt;
+  &lt;div class="card"&gt;
+    &lt;h3&gt;{{ title }}&lt;/h3&gt;
+    &lt;button @click="emit('like')"&gt;Like ({{ views }})&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/template&gt;</pre></div>
+        </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+          <div class="lesson-icon"><i class="fas fa-cubes-stacked"></i></div>
+          <div class="lesson-info">
+            <div data-cl-lang="fr"><h3>6. Composables Personnalisés & Réutilisabilité</h3></div>
+            <div data-cl-lang="en"><h3>6. Custom Composables & Code Reuse</h3></div>
+            <div data-cl-lang="ar"><h3>6. دوال الـ Composables المخصصة لإعادة استخدام الكود</h3></div>
+            <span class="badge badge-modern">modern</span>
+          </div>
+        </div>
+        <div class="lesson-content">
+          <div data-cl-lang="fr">Encapsulez et partagez de la logique réactive entre vos composants grâce aux fonctions composables (ex: useFetch).</div>
+          <div data-cl-lang="en">Extract and share stateful business logic across multiple components using composable functions (Vue's answer to React custom hooks).</div>
+          <div data-cl-lang="ar">استخراج منطق العمل التفاعلي وإعادة استخدامه في مكونات مختلفة عبر دوال Composables (المقابلة لـ Custom Hooks في ريآكت).</div>
+          <div class="code-block"><pre>// composables/useMouse.js
+import { ref, onMounted, onUnmounted } from 'vue';
+
+export function useMouse() {
+  const x = ref(0);
+  const y = ref(0);
+  function update(e) { x.value = e.pageX; y.value = e.pageY; }
+  onMounted(() =&gt; window.addEventListener('mousemove', update));
+  onUnmounted(() =&gt; window.removeEventListener('mousemove', update));
+  return { x, y };
+}</pre></div>
+        </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+          <div class="lesson-icon"><i class="fas fa-database"></i></div>
+          <div class="lesson-info">
+            <div data-cl-lang="fr"><h3>7. Gestion d'État Globale avec Pinia</h3></div>
+            <div data-cl-lang="en"><h3>7. Global State Management with Pinia</h3></div>
+            <div data-cl-lang="ar"><h3>7. إدارة الحالة العامة للتطبيق عبر Pinia</h3></div>
+            <span class="badge badge-important">important</span>
+          </div>
+        </div>
+        <div class="lesson-content">
+          <div data-cl-lang="fr">Gérez l'état global de vos applications complexes avec Pinia, la bibliothèque officielle moderne et typée.</div>
+          <div data-cl-lang="en">The official, intuitive state management library for Vue. Learn Pinia Stores: state, getters, and asynchronous actions with full TypeScript auto-completion.</div>
+          <div data-cl-lang="ar">المكتبة الرسمية لإدارة حالة التطبيق في Vue: إنشاء Stores لمشاركة بيانات تسجيل الدخول وسلة المشتريات بين جميع الصفحات بسهولة تامة.</div>
+          <div class="code-block"><pre>import { defineStore } from 'pinia';
+
+export const useCartStore = defineStore('cart', {
+  state: () =&gt; ({ items: [] }),
+  getters: {
+    totalCount: (state) =&gt; state.items.length,
+  },
+  actions: {
+    addItem(item) { this.items.push(item); }
   }
-</script>
+});</pre></div>
+        </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+          <div class="lesson-icon"><i class="fas fa-signs-post"></i></div>
+          <div class="lesson-info">
+            <div data-cl-lang="fr"><h3>8. Navigation SPA & Vue Router</h3></div>
+            <div data-cl-lang="en"><h3>8. SPA Navigation with Vue Router & Navigation Guards</h3></div>
+            <div data-cl-lang="ar"><h3>8. التوجيه وحماية الروابط عبر Vue Router</h3></div>
+            <span class="badge badge-modern">modern</span>
+          </div>
+        </div>
+        <div class="lesson-content">
+          <div data-cl-lang="fr">Gérez la navigation sans rechargement de page avec Vue Router et sécurisez les accès avec les gardes de navigation.</div>
+          <div data-cl-lang="en">Configure Single Page Application (SPA) routing, dynamic URL parameters, nested routes, and secure private pages using beforeEach Navigation Guards.</div>
+          <div data-cl-lang="ar">بناء تطبيقات الصفحة الواحدة (SPA) والتنقل الفوري بين الصفحات دون إعادة تحميل، وحماية لوحة التحكم عبر Navigation Guards.</div>
+          <div class="code-block"><pre>import { createRouter, createWebHistory } from 'vue-router';
+
+const router = createRouter({
+  history: createWebHistory(),
+  routes: [{ path: '/dashboard', component: Dashboard, meta: { requiresAuth: true } }]
+});
+
+router.beforeEach((to, from, next) =&gt; {
+  if (to.meta.requiresAuth && !isAuthenticated()) next('/login');
+  else next();
+});</pre></div>
+        </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+          <div class="lesson-icon"><i class="fas fa-film"></i></div>
+          <div class="lesson-info">
+            <div data-cl-lang="fr"><h3>9. Transitions & Animations Déclaratives</h3></div>
+            <div data-cl-lang="en"><h3>9. Transitions & Animations in Vue</h3></div>
+            <div data-cl-lang="ar"><h3>9. الحركات والمؤثرات الانتقالية (Transition & TransitionGroup)</h3></div>
+            <span class="badge badge-modern">modern</span>
+          </div>
+        </div>
+        <div class="lesson-content">
+          <div data-cl-lang="fr">Animez l'entrée et la sortie des éléments du DOM en toute simplicité avec les composants natifs <Transition>.</div>
+          <div data-cl-lang="en">Create delightful, fluid UI transitions when elements enter or leave the DOM using Vue's built-in <Transition> and <TransitionGroup> wrapper components.</div>
+          <div data-cl-lang="ar">إضافة حركات بصرية ناعمة عند ظهور أو اختفاء العناصر في الواجهة باستخدام مكونات Transition المدمجة في Vue.</div>
+          <div class="code-block"><pre>&lt;template&gt;
+  &lt;Transition name="fade"&gt;
+    &lt;div v-if="isOpen" class="modal"&gt;Modal Content&lt;/div&gt;
+  &lt;/Transition&gt;
+&lt;/template&gt;
+
+&lt;style&gt;
+.fade-enter-active, .fade-leave-active { transition: opacity 0.3s ease; }
+.fade-enter-from, .fade-leave-to { opacity: 0; }
+&lt;/style&gt;</pre></div>
+        </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+          <div class="lesson-icon"><i class="fas fa-rocket"></i></div>
+          <div class="lesson-info">
+            <div data-cl-lang="fr"><h3>10. Outillage Vite & Déploiement en Production</h3></div>
+            <div data-cl-lang="en"><h3>10. Tooling with Vite & Production Deployment</h3></div>
+            <div data-cl-lang="ar"><h3>10. التجميع فائق السرعة عبر Vite والنشر في الإنتاج</h3></div>
+            <span class="badge badge-modern">modern</span>
+          </div>
+        </div>
+        <div class="lesson-content">
+          <div data-cl-lang="fr">Profitez de la rapidité extrême de Vite en développement et préparez vos builds de production optimisés pour le déploiement.</div>
+          <div data-cl-lang="en">Develop with blazing-fast Hot Module Replacement (HMR) powered by Vite. Build optimized production bundles, and deploy seamlessly to Vercel, Netlify, or Nginx.</div>
+          <div data-cl-lang="ar">تطوير التطبيقات بأعلى سرعة بفضل محرك Vite، وبناء نسخ الإنتاج المحسنة ونشرها على منصات الاستضافة السحابية.</div>
+          <div class="code-block"><pre># Build for production with Vite
+npm run build
+
+# Preview production build locally
+npm run preview</pre></div>
+        </div>
+    </div>
+  </div>
+</div>
+
+
 
 <script src="docs.js" defer></script>
 <script src="site-polish.js" defer></script>

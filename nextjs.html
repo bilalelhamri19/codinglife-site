@@ -145,152 +145,280 @@
   </div>
 
   <div class="chapters" id="courseLessons">
-    <!-- Lessons rendered via JS -->
-  </div>
-</div>
-
-<script>
-  const courseLessons = [
-  {
-    "icon": "fa-cubes",
-    "badge": "badge-modern",
-    "t_en": "1. Next.js 14 & The App Router Architecture",
-    "t_ar": "1. بنية Next.js 14 ونظام App Router",
-    "t_fr": "1. Next.js 14 & Architecture App Router",
-    "d_en": "Next.js is the premier React full-stack framework. Learn how the App Router leverages nested directory-based routing, Server Components by default, and streaming SSR to deliver lightning-fast web applications.",
-    "d_ar": "نيكست جي اس هو إطار العمل الأقوى لمطوري React. تعرف على معمارية App Router، وكيف تعمل مكونات السيرفر (Server Components) افتراضياً لتحقيق أعلى أداء وسرعة تحميل.",
-    "d_fr": "Next.js est le framework React full-stack de référence. Découvrez comment l'App Router utilise les composants serveur par défaut pour des performances web inégalées.",
-    "code": "// app/page.tsx (React Server Component by default)\nexport default async function HomePage() {\n  return (\n    <main className=\"p-8 max-w-4xl mx-auto\">\n      <h1 className=\"text-4xl font-bold\">Welcome to Next.js App Router</h1>\n      <p className=\"mt-4 text-gray-600\">Rendered securely on the server with zero client-side JavaScript overhead.</p>\n    </main>\n  );\n}"
-  },
-  {
-    "icon": "fa-folder-tree",
-    "badge": "badge-modern",
-    "t_en": "2. Nested Layouts, Templates & Dynamic Routes",
-    "t_ar": "2. التخطيطات المتداخلة والتوجيه الديناميكي",
-    "t_fr": "2. Layouts Imbriqués & Routes Dynamiques",
-    "d_en": "Build persistent parent layouts with shared navigation that do not re-render between route transitions. Implement dynamic segment routes using [id] and catch-all routes [...slug].",
-    "d_ar": "بناء صفحات Layout رئيسية تشارك الهيدر والفوتر دون إعادة تحميل، وإنشاء روابط ديناميكية للمقالات والمنتجات عبر مجلدات [id] المعكوفة.",
-    "d_fr": "Créez des structures de navigation partagées et immuables avec layout.tsx, et gérez les paramètres d'URL dynamiques avec [slug].",
-    "code": "// app/blog/[id]/page.tsx\ninterface PageProps {\n  params: { id: string };\n}\n\nexport default function BlogPost({ params }: PageProps) {\n  return (\n    <article className=\"prose lg:prose-xl\">\n      <h2>Reading Post: #{params.id}</h2>\n      <p>Dynamic routing handled automatically by directory hierarchy.</p>\n    </article>\n  );\n}"
-  },
-  {
-    "icon": "fa-server",
-    "badge": "badge-important",
-    "t_en": "3. Server Actions & Form Mutations",
-    "t_ar": "3. دوال السيرفر المباشرة (Server Actions)",
-    "t_fr": "3. Actions Serveur & Mutations de Formulaire",
-    "d_en": "Execute secure asynchronous functions directly on the server without creating explicit REST API endpoints. Mutate databases directly from form submissions with built-in progressive enhancement.",
-    "d_ar": "تنفيذ دوال برمجية مباشرة على السيرفر بدون الحاجة لبناء endpoints أو controllers. أرسل النماذج وعدل قاعدة البيانات مباشرة بأمان عالٍ.",
-    "d_fr": "Exécutez du code serveur sécurisé directement depuis vos formulaires avec 'use server', sans créer d'API REST manuelle.",
-    "code": "// app/actions.ts\n'use server';\nimport { revalidatePath } from 'next/cache';\n\nexport async function createPost(formData: FormData) {\n  const title = formData.get('title') as string;\n  // Insert directly into database securely\n  await db.post.create({ data: { title } });\n  revalidatePath('/blog');\n}"
-  },
-  {
-    "icon": "fa-database",
-    "badge": "badge-modern",
-    "t_en": "4. Data Fetching, Caching & Revalidation",
-    "t_ar": "4. جلب البيانات والتخزين المؤقت وإعادة التحقق",
-    "t_fr": "4. Récupération de Données & Cache ISR",
-    "d_en": "Master Next.js fetch cache policies: Static Data (force-cache), Dynamic Data (no-store), and Incremental Static Regeneration (ISR) using revalidate tags.",
-    "d_ar": "التحكم في الـ Caching واسترجاع البيانات: الصفحات الثابتة فائقة السرعة، الصفحات الديناميكية المتجددة، والـ ISR لإعادة بناء المحتوى في الخلفية دون تعطيل الزائر.",
-    "d_fr": "Maîtrisez les stratégies de mise en cache du fetch : statique, dynamique et regénération incrémentielle (ISR).",
-    "code": "// Fetch data with time-based revalidation (ISR every 60 seconds)\nasync function getMarketData() {\n  const res = await fetch('https://api.example.com/rates', {\n    next: { revalidate: 60 } // Cached for 1 minute\n  });\n  return res.json();\n}"
-  },
-  {
-    "icon": "fa-network-wired",
-    "badge": "badge-modern",
-    "t_en": "5. Route Handlers & Custom REST APIs",
-    "t_ar": "5. بناء واجهات REST API عبر Route Handlers",
-    "t_fr": "5. Route Handlers & APIs REST",
-    "d_en": "Create backend REST API endpoints using route.ts. Handle GET, POST, PUT, DELETE, and PATCH HTTP methods with standard Web Request and Response objects.",
-    "d_ar": "إنشاء نقاط اتصال API داخل نفس مشروع Next.js عبر ملفات route.ts، للتعامل مع طلبات الـ Webhooks والدفع الإلكتروني وتطبيقات الموبايل.",
-    "d_fr": "Créez des points de terminaison d'API REST complets (GET, POST, DELETE) avec le nouveau standard route.ts.",
-    "code": "// app/api/users/route.ts\nimport { NextResponse } from 'next/server';\n\nexport async function GET() {\n  const users = await db.user.findMany();\n  return NextResponse.json({ success: true, data: users });\n}\n\nexport async function POST(req: Request) {\n  const body = await req.json();\n  return NextResponse.json({ message: 'User created', user: body }, { status: 201 });\n}"
-  },
-  {
-    "icon": "fa-image",
-    "badge": "badge-modern",
-    "t_en": "6. Image, Font & Script Optimization",
-    "t_ar": "6. تحسين الصور والخطوط وسرعة الموقع",
-    "t_fr": "6. Optimisation Images & Polices",
-    "d_en": "Achieve 100/100 Google Lighthouse scores using next/image (automatic WebP/AVIF compression, lazy loading, layout shift prevention) and next/font (zero layout shift local Google Fonts).",
-    "d_ar": "الحصول على العلامة الكاملة في سرعة الموقع عبر مكونات next/image لتحويل الصور تلقائياً لصيغ AVIF و WebP الحديثة، وتحميل الخطوط محلياً بدون تأخير.",
-    "d_fr": "Optimisez vos Core Web Vitals automatiquement grâce aux composants natifs next/image et next/font.",
-    "code": "import Image from 'next/image';\nimport { Outfit } from 'next/font/google';\n\nconst outfit = Outfit({ subsets: ['latin'] });\n\nexport default function Hero() {\n  return (\n    <div className={outfit.className}>\n      <Image \n        src=\"/hero-banner.png\" \n        alt=\"Platform Banner\" \n        width={1200} \n        height={630} \n        priority \n      />\n    </div>\n  );\n}"
-  },
-  {
-    "icon": "fa-shield-halved",
-    "badge": "badge-important",
-    "t_en": "7. Authentication & Protected Routes (NextAuth.js)",
-    "t_ar": "7. نظام تسجيل الدخول وحماية الروابط",
-    "t_fr": "7. Authentification & Routes Protégées",
-    "d_en": "Implement modern OAuth authentication (Google, GitHub, credentials) using Auth.js (NextAuth v5). Protect routes and server actions with session checks.",
-    "d_ar": "تفعيل تسجيل الدخول الآمن بحسابات جوجل وجيت هاب وحفظ الجلسات المشفرة، وتأمين لوحات التحكم ضد الوصول غير المصرح به.",
-    "d_fr": "Implémentez l'authentification OAuth et par mot de passe avec NextAuth / Auth.js et protégez vos pages privées.",
-    "code": "import { auth } from '@/auth';\nimport { redirect } from 'next/navigation';\n\nexport default async function DashboardPage() {\n  const session = await auth();\n  if (!session?.user) {\n    redirect('/login?callbackUrl=/dashboard');\n  }\n  return <h1>Welcome, {session.user.name}</h1>;\n}"
-  },
-  {
-    "icon": "fa-magnifying-glass",
-    "badge": "badge-modern",
-    "t_en": "8. SEO Mastery, Dynamic Metadata & Sitemaps",
-    "t_ar": "8. احتراف السيو وتوليد خرائط المواقع sitemap.xml",
-    "t_fr": "8. SEO Avancé, Métadonnées Dynamiques & Sitemap",
-    "d_en": "Generate dynamic OpenGraph social cards, canonical URLs, JSON-LD structured data, and automated sitemap.xml and robots.txt files for search engine dominance.",
-    "d_ar": "توليد البيانات الوصفية للمقالات ديناميكياً لتظهر بصور جذابة في شبكات التواصل الاجتماعي، وتوليد خرائط Sitemap تلقائياً لمحركات بحث جوجل.",
-    "d_fr": "Générez des balises Open Graph dynamiques et des fichiers sitemap.xml automatisés pour optimiser votre référencement Google.",
-    "code": "import type { Metadata } from 'next';\n\nexport async function generateMetadata({ params }): Promise<Metadata> {\n  const post = await getPost(params.id);\n  return {\n    title: post.title + ' — Coding Life',\n    description: post.summary,\n    openGraph: {\n      images: [post.coverImage]\n    }\n  };\n}"
-  },
-  {
-    "icon": "fa-shield-cat",
-    "badge": "badge-important",
-    "t_en": "9. Middleware, Geo-Routing & Security Headers",
-    "t_ar": "9. الوسطاء (Middleware) والتوجيه الجغرافي والأمان",
-    "t_fr": "9. Middleware & Sécurité Edge",
-    "d_en": "Run code at the Edge before a request is completed. Enforce authentication redirects, rate limiting, bot protection, and inject Content Security Policies (CSP).",
-    "d_ar": "تنفيذ كود وسيط على سيرفرات Edge قبل وصول الطلب للمستخدم: تحويل الروابط حسب لغة الزائر، وضع حدود للطلبات لمنع الهجمات، وتشفير الترويسات.",
-    "d_fr": "Exécutez du code en amont sur le réseau Edge pour intercepter les requêtes, gérer les redirections et sécuriser les en-têtes HTTP.",
-    "code": "// middleware.ts\nimport { NextResponse } from 'next/server';\nimport type { NextRequest } from 'next/server';\n\nexport function middleware(request: NextRequest) {\n  const token = request.cookies.get('session_token');\n  if (!token && request.nextUrl.pathname.startsWith('/admin')) {\n    return NextResponse.redirect(new URL('/login', request.url));\n  }\n  return NextResponse.next();\n}"
-  },
-  {
-    "icon": "fa-rocket",
-    "badge": "badge-modern",
-    "t_en": "10. Production Deployment, Monitoring & Vercel",
-    "t_ar": "10. النشر في الإنتاج، المراقبة، وأفضل الممارسات",
-    "t_fr": "10. Déploiement en Production & Vercel",
-    "d_en": "Deploy enterprise Next.js applications to Vercel, AWS ECS, or standalone Docker. Configure Speed Insights, OpenTelemetry tracing, and database connection pooling.",
-    "d_ar": "إطلاق تطبيقات Next.js على منصة Vercel أو سيرفرات Docker الخاصة، ومراقبة سرعة الاستجابة، وضبط الاتصال بقواعد البيانات لمنع تجاوز عدد الاتصالات.",
-    "d_fr": "Déployez sur Vercel ou conteneur Docker autonome, configurez le monitoring de performances et préparez l'infrastructure pour la haute charge.",
-    "code": "# Build and test local production bundle\nnpm run build\nnpm run start\n\n# Standalone Docker deployment\nENV PORT=3000\nENV NODE_ENV=production\nCMD [\"node\", \"server.js\"]"
-  }
-];
-
-  const container = document.getElementById('courseLessons');
-  courseLessons.forEach(lesson => {
-    const div = document.createElement('div');
-    div.className = 'lesson-card reveal';
-    
-    let badgeHtml = lesson.badge ? `<span class="badge ${lesson.badge}">${lesson.badge.split('-')[1]}</span>` : '';
-    let codeHtml = lesson.code ? `<div class="code-block"><pre>${lesson.code.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre></div>` : '';
-    
-    div.innerHTML = `
-      <div class="lesson-header">
-        <div class="lesson-icon"><i class="fas ${lesson.icon}"></i></div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-cubes"></i></div>
         <div class="lesson-info">
-          <div data-cl-lang="fr"><h3>${lesson.t_fr}</h3></div>
-          <div data-cl-lang="en"><h3>${lesson.t_en}</h3></div>
-          <div data-cl-lang="ar"><h3>${lesson.t_ar}</h3></div>
-          ${badgeHtml}
+          <div data-cl-lang="fr"><h3>1. Next.js 14 & Architecture App Router</h3></div>
+          <div data-cl-lang="en"><h3>1. Next.js 14 & The App Router Architecture</h3></div>
+          <div data-cl-lang="ar"><h3>1. بنية Next.js 14 ونظام App Router</h3></div>
+          <span class="badge badge-modern">modern</span>
         </div>
       </div>
       <div class="lesson-content">
-        <div data-cl-lang="fr">${lesson.d_fr || ''}</div>
-        <div data-cl-lang="en">${lesson.d_en || ''}</div>
-        <div data-cl-lang="ar">${lesson.d_ar || ''}</div>
-        ${codeHtml}
+        <div data-cl-lang="fr">Next.js est le framework React full-stack de référence. Découvrez comment l'App Router utilise les composants serveur par défaut pour des performances web inégalées.</div>
+        <div data-cl-lang="en">Next.js is the premier React full-stack framework. Learn how the App Router leverages nested directory-based routing, Server Components by default, and streaming SSR to deliver lightning-fast web applications.</div>
+        <div data-cl-lang="ar">نيكست جي اس هو إطار العمل الأقوى لمطوري React. تعرف على معمارية App Router، وكيف تعمل مكونات السيرفر (Server Components) افتراضياً لتحقيق أعلى أداء وسرعة تحميل.</div>
+        <div class="code-block"><pre>// app/page.tsx (React Server Component by default)
+export default async function HomePage() {
+  return (
+    &lt;main className="p-8 max-w-4xl mx-auto"&gt;
+      &lt;h1 className="text-4xl font-bold"&gt;Welcome to Next.js App Router&lt;/h1&gt;
+      &lt;p className="mt-4 text-gray-600"&gt;Rendered securely on the server with zero client-side JavaScript overhead.&lt;/p&gt;
+    &lt;/main&gt;
+  );
+}</pre></div>
       </div>
-    `;
-    container.appendChild(div);
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-folder-tree"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>2. Layouts Imbriqués & Routes Dynamiques</h3></div>
+          <div data-cl-lang="en"><h3>2. Nested Layouts, Templates & Dynamic Routes</h3></div>
+          <div data-cl-lang="ar"><h3>2. التخطيطات المتداخلة والتوجيه الديناميكي</h3></div>
+          <span class="badge badge-modern">modern</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Créez des structures de navigation partagées et immuables avec layout.tsx, et gérez les paramètres d'URL dynamiques avec [slug].</div>
+        <div data-cl-lang="en">Build persistent parent layouts with shared navigation that do not re-render between route transitions. Implement dynamic segment routes using [id] and catch-all routes [...slug].</div>
+        <div data-cl-lang="ar">بناء صفحات Layout رئيسية تشارك الهيدر والفوتر دون إعادة تحميل، وإنشاء روابط ديناميكية للمقالات والمنتجات عبر مجلدات [id] المعكوفة.</div>
+        <div class="code-block"><pre>// app/blog/[id]/page.tsx
+interface PageProps {
+  params: { id: string };
+}
+
+export default function BlogPost({ params }: PageProps) {
+  return (
+    &lt;article className="prose lg:prose-xl"&gt;
+      &lt;h2&gt;Reading Post: #{params.id}&lt;/h2&gt;
+      &lt;p&gt;Dynamic routing handled automatically by directory hierarchy.&lt;/p&gt;
+    &lt;/article&gt;
+  );
+}</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-server"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>3. Actions Serveur & Mutations de Formulaire</h3></div>
+          <div data-cl-lang="en"><h3>3. Server Actions & Form Mutations</h3></div>
+          <div data-cl-lang="ar"><h3>3. دوال السيرفر المباشرة (Server Actions)</h3></div>
+          <span class="badge badge-important">important</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Exécutez du code serveur sécurisé directement depuis vos formulaires avec 'use server', sans créer d'API REST manuelle.</div>
+        <div data-cl-lang="en">Execute secure asynchronous functions directly on the server without creating explicit REST API endpoints. Mutate databases directly from form submissions with built-in progressive enhancement.</div>
+        <div data-cl-lang="ar">تنفيذ دوال برمجية مباشرة على السيرفر بدون الحاجة لبناء endpoints أو controllers. أرسل النماذج وعدل قاعدة البيانات مباشرة بأمان عالٍ.</div>
+        <div class="code-block"><pre>// app/actions.ts
+'use server';
+import { revalidatePath } from 'next/cache';
+
+export async function createPost(formData: FormData) {
+  const title = formData.get('title') as string;
+  // Insert directly into database securely
+  await db.post.create({ data: { title } });
+  revalidatePath('/blog');
+}</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-database"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>4. Récupération de Données & Cache ISR</h3></div>
+          <div data-cl-lang="en"><h3>4. Data Fetching, Caching & Revalidation</h3></div>
+          <div data-cl-lang="ar"><h3>4. جلب البيانات والتخزين المؤقت وإعادة التحقق</h3></div>
+          <span class="badge badge-modern">modern</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Maîtrisez les stratégies de mise en cache du fetch : statique, dynamique et regénération incrémentielle (ISR).</div>
+        <div data-cl-lang="en">Master Next.js fetch cache policies: Static Data (force-cache), Dynamic Data (no-store), and Incremental Static Regeneration (ISR) using revalidate tags.</div>
+        <div data-cl-lang="ar">التحكم في الـ Caching واسترجاع البيانات: الصفحات الثابتة فائقة السرعة، الصفحات الديناميكية المتجددة، والـ ISR لإعادة بناء المحتوى في الخلفية دون تعطيل الزائر.</div>
+        <div class="code-block"><pre>// Fetch data with time-based revalidation (ISR every 60 seconds)
+async function getMarketData() {
+  const res = await fetch('https://api.example.com/rates', {
+    next: { revalidate: 60 } // Cached for 1 minute
   });
-</script>
+  return res.json();
+}</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-network-wired"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>5. Route Handlers & APIs REST</h3></div>
+          <div data-cl-lang="en"><h3>5. Route Handlers & Custom REST APIs</h3></div>
+          <div data-cl-lang="ar"><h3>5. بناء واجهات REST API عبر Route Handlers</h3></div>
+          <span class="badge badge-modern">modern</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Créez des points de terminaison d'API REST complets (GET, POST, DELETE) avec le nouveau standard route.ts.</div>
+        <div data-cl-lang="en">Create backend REST API endpoints using route.ts. Handle GET, POST, PUT, DELETE, and PATCH HTTP methods with standard Web Request and Response objects.</div>
+        <div data-cl-lang="ar">إنشاء نقاط اتصال API داخل نفس مشروع Next.js عبر ملفات route.ts، للتعامل مع طلبات الـ Webhooks والدفع الإلكتروني وتطبيقات الموبايل.</div>
+        <div class="code-block"><pre>// app/api/users/route.ts
+import { NextResponse } from 'next/server';
+
+export async function GET() {
+  const users = await db.user.findMany();
+  return NextResponse.json({ success: true, data: users });
+}
+
+export async function POST(req: Request) {
+  const body = await req.json();
+  return NextResponse.json({ message: 'User created', user: body }, { status: 201 });
+}</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-image"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>6. Optimisation Images & Polices</h3></div>
+          <div data-cl-lang="en"><h3>6. Image, Font & Script Optimization</h3></div>
+          <div data-cl-lang="ar"><h3>6. تحسين الصور والخطوط وسرعة الموقع</h3></div>
+          <span class="badge badge-modern">modern</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Optimisez vos Core Web Vitals automatiquement grâce aux composants natifs next/image et next/font.</div>
+        <div data-cl-lang="en">Achieve 100/100 Google Lighthouse scores using next/image (automatic WebP/AVIF compression, lazy loading, layout shift prevention) and next/font (zero layout shift local Google Fonts).</div>
+        <div data-cl-lang="ar">الحصول على العلامة الكاملة في سرعة الموقع عبر مكونات next/image لتحويل الصور تلقائياً لصيغ AVIF و WebP الحديثة، وتحميل الخطوط محلياً بدون تأخير.</div>
+        <div class="code-block"><pre>import Image from 'next/image';
+import { Outfit } from 'next/font/google';
+
+const outfit = Outfit({ subsets: ['latin'] });
+
+export default function Hero() {
+  return (
+    &lt;div className={outfit.className}&gt;
+      &lt;Image 
+        src="/hero-banner.png" 
+        alt="Platform Banner" 
+        width={1200} 
+        height={630} 
+        priority 
+      /&gt;
+    &lt;/div&gt;
+  );
+}</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-shield-halved"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>7. Authentification & Routes Protégées</h3></div>
+          <div data-cl-lang="en"><h3>7. Authentication & Protected Routes (NextAuth.js)</h3></div>
+          <div data-cl-lang="ar"><h3>7. نظام تسجيل الدخول وحماية الروابط</h3></div>
+          <span class="badge badge-important">important</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Implémentez l'authentification OAuth et par mot de passe avec NextAuth / Auth.js et protégez vos pages privées.</div>
+        <div data-cl-lang="en">Implement modern OAuth authentication (Google, GitHub, credentials) using Auth.js (NextAuth v5). Protect routes and server actions with session checks.</div>
+        <div data-cl-lang="ar">تفعيل تسجيل الدخول الآمن بحسابات جوجل وجيت هاب وحفظ الجلسات المشفرة، وتأمين لوحات التحكم ضد الوصول غير المصرح به.</div>
+        <div class="code-block"><pre>import { auth } from '@/auth';
+import { redirect } from 'next/navigation';
+
+export default async function DashboardPage() {
+  const session = await auth();
+  if (!session?.user) {
+    redirect('/login?callbackUrl=/dashboard');
+  }
+  return &lt;h1&gt;Welcome, {session.user.name}&lt;/h1&gt;;
+}</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-magnifying-glass"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>8. SEO Avancé, Métadonnées Dynamiques & Sitemap</h3></div>
+          <div data-cl-lang="en"><h3>8. SEO Mastery, Dynamic Metadata & Sitemaps</h3></div>
+          <div data-cl-lang="ar"><h3>8. احتراف السيو وتوليد خرائط المواقع sitemap.xml</h3></div>
+          <span class="badge badge-modern">modern</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Générez des balises Open Graph dynamiques et des fichiers sitemap.xml automatisés pour optimiser votre référencement Google.</div>
+        <div data-cl-lang="en">Generate dynamic OpenGraph social cards, canonical URLs, JSON-LD structured data, and automated sitemap.xml and robots.txt files for search engine dominance.</div>
+        <div data-cl-lang="ar">توليد البيانات الوصفية للمقالات ديناميكياً لتظهر بصور جذابة في شبكات التواصل الاجتماعي، وتوليد خرائط Sitemap تلقائياً لمحركات بحث جوجل.</div>
+        <div class="code-block"><pre>import type { Metadata } from 'next';
+
+export async function generateMetadata({ params }): Promise&lt;Metadata&gt; {
+  const post = await getPost(params.id);
+  return {
+    title: post.title + ' — Coding Life',
+    description: post.summary,
+    openGraph: {
+      images: [post.coverImage]
+    }
+  };
+}</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-shield-cat"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>9. Middleware & Sécurité Edge</h3></div>
+          <div data-cl-lang="en"><h3>9. Middleware, Geo-Routing & Security Headers</h3></div>
+          <div data-cl-lang="ar"><h3>9. الوسطاء (Middleware) والتوجيه الجغرافي والأمان</h3></div>
+          <span class="badge badge-important">important</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Exécutez du code en amont sur le réseau Edge pour intercepter les requêtes, gérer les redirections et sécuriser les en-têtes HTTP.</div>
+        <div data-cl-lang="en">Run code at the Edge before a request is completed. Enforce authentication redirects, rate limiting, bot protection, and inject Content Security Policies (CSP).</div>
+        <div data-cl-lang="ar">تنفيذ كود وسيط على سيرفرات Edge قبل وصول الطلب للمستخدم: تحويل الروابط حسب لغة الزائر، وضع حدود للطلبات لمنع الهجمات، وتشفير الترويسات.</div>
+        <div class="code-block"><pre>// middleware.ts
+import { NextResponse } from 'next/server';
+import type { NextRequest } from 'next/server';
+
+export function middleware(request: NextRequest) {
+  const token = request.cookies.get('session_token');
+  if (!token && request.nextUrl.pathname.startsWith('/admin')) {
+    return NextResponse.redirect(new URL('/login', request.url));
+  }
+  return NextResponse.next();
+}</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-rocket"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>10. Déploiement en Production & Vercel</h3></div>
+          <div data-cl-lang="en"><h3>10. Production Deployment, Monitoring & Vercel</h3></div>
+          <div data-cl-lang="ar"><h3>10. النشر في الإنتاج، المراقبة، وأفضل الممارسات</h3></div>
+          <span class="badge badge-modern">modern</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Déployez sur Vercel ou conteneur Docker autonome, configurez le monitoring de performances et préparez l'infrastructure pour la haute charge.</div>
+        <div data-cl-lang="en">Deploy enterprise Next.js applications to Vercel, AWS ECS, or standalone Docker. Configure Speed Insights, OpenTelemetry tracing, and database connection pooling.</div>
+        <div data-cl-lang="ar">إطلاق تطبيقات Next.js على منصة Vercel أو سيرفرات Docker الخاصة، ومراقبة سرعة الاستجابة، وضبط الاتصال بقواعد البيانات لمنع تجاوز عدد الاتصالات.</div>
+        <div class="code-block"><pre># Build and test local production bundle
+npm run build
+npm run start
+
+# Standalone Docker deployment
+ENV PORT=3000
+ENV NODE_ENV=production
+CMD ["node", "server.js"]</pre></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
 
 <script src="docs.js" defer></script>
   <script src="site-polish.js" defer></script>

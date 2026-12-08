@@ -27,6 +27,7 @@
         workshops: "Workshops",
         quiz: "Skills Quiz",
         blog: "Blog",
+        profile: "Learner Profile",
         contactUs: "Contact Us",
         about: "About",
         privacy: "Privacy Policy",
@@ -64,6 +65,7 @@
         workshops: "ورشات العمل",
         quiz: "اختبارات المهارات",
         blog: "المدونة",
+        profile: "ملف المتعلم",
         contactUs: "تواصل معنا",
         about: "من نحن",
         privacy: "سياسة الخصوصية",
@@ -101,6 +103,7 @@
         workshops: "Ateliers",
         quiz: "Quiz de Compétences",
         blog: "Blog",
+        profile: "Profil Apprenant",
         contactUs: "Contactez-nous",
         about: "À propos",
         privacy: "Politique de Confidentialité",
@@ -544,6 +547,7 @@
           <a href="workshops.html">${tr.workshops}</a>
           <a href="tools.html">${t().nav.tools}</a>
           <a href="blog.html">${tr.blog}</a>
+          <a href="profile.html">${tr.profile}</a>
         </div>
         <div class="footer-links">
           <h2>${tr.support}</h2>

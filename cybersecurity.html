@@ -145,152 +145,229 @@
   </div>
 
   <div class="chapters" id="courseLessons">
-    <!-- Lessons rendered via JS -->
-  </div>
-</div>
-
-<script>
-  const courseLessons = [
-  {
-    "icon": "fa-shield-halved",
-    "badge": "badge-modern",
-    "t_en": "1. Security Fundamentals & The CIA Triad",
-    "t_ar": "1. أساسيات الأمن السيبراني ومثلث الحماية (CIA)",
-    "t_fr": "1. Fondamentaux de la Sécurité & Triade CIA",
-    "d_en": "Understand the three foundational pillars of information security: Confidentiality, Integrity, and Availability. Learn threat modeling and defense-in-depth principles.",
-    "d_ar": "الركائز الثلاث الأساسية لأمن المعلومات: السرية، سلامة البيانات، وتوفر الخدمة. فهم نماذج التهديد ومبدأ الدفاع المتعدد الطبقات.",
-    "d_fr": "Découvrez les piliers incontournables de la sécurité informatique : Confidentialité, Intégrité et Disponibilité (Triade CIA).",
-    "code": "# Principle of Least Privilege in Linux\n# Never run web servers as root!\nsudo useradd -r -s /bin/false appuser\nsudo chown -R appuser:appuser /var/www/my-app"
-  },
-  {
-    "icon": "fa-bug",
-    "badge": "badge-important",
-    "t_en": "2. The OWASP Top 10 Web Vulnerabilities",
-    "t_ar": "2. أهم 10 ثغرات ويب حسب تصنيف منظمة OWASP",
-    "t_fr": "2. Le Top 10 OWASP des Failles Web",
-    "d_en": "A comprehensive breakdown of the most critical security risks facing web applications today: Broken Access Control, Cryptographic Failures, and Injection attacks.",
-    "d_ar": "استعراض أهم المخاطر الأمنية التي تستهدف تطبيقات الويب الحديثة، وكيفية حماية قواعد البيانات والجلسات ضد الاختراق.",
-    "d_fr": "Analysez les 10 vulnérabilités les plus critiques selon l'OWASP et comprenez comment les contrer en production.",
-    "code": "// OWASP #1: Broken Access Control Prevention\n// Always verify authorization on the server, not just in UI\nif (post.authorId !== currentUser.id && currentUser.role !== 'admin') {\n  throw new Error('Forbidden: Unauthorized action.');\n}"
-  },
-  {
-    "icon": "fa-database",
-    "badge": "badge-important",
-    "t_en": "3. SQL Injection (SQLi) & Parameterized Queries",
-    "t_ar": "3. ثغرات حقن قواعد البيانات (SQL Injection) والوقاية منها",
-    "t_fr": "3. Injections SQL (SQLi) & Requêtes Préparées",
-    "d_en": "How attackers hijack database servers through unsanitized SQL string concatenation, and how parameterized prepared statements eliminate SQLi entirely.",
-    "d_ar": "كيف يستغل المخترقون حقول الإدخال غير الآمنة للسيطرة على قاعدة البيانات، وكيف تقضي الاستعلامات المجهزة (Prepared Statements) على الثغرة نهائياً.",
-    "d_fr": "Comprenez la mécanique des injections SQL et neutralisez-les à 100% avec les requêtes préparées et paramétrées.",
-    "code": "// VULNERABLE: Direct string interpolation\n// db.query(`SELECT * FROM users WHERE email = '${email}'`);\n\n// SECURE: Parameterized query\nconst query = 'SELECT * FROM users WHERE email = courseLessons AND active = true';\nconst result = await db.query(query, [email]);"
-  },
-  {
-    "icon": "fa-code",
-    "badge": "badge-important",
-    "t_en": "4. Cross-Site Scripting (XSS) Prevention",
-    "t_ar": "4. ثغرات الحقن النصي في المتصفح (XSS) وطرق الحماية",
-    "t_fr": "4. Failles XSS & Assainissement du Contenu",
-    "d_en": "Differentiate Stored, Reflected, and DOM-based XSS. Sanitize user input, implement Content Security Policy (CSP), and configure HTTP-only cookies.",
-    "d_ar": "أنواع ثغرات XSS وكيف تسرق الكوكيز الخاصة بالمستخدمين، مع تطبيق سياسات CSP واستخدام كوكيز HttpOnly المحمية من جافاسكريبت.",
-    "d_fr": "Protégez vos utilisateurs contre le vol de sessions via XSS grâce à l'échappement HTML et aux cookies HttpOnly.",
-    "code": "// Set secure session cookie flags in Node.js / Express\nres.cookie('token', jwtToken, {\n  httpOnly: true,  // JavaScript cannot access this cookie\n  secure: true,    // Sent only over HTTPS\n  sameSite: 'strict'\n});"
-  },
-  {
-    "icon": "fa-envelope-open-text",
-    "badge": "badge-modern",
-    "t_en": "5. Cross-Site Request Forgery (CSRF) & SameSite",
-    "t_ar": "5. هجمات تزوير الطلبات (CSRF) والرموز الآمنة",
-    "t_fr": "5. Protection Anti-CSRF & SameSite Cookies",
-    "d_en": "How malicious websites force users to execute unauthorized commands. Prevent CSRF using anti-CSRF tokens and the modern SameSite=Lax/Strict cookie attribute.",
-    "d_ar": "منع المواقع الخبيثة من إرسال طلبات احتيالية باسم المستخدم المسجل، عبر استخدام توكنات CSRF المشفرة وإعدادات SameSite.",
-    "d_fr": "Empêchez les attaques par usurpation de requêtes grâce aux jetons anti-CSRF et aux attributs SameSite stricts.",
-    "code": "// Express CSRF middleware token verification\napp.post('/transfer-funds', csrfProtection, (req, res) => {\n  // Request verified against secret CSRF token\n  res.send('Transfer successful');\n});"
-  },
-  {
-    "icon": "fa-key",
-    "badge": "badge-modern",
-    "t_en": "6. Secure Password Hashing with Argon2 & Bcrypt",
-    "t_ar": "6. التشفير القوي لكلمات المرور (Argon2 & Bcrypt)",
-    "t_fr": "6. Hachage Sécurisé des Mots de Passe",
-    "d_en": "Never store plaintext passwords or weak MD5/SHA256 hashes. Use salted, computationally expensive key derivation functions: Argon2id or Bcrypt with cost factors.",
-    "d_ar": "حظر تخزين كلمات المرور بصيغتها الأصلية أو خوارزميات MD5 السريعة، واستخدام دوال تشفير بطيئة ومقاومة لأجهزة التعدين مثل Bcrypt و Argon2.",
-    "d_fr": "Ne stockez jamais de mots de passe en clair. Utilisez des fonctions de dérivation lentes avec sel (Argon2 ou Bcrypt).",
-    "code": "import bcrypt from 'bcrypt';\n\n// Hash password with 12 salt rounds\nconst saltRounds = 12;\nconst passwordHash = await bcrypt.hash(plainPassword, saltRounds);\n\n// Verify during login\nconst isMatch = await bcrypt.compare(inputPassword, storedHash);"
-  },
-  {
-    "icon": "fa-id-card",
-    "badge": "badge-modern",
-    "t_en": "7. JWT Security & Token Revocation",
-    "t_ar": "7. تأمين الرموز الرقمية JWT وإلغاء الصلاحيات",
-    "t_fr": "7. Sécurisation des Tokens JWT",
-    "d_en": "Protect JSON Web Tokens from tampering. Avoid the 'none' algorithm flaw, enforce short expiration windows, and use rotating Refresh Tokens in Redis for instant revocation.",
-    "d_ar": "تأمين رموز JWT من التلاعب، وتجنب ثغرة الخوارزمية 'none'، مع استخدام توكنات التحديث (Refresh Tokens) لإلغاء الصلاحيات الفوري عند تسجيل الخروج.",
-    "d_fr": "Évitez les pièges courants des tokens JWT (expiration, algorithme none) et implémentez une révocation instantanée via Redis.",
-    "code": "import jwt from 'jsonwebtoken';\n\n// Sign with RS256 (Asymmetric Private Key)\nconst token = jwt.sign(\n  { sub: user.id, role: user.role },\n  process.env.PRIVATE_KEY,\n  { algorithm: 'RS256', expiresIn: '15m' }\n);"
-  },
-  {
-    "icon": "fa-lock",
-    "badge": "badge-important",
-    "t_en": "8. Transport Layer Security (HTTPS, TLS 1.3 & HSTS)",
-    "t_ar": "8. التشفير أثناء النقل (HTTPS و TLS 1.3 و HSTS)",
-    "t_fr": "8. Chiffrement en Transit (HTTPS & TLS 1.3)",
-    "d_en": "Encrypt all network traffic between clients and servers to defeat Man-in-the-Middle (MitM) eavesdropping. Configure HTTP Strict Transport Security (HSTS).",
-    "d_ar": "تشفير جميع البيانات المنقولة لمنع هجمات التجسس واعتراض الاتصال (MitM)، مع إجبار المتصفح على استخدام HTTPS دائماً عبر ترويسة HSTS.",
-    "d_fr": "Protégez vos échanges réseau contre l'écoute clandestine grâce au protocole TLS 1.3 et aux en-têtes stricts HSTS.",
-    "code": "# Nginx HSTS Configuration Header\nadd_header Strict-Transport-Security \"max-age=63072000; includeSubDomains; preload\" always;\nadd_header X-Content-Type-Options \"nosniff\" always;\nadd_header X-Frame-Options \"DENY\" always;"
-  },
-  {
-    "icon": "fa-gauge-high",
-    "badge": "badge-modern",
-    "t_en": "9. API Rate Limiting, DDoS Mitigation & DoS Defense",
-    "t_ar": "9. حماية الـ APIs وتحديد معدل الطلبات (Rate Limiting)",
-    "t_fr": "9. Limitation de Débit & Protection Anti-DDoS",
-    "d_en": "Defend your authentication endpoints and APIs against brute force credential stuffing, automated bots, and Denial of Service (DoS) attacks using Redis Token Buckets.",
-    "d_ar": "حماية نماذج تسجيل الدخول وواجهات API من هجمات التخمين الآلي وهجمات حجب الخدمة عبر تقييد عدد الطلبات المسموح بها لكل IP.",
-    "d_fr": "Limitez les requêtes excessives sur vos API pour bloquer les attaques par force brute et préserver la disponibilité de vos serveurs.",
-    "code": "import rateLimit from 'express-rate-limit';\n\n// Limit login attempts: 5 per 15 minutes per IP\nexport const loginLimiter = rateLimit({\n  windowMs: 15 * 60 * 1000,\n  max: 5,\n  message: 'Too many login attempts. Please try again later.'\n});"
-  },
-  {
-    "icon": "fa-user-ninja",
-    "badge": "badge-pro",
-    "t_en": "10. Ethical Hacking, Penetration Testing & Bug Bounties",
-    "t_ar": "10. اختبار الاختراق الأخلاقي واكتشاف الثغرات (Pen Testing)",
-    "t_fr": "10. Tests d'Intrusion & Chasse aux Bugs",
-    "d_en": "Learn how white-hat security researchers audit codebases using tools like Burp Suite, Nmap, and OWASP ZAP, and explore responsible disclosure programs.",
-    "d_ar": "تعلم كيف يفحص خبراء الأمان والهاكرز الأخلاقيون البرمجيات باستخدام أدوات مثل Burp Suite و Nmap، والربح من برامج مكافآت الثغرات (Bug Bounties).",
-    "d_fr": "Découvrez les méthodologies des hackers éthiques pour auditer la sécurité des systèmes avec Burp Suite et Nmap.",
-    "code": "# Audit npm packages for known CVE vulnerabilities\nnpm audit\n\n# Automatically fix vulnerable dependencies\nnpm audit fix"
-  }
-];
-
-  const container = document.getElementById('courseLessons');
-  courseLessons.forEach(lesson => {
-    const div = document.createElement('div');
-    div.className = 'lesson-card reveal';
-    
-    let badgeHtml = lesson.badge ? `<span class="badge ${lesson.badge}">${lesson.badge.split('-')[1]}</span>` : '';
-    let codeHtml = lesson.code ? `<div class="code-block"><pre>${lesson.code.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre></div>` : '';
-    
-    div.innerHTML = `
-      <div class="lesson-header">
-        <div class="lesson-icon"><i class="fas ${lesson.icon}"></i></div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-shield-halved"></i></div>
         <div class="lesson-info">
-          <div data-cl-lang="fr"><h3>${lesson.t_fr}</h3></div>
-          <div data-cl-lang="en"><h3>${lesson.t_en}</h3></div>
-          <div data-cl-lang="ar"><h3>${lesson.t_ar}</h3></div>
-          ${badgeHtml}
+          <div data-cl-lang="fr"><h3>1. Fondamentaux de la Sécurité & Triade CIA</h3></div>
+          <div data-cl-lang="en"><h3>1. Security Fundamentals & The CIA Triad</h3></div>
+          <div data-cl-lang="ar"><h3>1. أساسيات الأمن السيبراني ومثلث الحماية (CIA)</h3></div>
+          <span class="badge badge-modern">modern</span>
         </div>
       </div>
       <div class="lesson-content">
-        <div data-cl-lang="fr">${lesson.d_fr || ''}</div>
-        <div data-cl-lang="en">${lesson.d_en || ''}</div>
-        <div data-cl-lang="ar">${lesson.d_ar || ''}</div>
-        ${codeHtml}
+        <div data-cl-lang="fr">Découvrez les piliers incontournables de la sécurité informatique : Confidentialité, Intégrité et Disponibilité (Triade CIA).</div>
+        <div data-cl-lang="en">Understand the three foundational pillars of information security: Confidentiality, Integrity, and Availability. Learn threat modeling and defense-in-depth principles.</div>
+        <div data-cl-lang="ar">الركائز الثلاث الأساسية لأمن المعلومات: السرية، سلامة البيانات، وتوفر الخدمة. فهم نماذج التهديد ومبدأ الدفاع المتعدد الطبقات.</div>
+        <div class="code-block"><pre># Principle of Least Privilege in Linux
+# Never run web servers as root!
+sudo useradd -r -s /bin/false appuser
+sudo chown -R appuser:appuser /var/www/my-app</pre></div>
       </div>
-    `;
-    container.appendChild(div);
-  });
-</script>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-bug"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>2. Le Top 10 OWASP des Failles Web</h3></div>
+          <div data-cl-lang="en"><h3>2. The OWASP Top 10 Web Vulnerabilities</h3></div>
+          <div data-cl-lang="ar"><h3>2. أهم 10 ثغرات ويب حسب تصنيف منظمة OWASP</h3></div>
+          <span class="badge badge-important">important</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Analysez les 10 vulnérabilités les plus critiques selon l'OWASP et comprenez comment les contrer en production.</div>
+        <div data-cl-lang="en">A comprehensive breakdown of the most critical security risks facing web applications today: Broken Access Control, Cryptographic Failures, and Injection attacks.</div>
+        <div data-cl-lang="ar">استعراض أهم المخاطر الأمنية التي تستهدف تطبيقات الويب الحديثة، وكيفية حماية قواعد البيانات والجلسات ضد الاختراق.</div>
+        <div class="code-block"><pre>// OWASP #1: Broken Access Control Prevention
+// Always verify authorization on the server, not just in UI
+if (post.authorId !== currentUser.id && currentUser.role !== 'admin') {
+  throw new Error('Forbidden: Unauthorized action.');
+}</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-database"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>3. Injections SQL (SQLi) & Requêtes Préparées</h3></div>
+          <div data-cl-lang="en"><h3>3. SQL Injection (SQLi) & Parameterized Queries</h3></div>
+          <div data-cl-lang="ar"><h3>3. ثغرات حقن قواعد البيانات (SQL Injection) والوقاية منها</h3></div>
+          <span class="badge badge-important">important</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Comprenez la mécanique des injections SQL et neutralisez-les à 100% avec les requêtes préparées et paramétrées.</div>
+        <div data-cl-lang="en">How attackers hijack database servers through unsanitized SQL string concatenation, and how parameterized prepared statements eliminate SQLi entirely.</div>
+        <div data-cl-lang="ar">كيف يستغل المخترقون حقول الإدخال غير الآمنة للسيطرة على قاعدة البيانات، وكيف تقضي الاستعلامات المجهزة (Prepared Statements) على الثغرة نهائياً.</div>
+        <div class="code-block"><pre>// VULNERABLE: Direct string interpolation
+// db.query(`SELECT * FROM users WHERE email = '${email}'`);
+
+// SECURE: Parameterized query
+const query = 'SELECT * FROM users WHERE email = courseLessons AND active = true';
+const result = await db.query(query, [email]);</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-code"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>4. Failles XSS & Assainissement du Contenu</h3></div>
+          <div data-cl-lang="en"><h3>4. Cross-Site Scripting (XSS) Prevention</h3></div>
+          <div data-cl-lang="ar"><h3>4. ثغرات الحقن النصي في المتصفح (XSS) وطرق الحماية</h3></div>
+          <span class="badge badge-important">important</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Protégez vos utilisateurs contre le vol de sessions via XSS grâce à l'échappement HTML et aux cookies HttpOnly.</div>
+        <div data-cl-lang="en">Differentiate Stored, Reflected, and DOM-based XSS. Sanitize user input, implement Content Security Policy (CSP), and configure HTTP-only cookies.</div>
+        <div data-cl-lang="ar">أنواع ثغرات XSS وكيف تسرق الكوكيز الخاصة بالمستخدمين، مع تطبيق سياسات CSP واستخدام كوكيز HttpOnly المحمية من جافاسكريبت.</div>
+        <div class="code-block"><pre>// Set secure session cookie flags in Node.js / Express
+res.cookie('token', jwtToken, {
+  httpOnly: true,  // JavaScript cannot access this cookie
+  secure: true,    // Sent only over HTTPS
+  sameSite: 'strict'
+});</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-envelope-open-text"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>5. Protection Anti-CSRF & SameSite Cookies</h3></div>
+          <div data-cl-lang="en"><h3>5. Cross-Site Request Forgery (CSRF) & SameSite</h3></div>
+          <div data-cl-lang="ar"><h3>5. هجمات تزوير الطلبات (CSRF) والرموز الآمنة</h3></div>
+          <span class="badge badge-modern">modern</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Empêchez les attaques par usurpation de requêtes grâce aux jetons anti-CSRF et aux attributs SameSite stricts.</div>
+        <div data-cl-lang="en">How malicious websites force users to execute unauthorized commands. Prevent CSRF using anti-CSRF tokens and the modern SameSite=Lax/Strict cookie attribute.</div>
+        <div data-cl-lang="ar">منع المواقع الخبيثة من إرسال طلبات احتيالية باسم المستخدم المسجل، عبر استخدام توكنات CSRF المشفرة وإعدادات SameSite.</div>
+        <div class="code-block"><pre>// Express CSRF middleware token verification
+app.post('/transfer-funds', csrfProtection, (req, res) =&gt; {
+  // Request verified against secret CSRF token
+  res.send('Transfer successful');
+});</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-key"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>6. Hachage Sécurisé des Mots de Passe</h3></div>
+          <div data-cl-lang="en"><h3>6. Secure Password Hashing with Argon2 & Bcrypt</h3></div>
+          <div data-cl-lang="ar"><h3>6. التشفير القوي لكلمات المرور (Argon2 & Bcrypt)</h3></div>
+          <span class="badge badge-modern">modern</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Ne stockez jamais de mots de passe en clair. Utilisez des fonctions de dérivation lentes avec sel (Argon2 ou Bcrypt).</div>
+        <div data-cl-lang="en">Never store plaintext passwords or weak MD5/SHA256 hashes. Use salted, computationally expensive key derivation functions: Argon2id or Bcrypt with cost factors.</div>
+        <div data-cl-lang="ar">حظر تخزين كلمات المرور بصيغتها الأصلية أو خوارزميات MD5 السريعة، واستخدام دوال تشفير بطيئة ومقاومة لأجهزة التعدين مثل Bcrypt و Argon2.</div>
+        <div class="code-block"><pre>import bcrypt from 'bcrypt';
+
+// Hash password with 12 salt rounds
+const saltRounds = 12;
+const passwordHash = await bcrypt.hash(plainPassword, saltRounds);
+
+// Verify during login
+const isMatch = await bcrypt.compare(inputPassword, storedHash);</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-id-card"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>7. Sécurisation des Tokens JWT</h3></div>
+          <div data-cl-lang="en"><h3>7. JWT Security & Token Revocation</h3></div>
+          <div data-cl-lang="ar"><h3>7. تأمين الرموز الرقمية JWT وإلغاء الصلاحيات</h3></div>
+          <span class="badge badge-modern">modern</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Évitez les pièges courants des tokens JWT (expiration, algorithme none) et implémentez une révocation instantanée via Redis.</div>
+        <div data-cl-lang="en">Protect JSON Web Tokens from tampering. Avoid the 'none' algorithm flaw, enforce short expiration windows, and use rotating Refresh Tokens in Redis for instant revocation.</div>
+        <div data-cl-lang="ar">تأمين رموز JWT من التلاعب، وتجنب ثغرة الخوارزمية 'none'، مع استخدام توكنات التحديث (Refresh Tokens) لإلغاء الصلاحيات الفوري عند تسجيل الخروج.</div>
+        <div class="code-block"><pre>import jwt from 'jsonwebtoken';
+
+// Sign with RS256 (Asymmetric Private Key)
+const token = jwt.sign(
+  { sub: user.id, role: user.role },
+  process.env.PRIVATE_KEY,
+  { algorithm: 'RS256', expiresIn: '15m' }
+);</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-lock"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>8. Chiffrement en Transit (HTTPS & TLS 1.3)</h3></div>
+          <div data-cl-lang="en"><h3>8. Transport Layer Security (HTTPS, TLS 1.3 & HSTS)</h3></div>
+          <div data-cl-lang="ar"><h3>8. التشفير أثناء النقل (HTTPS و TLS 1.3 و HSTS)</h3></div>
+          <span class="badge badge-important">important</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Protégez vos échanges réseau contre l'écoute clandestine grâce au protocole TLS 1.3 et aux en-têtes stricts HSTS.</div>
+        <div data-cl-lang="en">Encrypt all network traffic between clients and servers to defeat Man-in-the-Middle (MitM) eavesdropping. Configure HTTP Strict Transport Security (HSTS).</div>
+        <div data-cl-lang="ar">تشفير جميع البيانات المنقولة لمنع هجمات التجسس واعتراض الاتصال (MitM)، مع إجبار المتصفح على استخدام HTTPS دائماً عبر ترويسة HSTS.</div>
+        <div class="code-block"><pre># Nginx HSTS Configuration Header
+add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
+add_header X-Content-Type-Options "nosniff" always;
+add_header X-Frame-Options "DENY" always;</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-gauge-high"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>9. Limitation de Débit & Protection Anti-DDoS</h3></div>
+          <div data-cl-lang="en"><h3>9. API Rate Limiting, DDoS Mitigation & DoS Defense</h3></div>
+          <div data-cl-lang="ar"><h3>9. حماية الـ APIs وتحديد معدل الطلبات (Rate Limiting)</h3></div>
+          <span class="badge badge-modern">modern</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Limitez les requêtes excessives sur vos API pour bloquer les attaques par force brute et préserver la disponibilité de vos serveurs.</div>
+        <div data-cl-lang="en">Defend your authentication endpoints and APIs against brute force credential stuffing, automated bots, and Denial of Service (DoS) attacks using Redis Token Buckets.</div>
+        <div data-cl-lang="ar">حماية نماذج تسجيل الدخول وواجهات API من هجمات التخمين الآلي وهجمات حجب الخدمة عبر تقييد عدد الطلبات المسموح بها لكل IP.</div>
+        <div class="code-block"><pre>import rateLimit from 'express-rate-limit';
+
+// Limit login attempts: 5 per 15 minutes per IP
+export const loginLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 5,
+  message: 'Too many login attempts. Please try again later.'
+});</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-user-ninja"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>10. Tests d'Intrusion & Chasse aux Bugs</h3></div>
+          <div data-cl-lang="en"><h3>10. Ethical Hacking, Penetration Testing & Bug Bounties</h3></div>
+          <div data-cl-lang="ar"><h3>10. اختبار الاختراق الأخلاقي واكتشاف الثغرات (Pen Testing)</h3></div>
+          <span class="badge badge-pro">pro</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Découvrez les méthodologies des hackers éthiques pour auditer la sécurité des systèmes avec Burp Suite et Nmap.</div>
+        <div data-cl-lang="en">Learn how white-hat security researchers audit codebases using tools like Burp Suite, Nmap, and OWASP ZAP, and explore responsible disclosure programs.</div>
+        <div data-cl-lang="ar">تعلم كيف يفحص خبراء الأمان والهاكرز الأخلاقيون البرمجيات باستخدام أدوات مثل Burp Suite و Nmap، والربح من برامج مكافآت الثغرات (Bug Bounties).</div>
+        <div class="code-block"><pre># Audit npm packages for known CVE vulnerabilities
+npm audit
+
+# Automatically fix vulnerable dependencies
+npm audit fix</pre></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
 
 <script src="docs.js" defer></script>
   <script src="site-polish.js" defer></script>

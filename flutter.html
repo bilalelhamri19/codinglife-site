@@ -129,205 +129,300 @@
   </div>
 
   <div class="chapters" id="flutterLessons">
-    <!-- Lessons will be injected here -->
-  </div>
-</div>
-
-<script>
-  const flutterLessons = [
-    {
-      icon: "fa-question-circle",
-      badge: "badge-modern",
-      t_fr: "1. Qu'est-ce que Flutter ?",
-      d_fr: "Flutter est un framework créé par Google qui vous permet de développer des applications pour Android, iOS, Web et Desktop avec un seul code source. Le langage utilisé est Dart.",
-      t_en: "1. What is Flutter?",
-      d_en: "Flutter is a framework created by Google that allows you to develop applications for Android, iOS, Web, and Desktop from a single codebase. It uses the Dart language.",
-      t_ar: "1. ما هو Flutter؟",
-      d_ar: "فلاتر هو إطار عمل من إنشاء جوجل يتيح لك تطوير تطبيقات للأندرويد، iOS، الويب وسطح المكتب من قاعدة كود واحدة. اللغة المستخدمة هي Dart."
-    },
-    {
-      icon: "fa-download",
-      badge: "badge-important",
-      t_fr: "2. Installation",
-      d_fr: "Téléchargez le Flutter SDK sur flutter.dev, ajoutez-le au PATH, et installez Android Studio avec les plugins Flutter et Dart.",
-      code: "flutter doctor",
-      t_en: "2. Installation",
-      d_en: "Download the Flutter SDK from flutter.dev, add it to your PATH, and install Android Studio with Flutter and Dart plugins.",
-      t_ar: "2. التثبيت",
-      d_ar: "قم بتحميل Flutter SDK من flutter.dev، وأضفه إلى المسار (PATH)، وقم بتثبيت Android Studio مع إضافات Flutter و Dart."
-    },
-    {
-      icon: "fa-rocket",
-      badge: "badge-modern",
-      t_fr: "3. Première Application",
-      d_fr: "Créez votre premier projet avec 'flutter create' et modifiez le fichier main.dart.",
-      code: "import 'package:flutter/material.dart';\n\nvoid main() => runApp(MyApp());\n\nclass MyApp extends StatelessWidget {\n  @override\n  Widget build(BuildContext context) {\n    return MaterialApp(\n      home: Scaffold(\n        appBar: AppBar(title: Text('Hello World')),\n        body: Center(child: Text('Bonjour! 👋')),\n      ),\n    );\n  }\n}",
-      t_en: "3. First Application",
-      d_en: "Create your first project with 'flutter create' and modify the main.dart file.",
-      t_ar: "3. أول تطبيق",
-      d_ar: "أنشئ مشروعك الأول باستخدام 'flutter create' وقم بتعديل ملف main.dart."
-    },
-    {
-      icon: "fa-cubes",
-      badge: "badge-important",
-      t_fr: "4. Les Widgets — La Base",
-      d_fr: "Dans Flutter, tout est un Widget ! Les StatelessWidget ne changent pas, tandis que les StatefulWidget sont dynamiques.",
-      t_en: "4. Widgets — The Foundation",
-      d_en: "In Flutter, everything is a Widget! StatelessWidget remains static, while StatefulWidget is dynamic.",
-      t_ar: "4. الـ Widgets — الأساس",
-      d_ar: "في فلاتر، كل شيء هو Widget! الـ StatelessWidget لا يتغير، بينما الـ StatefulWidget ديناميكي."
-    },
-    {
-      icon: "fa-paint-brush",
-      badge: "badge-pro",
-      t_fr: "5. Les Widgets Essentiels",
-      d_fr: "Maîtrisez les composants de base : Text, Container, Row (horizontal), Column (vertical), Image, Bouton et TextField.",
-      code: "Column(\n  children: [\n    Text('Ligne 1'),\n    Row(children: [Icon(Icons.star), Text('Etoile')]),\n    ElevatedButton(onPressed: () {}, child: Text('Cliquez')),\n  ],\n)",
-      t_en: "5. Essential Widgets",
-      d_en: "Master basic components: Text, Container, Row (horizontal), Column (vertical), Image, Button, and TextField.",
-      t_ar: "5. الـ Widgets الأساسية",
-      d_ar: "أتقن المكونات الأساسية: Text، Container، Row (أفقي)، Column (عمودي)، Image، Button و TextField."
-    },
-    {
-      icon: "fa-sync",
-      badge: "badge-important",
-      t_fr: "6. StatefulWidget & setState",
-      d_fr: "Utilisez setState() pour informer Flutter qu'il doit mettre à jour l'interface utilisateur quand les données changent.",
-      code: "setState(() {\n  count++;\n});",
-      t_en: "6. StatefulWidget & setState",
-      d_en: "Use setState() to notify Flutter that it needs to update the UI when data changes.",
-      t_ar: "6. StatefulWidget و setState",
-      d_ar: "استخدم setState() لإبلاغ فلاتر بضرورة تحديث واجهة المستخدم عند تغير البيانات."
-    },
-    {
-      icon: "fa-map-signs",
-      badge: "badge-pro",
-      t_fr: "7. Navigation",
-      d_fr: "Passez d'un écran à l'autre en utilisant Navigator.push() pour avancer et Navigator.pop() pour revenir.",
-      code: "Navigator.push(\n  context,\n  MaterialPageRoute(builder: (context) => DetailScreen()),\n);",
-      t_en: "7. Navigation",
-      d_en: "Move between screens using Navigator.push() to move forward and Navigator.pop() to return.",
-      t_ar: "7. التنقل (Navigation)",
-      d_ar: "انتقل بين الشاشات باستخدام Navigator.push() للذهاب و Navigator.pop() للعودة."
-    },
-    {
-      icon: "fa-list",
-      badge: "badge-modern",
-      t_fr: "8. ListView",
-      d_fr: "Affichez des listes d'éléments de manière performante avec ListView.builder.",
-      code: "ListView.builder(\n  itemCount: 10,\n  itemBuilder: (context, index) => ListTile(title: Text('Item $index')),\n)",
-      t_en: "8. ListView",
-      d_en: "Display lists of items efficiently using ListView.builder.",
-      t_ar: "8. ListView",
-      d_ar: "اعرض قوائم العناصر بكفاءة باستخدام ListView.builder."
-    },
-    {
-      icon: "fa-globe",
-      badge: "badge-pro",
-      t_fr: "9. HTTP & API",
-      d_fr: "Récupérez des données depuis Internet en utilisant le package http et jsonDecode.",
-      code: "final response = await http.get(Uri.parse(url));\nvar data = jsonDecode(response.body);",
-      t_en: "9. HTTP & API",
-      d_en: "Fetch data from the internet using the http package and jsonDecode.",
-      t_ar: "9. HTTP و API",
-      d_ar: "جلب البيانات من الإنترنت باستخدام حزمة http و jsonDecode."
-    },
-    {
-      icon: "fa-project-diagram",
-      badge: "badge-important",
-      t_fr: "10. Gestion d'État — Provider",
-      d_fr: "Le Provider permet de partager des données entre plusieurs écrans sans passer par les constructeurs.",
-      code: "class CounterProvider extends ChangeNotifier {\n  int count = 0;\n  void increment() { count++; notifyListeners(); }\n}",
-      t_en: "10. State Management — Provider",
-      d_en: "Provider allows data sharing across multiple screens without constructor passing.",
-      t_ar: "10. إدارة الحالة — Provider",
-      d_ar: "يسمح Provider بمشاركة البيانات عبر شاشات متعددة دون تمريرها عبر المنشئات."
-    },
-    {
-      icon: "fa-database",
-      badge: "badge-pro",
-      t_fr: "11. Stockage Local",
-      d_fr: "Sauvegardez des petites données comme des préférences utilisateur avec SharedPreferences.",
-      code: "final prefs = await SharedPreferences.getInstance();\nawait prefs.setString('key', 'value');",
-      t_en: "11. Local Storage",
-      d_en: "Save small data like user preferences using SharedPreferences.",
-      t_ar: "11. التخزين المحلي",
-      d_ar: "حفظ البيانات الصغيرة مثل تفضيلات المستخدم باستخدام SharedPreferences."
-    },
-    {
-      icon: "fa-palette",
-      badge: "badge-modern",
-      t_fr: "12. Thème & Couleurs",
-      d_fr: "Personnalisez l'apparence globale de votre application avec ThemeData.",
-      code: "MaterialApp(\n  theme: ThemeData(primarySwatch: Colors.blue),\n)",
-      t_en: "12. Themes & Colors",
-      d_en: "Customize the global appearance of your application with ThemeData.",
-      t_ar: "12. الثيمات والألوان",
-      d_ar: "خصص المظهر العام لتطبيقك باستخدام ThemeData."
-    },
-    {
-      icon: "fa-folder-open",
-      badge: "badge-pro",
-      t_fr: "13. Structure du Projet",
-      d_fr: "Organisez votre code en dossiers : screens, widgets, models, services et providers.",
-      t_en: "13. Project Structure",
-      d_en: "Organize your code into folders: screens, widgets, models, services, and providers.",
-      t_ar: "13. هيكلة المشروع",
-      d_ar: "نظم كودك في مجلدات: screens، widgets، models، services و providers."
-    },
-    {
-      icon: "fa-lightbulb",
-      badge: "badge-modern",
-      t_fr: "14. Conseils de Pro",
-      d_fr: "Utilisez 'hot reload' pour voir les changements, 'const' pour la performance et 'final' pour l'immuabilité.",
-      t_en: "14. Pro Tips",
-      d_en: "Use 'hot reload' for instant changes, 'const' for performance, and 'final' for immutability.",
-      t_ar: "14. نصائح للمحترفين",
-      d_ar: "استخدم 'hot reload' لرؤية التغييرات فوراً، 'const' للأداء و 'final' للثبات."
-    },
-    {
-      icon: "fa-road",
-      badge: "badge-pro",
-      t_fr: "15. Feuille de Route",
-      d_fr: "Apprenez dans l'ordre : Dart -> Widgets -> Navigation -> API -> Provider -> Firebase.",
-      t_en: "15. Roadmap",
-      d_en: "Learn in order: Dart -> Widgets -> Navigation -> API -> Provider -> Firebase.",
-      t_ar: "15. خارطة الطريق",
-      d_ar: "تعلم بالترتيب: Dart -> Widgets -> Navigation -> API -> Provider -> Firebase."
-    }
-  ];
-
-  const chaptersContainer = document.getElementById('flutterLessons');
-  
-  function render(lesson) {
-    const div = document.createElement('div');
-    div.className = 'lesson-card reveal';
-    
-    let badgeHtml = lesson.badge ? `<span class="badge ${lesson.badge}">${lesson.badge.split('-')[1]}</span>` : '';
-    let codeHtml = lesson.code ? `<div class="code-block"><pre>${lesson.code.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre></div>` : '';
-    
-    div.innerHTML = `
-      <div class="lesson-header">
-        <div class="lesson-icon"><i class="fas ${lesson.icon}"></i></div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-question-circle"></i></div>
         <div class="lesson-info">
-          <div data-cl-lang="fr"><h3>${lesson.t_fr}</h3></div>
-          <div data-cl-lang="en"><h3>${lesson.t_en}</h3></div>
-          <div data-cl-lang="ar"><h3>${lesson.t_ar}</h3></div>
-          ${badgeHtml}
+          <div data-cl-lang="fr"><h3>1. Qu'est-ce que Flutter ?</h3></div>
+          <div data-cl-lang="en"><h3>1. What is Flutter?</h3></div>
+          <div data-cl-lang="ar"><h3>1. ما هو Flutter؟</h3></div>
+          <span class="badge badge-modern">modern</span>
         </div>
       </div>
       <div class="lesson-content">
-        <div data-cl-lang="fr">${lesson.d_fr || ''}</div>
-        <div data-cl-lang="en">${lesson.d_en || ''}</div>
-        <div data-cl-lang="ar">${lesson.d_ar || ''}</div>
-        ${codeHtml}
+        <div data-cl-lang="fr">Flutter est un framework créé par Google qui vous permet de développer des applications pour Android, iOS, Web et Desktop avec un seul code source. Le langage utilisé est Dart.</div>
+        <div data-cl-lang="en">Flutter is a framework created by Google that allows you to develop applications for Android, iOS, Web, and Desktop from a single codebase. It uses the Dart language.</div>
+        <div data-cl-lang="ar">فلاتر هو إطار عمل من إنشاء جوجل يتيح لك تطوير تطبيقات للأندرويد، iOS، الويب وسطح المكتب من قاعدة كود واحدة. اللغة المستخدمة هي Dart.</div>
+        
       </div>
-    `;
-    chaptersContainer.appendChild(div);
-  }
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-download"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>2. Installation</h3></div>
+          <div data-cl-lang="en"><h3>2. Installation</h3></div>
+          <div data-cl-lang="ar"><h3>2. التثبيت</h3></div>
+          <span class="badge badge-important">important</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Téléchargez le Flutter SDK sur flutter.dev, ajoutez-le au PATH, et installez Android Studio avec les plugins Flutter et Dart.</div>
+        <div data-cl-lang="en">Download the Flutter SDK from flutter.dev, add it to your PATH, and install Android Studio with Flutter and Dart plugins.</div>
+        <div data-cl-lang="ar">قم بتحميل Flutter SDK من flutter.dev، وأضفه إلى المسار (PATH)، وقم بتثبيت Android Studio مع إضافات Flutter و Dart.</div>
+        <div class="code-block"><pre>flutter doctor</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-rocket"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>3. Première Application</h3></div>
+          <div data-cl-lang="en"><h3>3. First Application</h3></div>
+          <div data-cl-lang="ar"><h3>3. أول تطبيق</h3></div>
+          <span class="badge badge-modern">modern</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Créez votre premier projet avec 'flutter create' et modifiez le fichier main.dart.</div>
+        <div data-cl-lang="en">Create your first project with 'flutter create' and modify the main.dart file.</div>
+        <div data-cl-lang="ar">أنشئ مشروعك الأول باستخدام 'flutter create' وقم بتعديل ملف main.dart.</div>
+        <div class="code-block"><pre>import 'package:flutter/material.dart';
 
-  flutterLessons.forEach(l => render(l));
-</script>
+void main() =&gt; runApp(MyApp());
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(title: Text('Hello World')),
+        body: Center(child: Text('Bonjour! 👋')),
+      ),
+    );
+  }
+}</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-cubes"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>4. Les Widgets — La Base</h3></div>
+          <div data-cl-lang="en"><h3>4. Widgets — The Foundation</h3></div>
+          <div data-cl-lang="ar"><h3>4. الـ Widgets — الأساس</h3></div>
+          <span class="badge badge-important">important</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Dans Flutter, tout est un Widget ! Les StatelessWidget ne changent pas, tandis que les StatefulWidget sont dynamiques.</div>
+        <div data-cl-lang="en">In Flutter, everything is a Widget! StatelessWidget remains static, while StatefulWidget is dynamic.</div>
+        <div data-cl-lang="ar">في فلاتر، كل شيء هو Widget! الـ StatelessWidget لا يتغير، بينما الـ StatefulWidget ديناميكي.</div>
+        
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-paint-brush"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>5. Les Widgets Essentiels</h3></div>
+          <div data-cl-lang="en"><h3>5. Essential Widgets</h3></div>
+          <div data-cl-lang="ar"><h3>5. الـ Widgets الأساسية</h3></div>
+          <span class="badge badge-pro">pro</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Maîtrisez les composants de base : Text, Container, Row (horizontal), Column (vertical), Image, Bouton et TextField.</div>
+        <div data-cl-lang="en">Master basic components: Text, Container, Row (horizontal), Column (vertical), Image, Button, and TextField.</div>
+        <div data-cl-lang="ar">أتقن المكونات الأساسية: Text، Container، Row (أفقي)، Column (عمودي)، Image، Button و TextField.</div>
+        <div class="code-block"><pre>Column(
+  children: [
+    Text('Ligne 1'),
+    Row(children: [Icon(Icons.star), Text('Etoile')]),
+    ElevatedButton(onPressed: () {}, child: Text('Cliquez')),
+  ],
+)</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-sync"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>6. StatefulWidget & setState</h3></div>
+          <div data-cl-lang="en"><h3>6. StatefulWidget & setState</h3></div>
+          <div data-cl-lang="ar"><h3>6. StatefulWidget و setState</h3></div>
+          <span class="badge badge-important">important</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Utilisez setState() pour informer Flutter qu'il doit mettre à jour l'interface utilisateur quand les données changent.</div>
+        <div data-cl-lang="en">Use setState() to notify Flutter that it needs to update the UI when data changes.</div>
+        <div data-cl-lang="ar">استخدم setState() لإبلاغ فلاتر بضرورة تحديث واجهة المستخدم عند تغير البيانات.</div>
+        <div class="code-block"><pre>setState(() {
+  count++;
+});</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-map-signs"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>7. Navigation</h3></div>
+          <div data-cl-lang="en"><h3>7. Navigation</h3></div>
+          <div data-cl-lang="ar"><h3>7. التنقل (Navigation)</h3></div>
+          <span class="badge badge-pro">pro</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Passez d'un écran à l'autre en utilisant Navigator.push() pour avancer et Navigator.pop() pour revenir.</div>
+        <div data-cl-lang="en">Move between screens using Navigator.push() to move forward and Navigator.pop() to return.</div>
+        <div data-cl-lang="ar">انتقل بين الشاشات باستخدام Navigator.push() للذهاب و Navigator.pop() للعودة.</div>
+        <div class="code-block"><pre>Navigator.push(
+  context,
+  MaterialPageRoute(builder: (context) =&gt; DetailScreen()),
+);</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-list"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>8. ListView</h3></div>
+          <div data-cl-lang="en"><h3>8. ListView</h3></div>
+          <div data-cl-lang="ar"><h3>8. ListView</h3></div>
+          <span class="badge badge-modern">modern</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Affichez des listes d'éléments de manière performante avec ListView.builder.</div>
+        <div data-cl-lang="en">Display lists of items efficiently using ListView.builder.</div>
+        <div data-cl-lang="ar">اعرض قوائم العناصر بكفاءة باستخدام ListView.builder.</div>
+        <div class="code-block"><pre>ListView.builder(
+  itemCount: 10,
+  itemBuilder: (context, index) =&gt; ListTile(title: Text('Item $index')),
+)</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-globe"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>9. HTTP & API</h3></div>
+          <div data-cl-lang="en"><h3>9. HTTP & API</h3></div>
+          <div data-cl-lang="ar"><h3>9. HTTP و API</h3></div>
+          <span class="badge badge-pro">pro</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Récupérez des données depuis Internet en utilisant le package http et jsonDecode.</div>
+        <div data-cl-lang="en">Fetch data from the internet using the http package and jsonDecode.</div>
+        <div data-cl-lang="ar">جلب البيانات من الإنترنت باستخدام حزمة http و jsonDecode.</div>
+        <div class="code-block"><pre>final response = await http.get(Uri.parse(url));
+var data = jsonDecode(response.body);</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-project-diagram"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>10. Gestion d'État — Provider</h3></div>
+          <div data-cl-lang="en"><h3>10. State Management — Provider</h3></div>
+          <div data-cl-lang="ar"><h3>10. إدارة الحالة — Provider</h3></div>
+          <span class="badge badge-important">important</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Le Provider permet de partager des données entre plusieurs écrans sans passer par les constructeurs.</div>
+        <div data-cl-lang="en">Provider allows data sharing across multiple screens without constructor passing.</div>
+        <div data-cl-lang="ar">يسمح Provider بمشاركة البيانات عبر شاشات متعددة دون تمريرها عبر المنشئات.</div>
+        <div class="code-block"><pre>class CounterProvider extends ChangeNotifier {
+  int count = 0;
+  void increment() { count++; notifyListeners(); }
+}</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-database"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>11. Stockage Local</h3></div>
+          <div data-cl-lang="en"><h3>11. Local Storage</h3></div>
+          <div data-cl-lang="ar"><h3>11. التخزين المحلي</h3></div>
+          <span class="badge badge-pro">pro</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Sauvegardez des petites données comme des préférences utilisateur avec SharedPreferences.</div>
+        <div data-cl-lang="en">Save small data like user preferences using SharedPreferences.</div>
+        <div data-cl-lang="ar">حفظ البيانات الصغيرة مثل تفضيلات المستخدم باستخدام SharedPreferences.</div>
+        <div class="code-block"><pre>final prefs = await SharedPreferences.getInstance();
+await prefs.setString('key', 'value');</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-palette"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>12. Thème & Couleurs</h3></div>
+          <div data-cl-lang="en"><h3>12. Themes & Colors</h3></div>
+          <div data-cl-lang="ar"><h3>12. الثيمات والألوان</h3></div>
+          <span class="badge badge-modern">modern</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Personnalisez l'apparence globale de votre application avec ThemeData.</div>
+        <div data-cl-lang="en">Customize the global appearance of your application with ThemeData.</div>
+        <div data-cl-lang="ar">خصص المظهر العام لتطبيقك باستخدام ThemeData.</div>
+        <div class="code-block"><pre>MaterialApp(
+  theme: ThemeData(primarySwatch: Colors.blue),
+)</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-folder-open"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>13. Structure du Projet</h3></div>
+          <div data-cl-lang="en"><h3>13. Project Structure</h3></div>
+          <div data-cl-lang="ar"><h3>13. هيكلة المشروع</h3></div>
+          <span class="badge badge-pro">pro</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Organisez votre code en dossiers : screens, widgets, models, services et providers.</div>
+        <div data-cl-lang="en">Organize your code into folders: screens, widgets, models, services, and providers.</div>
+        <div data-cl-lang="ar">نظم كودك في مجلدات: screens، widgets، models، services و providers.</div>
+        
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-lightbulb"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>14. Conseils de Pro</h3></div>
+          <div data-cl-lang="en"><h3>14. Pro Tips</h3></div>
+          <div data-cl-lang="ar"><h3>14. نصائح للمحترفين</h3></div>
+          <span class="badge badge-modern">modern</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Utilisez 'hot reload' pour voir les changements, 'const' pour la performance et 'final' pour l'immuabilité.</div>
+        <div data-cl-lang="en">Use 'hot reload' for instant changes, 'const' for performance, and 'final' for immutability.</div>
+        <div data-cl-lang="ar">استخدم 'hot reload' لرؤية التغييرات فوراً، 'const' للأداء و 'final' للثبات.</div>
+        
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-road"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>15. Feuille de Route</h3></div>
+          <div data-cl-lang="en"><h3>15. Roadmap</h3></div>
+          <div data-cl-lang="ar"><h3>15. خارطة الطريق</h3></div>
+          <span class="badge badge-pro">pro</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Apprenez dans l'ordre : Dart -> Widgets -> Navigation -> API -> Provider -> Firebase.</div>
+        <div data-cl-lang="en">Learn in order: Dart -> Widgets -> Navigation -> API -> Provider -> Firebase.</div>
+        <div data-cl-lang="ar">تعلم بالترتيب: Dart -> Widgets -> Navigation -> API -> Provider -> Firebase.</div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+
 
 <script src="docs.js" defer></script>
   <script src="site-polish.js" defer></script>

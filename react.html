@@ -129,153 +129,182 @@
   </div>
 
   <div class="chapters" id="reactLessons">
-    <!-- Lessons will be injected here -->
-  </div>
-</div>
-
-<script>
-  const reactLessons = [
-    {
-      icon: "fa-info-circle",
-      badge: "badge-modern",
-      t_fr: "1. Qu'est-ce que React ?",
-      d_fr: "React est une bibliothèque JavaScript pour créer des interfaces utilisateur basées sur des composants.",
-      t_en: "1. What is React?",
-      d_en: "React is a JavaScript library for building user interfaces based on reusable components.",
-      t_ar: "1. ما هو React؟",
-      d_ar: "React هي مكتبة جافا سكريبت لبناء واجهات المستخدم تعتمد على المكونات."
-    },
-    {
-      icon: "fa-code",
-      badge: "badge-important",
-      t_fr: "2. JSX (JavaScript XML)",
-      d_fr: "JSX est une extension de syntaxe qui ressemble à du HTML mais fonctionne dans du JavaScript.",
-      code: "const element = <h1>Bonjour!</h1>;",
-      t_en: "2. JSX (JavaScript XML)",
-      d_en: "JSX is a syntax extension for JavaScript that looks like HTML and is used to describe what the UI should look like.",
-      t_ar: "2. تقنية JSX",
-      d_ar: "JSX هي إضافة لصيغة جافا سكريبت تشبه HTML وتستخدم لوصف واجهة المستخدم."
-    },
-    {
-      icon: "fa-cubes",
-      badge: "badge-important",
-      t_fr: "3. Composants",
-      d_fr: "Divisez votre interface en petits morceaux réutilisables.",
-      code: "function Welcome() {\n  return <h1>Bienvenue</h1>;\n}",
-      t_en: "3. Components",
-      d_en: "Break down your UI into small, independent, and reusable pieces called components.",
-      t_ar: "3. المكونات (Components)",
-      d_ar: "قسم واجهة المستخدم إلى قطع صغيرة مستقلة وقابلة لإعادة الاستخدام."
-    },
-    {
-      icon: "fa-exchange-alt",
-      badge: "badge-modern",
-      t_fr: "4. Props (Propriétés)",
-      d_fr: "Passez des données d'un composant parent à un composant enfant.",
-      code: "<Welcome name='Ali' />",
-      t_en: "4. Props (Properties)",
-      d_en: "Pass data from parent components to child components using read-only properties called props.",
-      t_ar: "4. الـ Props",
-      d_ar: "مرر البيانات من المكونات الأب إلى المكونات الابن باستخدام الـ Props."
-    },
-    {
-      icon: "fa-vial",
-      badge: "badge-important",
-      t_fr: "5. useState Hook",
-      d_fr: "Gérez l'état interne de vos composants fonctionnels.",
-      code: "const [count, setCount] = useState(0);",
-      t_en: "5. useState Hook",
-      d_en: "Manage local state within functional components using the useState hook.",
-      t_ar: "5. الـ useState Hook",
-      d_ar: "إدارة الحالة المحلية داخل المكونات باستخدام الـ useState."
-    },
-    {
-      icon: "fa-bolt",
-      badge: "badge-pro",
-      t_fr: "6. useEffect Hook",
-      d_fr: "Gérez les effets de bord comme les appels API ou les timers.",
-      code: "useEffect(() => { fetch(...) }, []);",
-      t_en: "6. useEffect Hook",
-      d_en: "Handle side effects like data fetching, manual DOM changes, or subscriptions with useEffect.",
-      t_ar: "6. الـ useEffect Hook",
-      d_ar: "التعامل مع الآثار الجانبية مثل جلب البيانات باستخدام الـ useEffect."
-    },
-    {
-      icon: "fa-list",
-      badge: "badge-modern",
-      t_fr: "7. Listes et Keys",
-      d_fr: "Affichez des collections d'éléments en utilisant la méthode .map().",
-      code: "items.map(item => <li key={item.id}>{item.text}</li>)",
-      t_en: "7. Lists & Keys",
-      d_en: "Render collections of elements efficiently using the map() function and unique keys.",
-      t_ar: "7. القوائم والمفاتيح",
-      d_ar: "اعرض مجموعات من العناصر بكفاءة باستخدام map والمفاتيح الفريدة."
-    },
-    {
-      icon: "fa-wpforms",
-      badge: "badge-modern",
-      t_fr: "8. Formulaires (Controlled Components)",
-      d_fr: "Liez la valeur des champs de formulaire à l'état de React.",
-      code: "<input value={name} onChange={e => setName(e.target.value)} />",
-      t_en: "8. Controlled Forms",
-      d_en: "Link form field values to React state to create controlled components.",
-      t_ar: "8. النماذج المحكومة",
-      d_ar: "اربط قيم حقول النماذج بحالة React لإنشاء مكونات محكومة."
-    },
-    {
-      icon: "fa-project-diagram",
-      badge: "badge-pro",
-      t_fr: "9. Context API",
-      d_fr: "Partagez des données globalement sans passer par les props à chaque niveau.",
-      t_en: "9. Context API",
-      d_en: "Share global data across your entire component tree without prop-drilling.",
-      t_ar: "9. Context API",
-      d_ar: "شارك البيانات عالمياً عبر شجرة المكونات دون الحاجة لـ prop-drilling."
-    },
-    {
-      icon: "fa-route",
-      badge: "badge-pro",
-      t_fr: "10. React Router",
-      d_fr: "Gérez la navigation entre différentes pages dans votre SPA.",
-      code: "<Route path='/about' element={<About />} />",
-      t_en: "10. React Router",
-      d_en: "Manage navigation and URL routing within your single-page application.",
-      t_ar: "10. React Router",
-      d_ar: "إدارة التنقل والروابط داخل تطبيق الصفحة الواحدة الخاص بك."
-    }
-  ];
-
-  const chaptersContainer = document.getElementById('reactLessons');
-  
-  function render(lesson) {
-    const div = document.createElement('div');
-    div.className = 'lesson-card reveal';
-    
-    let badgeHtml = lesson.badge ? `<span class="badge ${lesson.badge}">${lesson.badge.split('-')[1]}</span>` : '';
-    let codeHtml = lesson.code ? `<div class="code-block"><pre>${lesson.code.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre></div>` : '';
-    
-    div.innerHTML = `
-      <div class="lesson-header">
-        <div class="lesson-icon"><i class="fas ${lesson.icon}"></i></div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-info-circle"></i></div>
         <div class="lesson-info">
-          <div data-cl-lang="fr"><h3>${lesson.t_fr}</h3></div>
-          <div data-cl-lang="en"><h3>${lesson.t_en}</h3></div>
-          <div data-cl-lang="ar"><h3>${lesson.t_ar}</h3></div>
-          ${badgeHtml}
+          <div data-cl-lang="fr"><h3>1. Qu'est-ce que React ?</h3></div>
+          <div data-cl-lang="en"><h3>1. What is React?</h3></div>
+          <div data-cl-lang="ar"><h3>1. ما هو React؟</h3></div>
+          <span class="badge badge-modern">modern</span>
         </div>
       </div>
       <div class="lesson-content">
-        <div data-cl-lang="fr">${lesson.d_fr || ''}</div>
-        <div data-cl-lang="en">${lesson.d_en || ''}</div>
-        <div data-cl-lang="ar">${lesson.d_ar || ''}</div>
-        ${codeHtml}
+        <div data-cl-lang="fr">React est une bibliothèque JavaScript pour créer des interfaces utilisateur basées sur des composants.</div>
+        <div data-cl-lang="en">React is a JavaScript library for building user interfaces based on reusable components.</div>
+        <div data-cl-lang="ar">React هي مكتبة جافا سكريبت لبناء واجهات المستخدم تعتمد على المكونات.</div>
+        
       </div>
-    `;
-    chaptersContainer.appendChild(div);
-  }
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-code"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>2. JSX (JavaScript XML)</h3></div>
+          <div data-cl-lang="en"><h3>2. JSX (JavaScript XML)</h3></div>
+          <div data-cl-lang="ar"><h3>2. تقنية JSX</h3></div>
+          <span class="badge badge-important">important</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">JSX est une extension de syntaxe qui ressemble à du HTML mais fonctionne dans du JavaScript.</div>
+        <div data-cl-lang="en">JSX is a syntax extension for JavaScript that looks like HTML and is used to describe what the UI should look like.</div>
+        <div data-cl-lang="ar">JSX هي إضافة لصيغة جافا سكريبت تشبه HTML وتستخدم لوصف واجهة المستخدم.</div>
+        <div class="code-block"><pre>const element = &lt;h1&gt;Bonjour!&lt;/h1&gt;;</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-cubes"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>3. Composants</h3></div>
+          <div data-cl-lang="en"><h3>3. Components</h3></div>
+          <div data-cl-lang="ar"><h3>3. المكونات (Components)</h3></div>
+          <span class="badge badge-important">important</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Divisez votre interface en petits morceaux réutilisables.</div>
+        <div data-cl-lang="en">Break down your UI into small, independent, and reusable pieces called components.</div>
+        <div data-cl-lang="ar">قسم واجهة المستخدم إلى قطع صغيرة مستقلة وقابلة لإعادة الاستخدام.</div>
+        <div class="code-block"><pre>function Welcome() {
+  return &lt;h1&gt;Bienvenue&lt;/h1&gt;;
+}</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-exchange-alt"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>4. Props (Propriétés)</h3></div>
+          <div data-cl-lang="en"><h3>4. Props (Properties)</h3></div>
+          <div data-cl-lang="ar"><h3>4. الـ Props</h3></div>
+          <span class="badge badge-modern">modern</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Passez des données d'un composant parent à un composant enfant.</div>
+        <div data-cl-lang="en">Pass data from parent components to child components using read-only properties called props.</div>
+        <div data-cl-lang="ar">مرر البيانات من المكونات الأب إلى المكونات الابن باستخدام الـ Props.</div>
+        <div class="code-block"><pre>&lt;Welcome name='Ali' /&gt;</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-vial"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>5. useState Hook</h3></div>
+          <div data-cl-lang="en"><h3>5. useState Hook</h3></div>
+          <div data-cl-lang="ar"><h3>5. الـ useState Hook</h3></div>
+          <span class="badge badge-important">important</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Gérez l'état interne de vos composants fonctionnels.</div>
+        <div data-cl-lang="en">Manage local state within functional components using the useState hook.</div>
+        <div data-cl-lang="ar">إدارة الحالة المحلية داخل المكونات باستخدام الـ useState.</div>
+        <div class="code-block"><pre>const [count, setCount] = useState(0);</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-bolt"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>6. useEffect Hook</h3></div>
+          <div data-cl-lang="en"><h3>6. useEffect Hook</h3></div>
+          <div data-cl-lang="ar"><h3>6. الـ useEffect Hook</h3></div>
+          <span class="badge badge-pro">pro</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Gérez les effets de bord comme les appels API ou les timers.</div>
+        <div data-cl-lang="en">Handle side effects like data fetching, manual DOM changes, or subscriptions with useEffect.</div>
+        <div data-cl-lang="ar">التعامل مع الآثار الجانبية مثل جلب البيانات باستخدام الـ useEffect.</div>
+        <div class="code-block"><pre>useEffect(() =&gt; { fetch(...) }, []);</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-list"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>7. Listes et Keys</h3></div>
+          <div data-cl-lang="en"><h3>7. Lists & Keys</h3></div>
+          <div data-cl-lang="ar"><h3>7. القوائم والمفاتيح</h3></div>
+          <span class="badge badge-modern">modern</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Affichez des collections d'éléments en utilisant la méthode .map().</div>
+        <div data-cl-lang="en">Render collections of elements efficiently using the map() function and unique keys.</div>
+        <div data-cl-lang="ar">اعرض مجموعات من العناصر بكفاءة باستخدام map والمفاتيح الفريدة.</div>
+        <div class="code-block"><pre>items.map(item =&gt; &lt;li key={item.id}&gt;{item.text}&lt;/li&gt;)</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-wpforms"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>8. Formulaires (Controlled Components)</h3></div>
+          <div data-cl-lang="en"><h3>8. Controlled Forms</h3></div>
+          <div data-cl-lang="ar"><h3>8. النماذج المحكومة</h3></div>
+          <span class="badge badge-modern">modern</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Liez la valeur des champs de formulaire à l'état de React.</div>
+        <div data-cl-lang="en">Link form field values to React state to create controlled components.</div>
+        <div data-cl-lang="ar">اربط قيم حقول النماذج بحالة React لإنشاء مكونات محكومة.</div>
+        <div class="code-block"><pre>&lt;input value={name} onChange={e =&gt; setName(e.target.value)} /&gt;</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-project-diagram"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>9. Context API</h3></div>
+          <div data-cl-lang="en"><h3>9. Context API</h3></div>
+          <div data-cl-lang="ar"><h3>9. Context API</h3></div>
+          <span class="badge badge-pro">pro</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Partagez des données globalement sans passer par les props à chaque niveau.</div>
+        <div data-cl-lang="en">Share global data across your entire component tree without prop-drilling.</div>
+        <div data-cl-lang="ar">شارك البيانات عالمياً عبر شجرة المكونات دون الحاجة لـ prop-drilling.</div>
+        
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-route"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>10. React Router</h3></div>
+          <div data-cl-lang="en"><h3>10. React Router</h3></div>
+          <div data-cl-lang="ar"><h3>10. React Router</h3></div>
+          <span class="badge badge-pro">pro</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Gérez la navigation entre différentes pages dans votre SPA.</div>
+        <div data-cl-lang="en">Manage navigation and URL routing within your single-page application.</div>
+        <div data-cl-lang="ar">إدارة التنقل والروابط داخل تطبيق الصفحة الواحدة الخاص بك.</div>
+        <div class="code-block"><pre>&lt;Route path='/about' element={&lt;About /&gt;} /&gt;</pre></div>
+      </div>
+    </div>
+  </div>
+</div>
 
-  reactLessons.forEach(l => render(l));
-</script>
+
 
 <script src="docs.js" defer></script>
   <script src="site-polish.js" defer></script>

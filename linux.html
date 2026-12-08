@@ -145,152 +145,222 @@
   </div>
 
   <div class="chapters" id="courseLessons">
-    <!-- Lessons rendered via JS -->
-  </div>
-</div>
-
-<script>
-  const courseLessons = [
-  {
-    "icon": "fa-terminal",
-    "badge": "badge-modern",
-    "t_en": "1. Essential Terminal Commands",
-    "t_ar": "1. أوامر الطرفية الأساسية والتنقل",
-    "t_fr": "1. Commandes Essentielles & Navigation",
-    "d_en": "Master core shell navigation and file commands: ls, cd, pwd, mkdir, rm, cp, mv, cat, less, and clear.",
-    "d_ar": "إتقان أوامر التصفح والملفات الأساسية في سطر الأوامر: التنقل، الإنشاء، الحذف، والنسخ السريع.",
-    "d_fr": "Maîtrisez les commandes fondamentales du terminal pour naviguer et manipuler les fichiers sans interface graphique.",
-    "code": "# List files with detailed human-readable info\nls -lah\n\n# Create nested directories safely\nmkdir -p projects/web/src"
-  },
-  {
-    "icon": "fa-folder-tree",
-    "badge": "badge-modern",
-    "t_en": "2. Linux File System Hierarchy",
-    "t_ar": "2. هيكلية ملفات لينكس وتنظيم النظام",
-    "t_fr": "2. Arborescence du Système Linux",
-    "d_en": "Understand the FHS structure: /etc for configs, /var for logs, /bin and /usr for binaries, and /home for users.",
-    "d_ar": "فهم بنية المجلدات في نظام لينكس: مجلد الإعدادات /etc، السجلات /var، والملفات التنفيذية /bin.",
-    "d_fr": "Comprenez le rôle de chaque dossier racine (/etc, /var/log, /usr/bin) selon la norme FHS.",
-    "code": "# Check disk usage across mounts\ndf -h\n\n# Inspect size of directories\ndu -sh /var/log/*"
-  },
-  {
-    "icon": "fa-user-lock",
-    "badge": "badge-important",
-    "t_en": "3. Permissions & Ownership (chmod, chown)",
-    "t_ar": "3. صلاحيات الملفات والمستخدمين (chmod, chown)",
-    "t_fr": "3. Permissions & Propriétaires (chmod, chown)",
-    "d_en": "Understand read, write, execute (rwx) octal permissions (755, 644, 400), user groups, and ownership transfer.",
-    "d_ar": "فهم صلاحيات القراءة والكتابة والتنفيذ (rwx) بنظام الأرقام الثماني (755, 644) وتعيين المجموعات والمالكين.",
-    "d_fr": "Gérez les droits de lecture, écriture et exécution (rwx) ainsi que les propriétaires d'utilisateurs et groupes.",
-    "code": "# Make script executable\nchmod +x deploy.sh\n\n# Change owner and group recursively\nsudo chown -R www-data:www-data /var/www/html"
-  },
-  {
-    "icon": "fa-microchip",
-    "badge": "badge-modern",
-    "t_en": "4. Process Management & System Monitoring",
-    "t_ar": "4. إدارة العمليات ومراقبة أداء السيرفر",
-    "t_fr": "4. Gestion des Processus & Monitoring",
-    "d_en": "Inspect CPU and RAM metrics with top, htop, and ps. Manage background processes and send signals with kill.",
-    "d_ar": "مراقبة استهلاك المعالج والذاكرة العشوائية عبر top و htop وإدارة البرامج في الخلفية وإنهاء العمليات العالقة.",
-    "d_fr": "Surveillez les ressources système (RAM, CPU) et gérez le cycle de vie des processus avec ps, kill et htop.",
-    "code": "# Find process using port 8080\nsudo lsof -i :8080\n\n# Gracefully stop a process\nkill -15 12450"
-  },
-  {
-    "icon": "fa-box-open",
-    "badge": "badge-modern",
-    "t_en": "5. Package Management (apt, dnf, pacman)",
-    "t_ar": "5. إدارة وتثبيت الحزم والبرامج",
-    "t_fr": "5. Gestionnaires de Paquets",
-    "d_en": "Update system repositories, install developer packages, clean orphaned dependencies, and manage software sources.",
-    "d_ar": "تحديث مستودعات النظام، تثبيت أدوات التطوير، وتنظيف الحزم القديمة عبر apt أو dnf.",
-    "d_fr": "Installez et maintenez vos paquets logiciels à jour de manière sécurisée avec apt sur Debian/Ubuntu.",
-    "code": "# Update repository cache and upgrade system packages\nsudo apt update && sudo apt upgrade -y\n\n# Install essential developer build tools\nsudo apt install -y build-essential curl git"
-  },
-  {
-    "icon": "fa-magnifying-glass",
-    "badge": "badge-modern",
-    "t_en": "6. Text Processing with grep, sed, and awk",
-    "t_ar": "6. معالجة وتصفية النصوص عبر grep و sed و awk",
-    "t_fr": "6. Traitement de Texte (grep, sed, awk)",
-    "d_en": "Search server log files, perform regex stream replacements, and extract structured columns without opening an editor.",
-    "d_ar": "البحث داخل السجلات الضخمة، استبدال النصوص عبر التعابير النمطية، واستخراج الأعمدة بدقة عالية.",
-    "d_fr": "Filtrez et transformez des flux de données et des journaux d'erreurs directement en ligne de commande.",
-    "code": "# Find 500 errors in Nginx access logs\ngrep ' 500 ' /var/log/nginx/access.log | awk '{print $1, $7}'\n\n# In-place replace in config file\nsed -i 's/DEBUG=True/DEBUG=False/g' config.env"
-  },
-  {
-    "icon": "fa-scroll",
-    "badge": "badge-modern",
-    "t_en": "7. Bash Shell Scripting & Automation",
-    "t_ar": "7. برمجة سكربتات باش وأتمتة المهام اليومية",
-    "t_fr": "7. Scripts Bash & Automatisation",
-    "d_en": "Write automated backup and maintenance scripts using variables, conditionals, loops, functions, and exit codes.",
-    "d_ar": "كتابة سكربتات لأتمتة النسخ الاحتياطي وإدارة السيرفرات بالاعتماد على الشروط والدوال وأكواد الخروج.",
-    "d_fr": "Automatisez vos tâches récurrentes avec des scripts Bash comprenant variables, boucles et gestion d'erreurs.",
-    "code": "#!/bin/bash\nset -e\nBACKUP_DIR=\"/backup/$(date +%F)\"\nmkdir -p \"$BACKUP_DIR\"\ntar -czf \"$BACKUP_DIR/data.tar.gz\" /var/www\necho \"Backup completed successfully!\""
-  },
-  {
-    "icon": "fa-key",
-    "badge": "badge-important",
-    "t_en": "8. Secure Remote Access with SSH & Key Pairs",
-    "t_ar": "8. الاتصال الآمن بالسيرفرات عن بعد عبر SSH",
-    "t_fr": "8. Accès Distant Sécurisé via SSH",
-    "d_en": "Generate ED25519 cryptographic key pairs, disable password authentication on remote servers, and configure ~/.ssh/config.",
-    "d_ar": "توليد مفاتيح تشفير قوية، إيقاف تسجيل الدخول بكلمات المرور في السيرفرات، وإعداد ملف ssh config.",
-    "d_fr": "Sécurisez vos accès serveurs avec des clés asymétriques ED25519 et configurez vos alias de connexion.",
-    "code": "# Generate modern secure SSH key\nssh-keygen -t ed25519 -C \"admin@codinglife.site\"\n\n# Copy public key to remote VPS\nssh-copy-id user@server-ip"
-  },
-  {
-    "icon": "fa-gear",
-    "badge": "badge-modern",
-    "t_en": "9. Systemd Services, Daemons & Cron Jobs",
-    "t_ar": "9. إدارة الخدمات الدائمة وجدولة المهام (Systemd & Cron)",
-    "t_fr": "9. Services Systemd & Tâches Cron",
-    "d_en": "Configure background daemons that auto-restart on crashes or system reboot, and schedule recurring tasks with crontab.",
-    "d_ar": "إنشاء خدمات نظام تضمن إعادة تشغيل تطبيقك عند توقفه أو إعادة تشغيل السيرفر، وجدولة المهام عبر Cron.",
-    "d_fr": "Créez des services système robustes qui redémarrent automatiquement et planifiez des tâches périodiques.",
-    "code": "# Control background system service\nsudo systemctl daemon-reload\nsudo systemctl enable --now my-app.service\nsudo systemctl status my-app.service"
-  },
-  {
-    "icon": "fa-shield-halved",
-    "badge": "badge-modern",
-    "t_en": "10. Firewall Configuration & Server Hardening",
-    "t_ar": "10. تأمين السيرفر وإعداد الجدار الناري (UFW)",
-    "t_fr": "10. Pare-feu UFW & Sécurisation Serveur",
-    "d_en": "Close unnecessary ports, configure UFW (Uncomplicated Firewall), install Fail2ban, and protect production VPS servers from brute force attacks.",
-    "d_ar": "إغلاق المنافذ غير المستخدمة، ضبط الجدار الناري UFW، واستخدام Fail2ban لمنع هجمات التخمين.",
-    "d_fr": "Verrouillez les ports de votre serveur avec UFW et configurez Fail2ban pour bloquer les tentatives d'intrusion.",
-    "code": "# Configure standard server firewall\nsudo ufw default deny incoming\nsudo ufw default allow outgoing\nsudo ufw allow ssh\nsudo ufw allow http\nsudo ufw allow https\nsudo ufw enable"
-  }
-];
-
-  const container = document.getElementById('courseLessons');
-  courseLessons.forEach(lesson => {
-    const div = document.createElement('div');
-    div.className = 'lesson-card reveal';
-    
-    let badgeHtml = lesson.badge ? `<span class="badge ${lesson.badge}">${lesson.badge.split('-')[1]}</span>` : '';
-    let codeHtml = lesson.code ? `<div class="code-block"><pre>${lesson.code.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre></div>` : '';
-    
-    div.innerHTML = `
-      <div class="lesson-header">
-        <div class="lesson-icon"><i class="fas ${lesson.icon}"></i></div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-terminal"></i></div>
         <div class="lesson-info">
-          <div data-cl-lang="fr"><h3>${lesson.t_fr}</h3></div>
-          <div data-cl-lang="en"><h3>${lesson.t_en}</h3></div>
-          <div data-cl-lang="ar"><h3>${lesson.t_ar}</h3></div>
-          ${badgeHtml}
+          <div data-cl-lang="fr"><h3>1. Commandes Essentielles & Navigation</h3></div>
+          <div data-cl-lang="en"><h3>1. Essential Terminal Commands</h3></div>
+          <div data-cl-lang="ar"><h3>1. أوامر الطرفية الأساسية والتنقل</h3></div>
+          <span class="badge badge-modern">modern</span>
         </div>
       </div>
       <div class="lesson-content">
-        <div data-cl-lang="fr">${lesson.d_fr || ''}</div>
-        <div data-cl-lang="en">${lesson.d_en || ''}</div>
-        <div data-cl-lang="ar">${lesson.d_ar || ''}</div>
-        ${codeHtml}
+        <div data-cl-lang="fr">Maîtrisez les commandes fondamentales du terminal pour naviguer et manipuler les fichiers sans interface graphique.</div>
+        <div data-cl-lang="en">Master core shell navigation and file commands: ls, cd, pwd, mkdir, rm, cp, mv, cat, less, and clear.</div>
+        <div data-cl-lang="ar">إتقان أوامر التصفح والملفات الأساسية في سطر الأوامر: التنقل، الإنشاء، الحذف، والنسخ السريع.</div>
+        <div class="code-block"><pre># List files with detailed human-readable info
+ls -lah
+
+# Create nested directories safely
+mkdir -p projects/web/src</pre></div>
       </div>
-    `;
-    container.appendChild(div);
-  });
-</script>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-folder-tree"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>2. Arborescence du Système Linux</h3></div>
+          <div data-cl-lang="en"><h3>2. Linux File System Hierarchy</h3></div>
+          <div data-cl-lang="ar"><h3>2. هيكلية ملفات لينكس وتنظيم النظام</h3></div>
+          <span class="badge badge-modern">modern</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Comprenez le rôle de chaque dossier racine (/etc, /var/log, /usr/bin) selon la norme FHS.</div>
+        <div data-cl-lang="en">Understand the FHS structure: /etc for configs, /var for logs, /bin and /usr for binaries, and /home for users.</div>
+        <div data-cl-lang="ar">فهم بنية المجلدات في نظام لينكس: مجلد الإعدادات /etc، السجلات /var، والملفات التنفيذية /bin.</div>
+        <div class="code-block"><pre># Check disk usage across mounts
+df -h
+
+# Inspect size of directories
+du -sh /var/log/*</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-user-lock"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>3. Permissions & Propriétaires (chmod, chown)</h3></div>
+          <div data-cl-lang="en"><h3>3. Permissions & Ownership (chmod, chown)</h3></div>
+          <div data-cl-lang="ar"><h3>3. صلاحيات الملفات والمستخدمين (chmod, chown)</h3></div>
+          <span class="badge badge-important">important</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Gérez les droits de lecture, écriture et exécution (rwx) ainsi que les propriétaires d'utilisateurs et groupes.</div>
+        <div data-cl-lang="en">Understand read, write, execute (rwx) octal permissions (755, 644, 400), user groups, and ownership transfer.</div>
+        <div data-cl-lang="ar">فهم صلاحيات القراءة والكتابة والتنفيذ (rwx) بنظام الأرقام الثماني (755, 644) وتعيين المجموعات والمالكين.</div>
+        <div class="code-block"><pre># Make script executable
+chmod +x deploy.sh
+
+# Change owner and group recursively
+sudo chown -R www-data:www-data /var/www/html</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-microchip"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>4. Gestion des Processus & Monitoring</h3></div>
+          <div data-cl-lang="en"><h3>4. Process Management & System Monitoring</h3></div>
+          <div data-cl-lang="ar"><h3>4. إدارة العمليات ومراقبة أداء السيرفر</h3></div>
+          <span class="badge badge-modern">modern</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Surveillez les ressources système (RAM, CPU) et gérez le cycle de vie des processus avec ps, kill et htop.</div>
+        <div data-cl-lang="en">Inspect CPU and RAM metrics with top, htop, and ps. Manage background processes and send signals with kill.</div>
+        <div data-cl-lang="ar">مراقبة استهلاك المعالج والذاكرة العشوائية عبر top و htop وإدارة البرامج في الخلفية وإنهاء العمليات العالقة.</div>
+        <div class="code-block"><pre># Find process using port 8080
+sudo lsof -i :8080
+
+# Gracefully stop a process
+kill -15 12450</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-box-open"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>5. Gestionnaires de Paquets</h3></div>
+          <div data-cl-lang="en"><h3>5. Package Management (apt, dnf, pacman)</h3></div>
+          <div data-cl-lang="ar"><h3>5. إدارة وتثبيت الحزم والبرامج</h3></div>
+          <span class="badge badge-modern">modern</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Installez et maintenez vos paquets logiciels à jour de manière sécurisée avec apt sur Debian/Ubuntu.</div>
+        <div data-cl-lang="en">Update system repositories, install developer packages, clean orphaned dependencies, and manage software sources.</div>
+        <div data-cl-lang="ar">تحديث مستودعات النظام، تثبيت أدوات التطوير، وتنظيف الحزم القديمة عبر apt أو dnf.</div>
+        <div class="code-block"><pre># Update repository cache and upgrade system packages
+sudo apt update && sudo apt upgrade -y
+
+# Install essential developer build tools
+sudo apt install -y build-essential curl git</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-magnifying-glass"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>6. Traitement de Texte (grep, sed, awk)</h3></div>
+          <div data-cl-lang="en"><h3>6. Text Processing with grep, sed, and awk</h3></div>
+          <div data-cl-lang="ar"><h3>6. معالجة وتصفية النصوص عبر grep و sed و awk</h3></div>
+          <span class="badge badge-modern">modern</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Filtrez et transformez des flux de données et des journaux d'erreurs directement en ligne de commande.</div>
+        <div data-cl-lang="en">Search server log files, perform regex stream replacements, and extract structured columns without opening an editor.</div>
+        <div data-cl-lang="ar">البحث داخل السجلات الضخمة، استبدال النصوص عبر التعابير النمطية، واستخراج الأعمدة بدقة عالية.</div>
+        <div class="code-block"><pre># Find 500 errors in Nginx access logs
+grep ' 500 ' /var/log/nginx/access.log | awk '{print $1, $7}'
+
+# In-place replace in config file
+sed -i 's/DEBUG=True/DEBUG=False/g' config.env</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-scroll"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>7. Scripts Bash & Automatisation</h3></div>
+          <div data-cl-lang="en"><h3>7. Bash Shell Scripting & Automation</h3></div>
+          <div data-cl-lang="ar"><h3>7. برمجة سكربتات باش وأتمتة المهام اليومية</h3></div>
+          <span class="badge badge-modern">modern</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Automatisez vos tâches récurrentes avec des scripts Bash comprenant variables, boucles et gestion d'erreurs.</div>
+        <div data-cl-lang="en">Write automated backup and maintenance scripts using variables, conditionals, loops, functions, and exit codes.</div>
+        <div data-cl-lang="ar">كتابة سكربتات لأتمتة النسخ الاحتياطي وإدارة السيرفرات بالاعتماد على الشروط والدوال وأكواد الخروج.</div>
+        <div class="code-block"><pre>#!/bin/bash
+set -e
+BACKUP_DIR="/backup/$(date +%F)"
+mkdir -p "$BACKUP_DIR"
+tar -czf "$BACKUP_DIR/data.tar.gz" /var/www
+echo "Backup completed successfully!"</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-key"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>8. Accès Distant Sécurisé via SSH</h3></div>
+          <div data-cl-lang="en"><h3>8. Secure Remote Access with SSH & Key Pairs</h3></div>
+          <div data-cl-lang="ar"><h3>8. الاتصال الآمن بالسيرفرات عن بعد عبر SSH</h3></div>
+          <span class="badge badge-important">important</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Sécurisez vos accès serveurs avec des clés asymétriques ED25519 et configurez vos alias de connexion.</div>
+        <div data-cl-lang="en">Generate ED25519 cryptographic key pairs, disable password authentication on remote servers, and configure ~/.ssh/config.</div>
+        <div data-cl-lang="ar">توليد مفاتيح تشفير قوية، إيقاف تسجيل الدخول بكلمات المرور في السيرفرات، وإعداد ملف ssh config.</div>
+        <div class="code-block"><pre># Generate modern secure SSH key
+ssh-keygen -t ed25519 -C "admin@codinglife.site"
+
+# Copy public key to remote VPS
+ssh-copy-id user@server-ip</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-gear"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>9. Services Systemd & Tâches Cron</h3></div>
+          <div data-cl-lang="en"><h3>9. Systemd Services, Daemons & Cron Jobs</h3></div>
+          <div data-cl-lang="ar"><h3>9. إدارة الخدمات الدائمة وجدولة المهام (Systemd & Cron)</h3></div>
+          <span class="badge badge-modern">modern</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Créez des services système robustes qui redémarrent automatiquement et planifiez des tâches périodiques.</div>
+        <div data-cl-lang="en">Configure background daemons that auto-restart on crashes or system reboot, and schedule recurring tasks with crontab.</div>
+        <div data-cl-lang="ar">إنشاء خدمات نظام تضمن إعادة تشغيل تطبيقك عند توقفه أو إعادة تشغيل السيرفر، وجدولة المهام عبر Cron.</div>
+        <div class="code-block"><pre># Control background system service
+sudo systemctl daemon-reload
+sudo systemctl enable --now my-app.service
+sudo systemctl status my-app.service</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-shield-halved"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>10. Pare-feu UFW & Sécurisation Serveur</h3></div>
+          <div data-cl-lang="en"><h3>10. Firewall Configuration & Server Hardening</h3></div>
+          <div data-cl-lang="ar"><h3>10. تأمين السيرفر وإعداد الجدار الناري (UFW)</h3></div>
+          <span class="badge badge-modern">modern</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Verrouillez les ports de votre serveur avec UFW et configurez Fail2ban pour bloquer les tentatives d'intrusion.</div>
+        <div data-cl-lang="en">Close unnecessary ports, configure UFW (Uncomplicated Firewall), install Fail2ban, and protect production VPS servers from brute force attacks.</div>
+        <div data-cl-lang="ar">إغلاق المنافذ غير المستخدمة، ضبط الجدار الناري UFW، واستخدام Fail2ban لمنع هجمات التخمين.</div>
+        <div class="code-block"><pre># Configure standard server firewall
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw allow ssh
+sudo ufw allow http
+sudo ufw allow https
+sudo ufw enable</pre></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
 
 <script src="docs.js" defer></script>
   <script src="site-polish.js" defer></script>

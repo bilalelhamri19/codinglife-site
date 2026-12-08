@@ -129,152 +129,187 @@
   </div>
 
   <div class="chapters" id="gitLessons">
-    <!-- Lessons will be injected here -->
-  </div>
-</div>
-
-<script>
-  const gitLessons = [
-    {
-      icon: "fa-info-circle",
-      badge: "badge-modern",
-      t_fr: "1. Qu'est-ce que Git ?",
-      d_fr: "Git est un système de contrôle de version décentralisé qui permet de suivre les modifications de votre code.",
-      t_en: "1. What is Git?",
-      d_en: "Git is a decentralized version control system used to track changes in source code during development.",
-      t_ar: "1. ما هو Git؟",
-      d_ar: "جيت هو نظام لا مركزي للتحكم في الإصدارات يستخدم لتتبع التغييرات في الكود."
-    },
-    {
-      icon: "fa-terminal",
-      badge: "badge-important",
-      t_fr: "2. Initialisation et Commits",
-      d_fr: "Créez un dépôt et enregistrez vos premières modifications.",
-      code: "git init\ngit add .\ngit commit -m 'Premier commit'",
-      t_en: "2. Init & Commits",
-      d_en: "Initialize a repository and save your first set of changes using commits.",
-      t_ar: "2. التهيئة والـ Commits",
-      d_ar: "قم بتهيئة مستودع جديد واحفظ تغييراتك الأولى."
-    },
-    {
-      icon: "fa-history",
-      badge: "badge-modern",
-      t_fr: "3. Historique et Statut",
-      d_fr: "Vérifiez l'état de vos fichiers et consultez l'historique des modifications.",
-      code: "git status\ngit log --oneline",
-      t_en: "3. History & Status",
-      d_en: "Check the state of your files and view the history of all changes made to the project.",
-      t_ar: "3. التاريخ والحالة",
-      d_ar: "تحقق من حالة ملفاتك واطلع على تاريخ التغييرات."
-    },
-    {
-      icon: "fa-code-branch",
-      badge: "badge-important",
-      t_fr: "4. Les Branches",
-      d_fr: "Créez des branches pour travailler sur de nouvelles fonctionnalités sans casser le code principal.",
-      code: "git branch feature-x\ngit checkout feature-x",
-      t_en: "4. Branching",
-      d_en: "Create branches to work on new features independently without affecting the main codebase.",
-      t_ar: "4. الفروع (Branches)",
-      d_ar: "أنشئ فروعاً للعمل على ميزات جديدة بشكل مستقل."
-    },
-    {
-      icon: "fa-object-group",
-      badge: "badge-modern",
-      t_fr: "5. Merge (Fusion)",
-      d_fr: "Fusionnez vos branches une fois le travail terminé.",
-      code: "git checkout main\ngit merge feature-x",
-      t_en: "5. Merging",
-      d_en: "Merge your feature branches back into the main branch once the work is complete.",
-      t_ar: "5. الدمج (Merge)",
-      d_ar: "قم بدمج فروع الميزات في الفرع الرئيسي بعد انتهاء العمل."
-    },
-    {
-      icon: "fa-cloud-upload-alt",
-      badge: "badge-important",
-      t_fr: "6. Dépôts Distants (GitHub)",
-      d_fr: "Envoyez votre code sur des plateformes comme GitHub, GitLab ou Bitbucket.",
-      code: "git remote add origin url\ngit push -u origin main",
-      t_en: "6. Remote Repos (GitHub)",
-      d_en: "Connect your local repository to remote platforms like GitHub for backup and collaboration.",
-      t_ar: "6. المستودعات البعيدة",
-      d_ar: "اربط مستودعك المحلي بمنصات مثل GitHub للنسخ الاحتياطي والتعاون."
-    },
-    {
-      icon: "fa-sync-alt",
-      badge: "badge-modern",
-      t_fr: "7. Pull et Fetch",
-      d_fr: "Récupérez les dernières modifications de vos collaborateurs.",
-      code: "git pull origin main",
-      t_en: "7. Pull & Fetch",
-      d_en: "Download and integrate the latest changes from your team into your local project.",
-      t_ar: "7. جلب التحديثات",
-      d_ar: "قم بجلب وتحديث كودك بآخر تغييرات زملائك."
-    },
-    {
-      icon: "fa-exclamation-triangle",
-      badge: "badge-pro",
-      t_fr: "8. Conflits de Fusion",
-      d_fr: "Apprenez à résoudre les conflits lorsque deux personnes modifient la même ligne.",
-      t_en: "8. Merge Conflicts",
-      d_en: "Learn how to resolve conflicts that occur when multiple people edit the same lines of code.",
-      t_ar: "8. تعارض الدمج",
-      d_ar: "تعلم كيفية حل التعارضات عند تعديل نفس الأسطر من قبل أشخاص مختلفين."
-    },
-    {
-      icon: "fa-undo",
-      badge: "badge-pro",
-      t_fr: "9. Revenir en arrière",
-      d_fr: "Utilisez reset, revert et stash pour annuler des erreurs ou sauvegarder temporairement votre travail.",
-      code: "git checkout -- file.txt\ngit stash",
-      t_en: "9. Undoing Changes",
-      d_en: "Use reset, revert, and stash to undo mistakes or temporarily save unfinished work.",
-      t_ar: "9. التراجع عن التغييرات",
-      d_ar: "استخدم reset و revert للتراجع عن الأخطاء أو stash لحفظ العمل مؤقتاً."
-    },
-    {
-      icon: "fa-check-double",
-      badge: "badge-pro",
-      t_fr: "10. Git Flow et Pull Requests",
-      d_fr: "Adoptez des flux de travail professionnels en utilisant les Pull Requests pour la revue de code.",
-      t_en: "10. Git Flow & PRs",
-      d_en: "Adopt professional workflows using Pull Requests for team code reviews and quality control.",
-      t_ar: "10. مسارات العمل الاحترافية",
-      d_ar: "تبنَّ مسارات عمل احترافية باستخدام Pull Requests لمراجعة الكود."
-    }
-  ];
-
-  const chaptersContainer = document.getElementById('gitLessons');
-  
-  function render(lesson) {
-    const div = document.createElement('div');
-    div.className = 'lesson-card reveal';
-    
-    let badgeHtml = lesson.badge ? `<span class="badge ${lesson.badge}">${lesson.badge.split('-')[1]}</span>` : '';
-    let codeHtml = lesson.code ? `<div class="code-block"><pre>${lesson.code.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre></div>` : '';
-    
-    div.innerHTML = `
-      <div class="lesson-header">
-        <div class="lesson-icon"><i class="fas ${lesson.icon}"></i></div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-info-circle"></i></div>
         <div class="lesson-info">
-          <div data-cl-lang="fr"><h3>${lesson.t_fr}</h3></div>
-          <div data-cl-lang="en"><h3>${lesson.t_en}</h3></div>
-          <div data-cl-lang="ar"><h3>${lesson.t_ar}</h3></div>
-          ${badgeHtml}
+          <div data-cl-lang="fr"><h3>1. Qu'est-ce que Git ?</h3></div>
+          <div data-cl-lang="en"><h3>1. What is Git?</h3></div>
+          <div data-cl-lang="ar"><h3>1. ما هو Git؟</h3></div>
+          <span class="badge badge-modern">modern</span>
         </div>
       </div>
       <div class="lesson-content">
-        <div data-cl-lang="fr">${lesson.d_fr || ''}</div>
-        <div data-cl-lang="en">${lesson.d_en || ''}</div>
-        <div data-cl-lang="ar">${lesson.d_ar || ''}</div>
-        ${codeHtml}
+        <div data-cl-lang="fr">Git est un système de contrôle de version décentralisé qui permet de suivre les modifications de votre code.</div>
+        <div data-cl-lang="en">Git is a decentralized version control system used to track changes in source code during development.</div>
+        <div data-cl-lang="ar">جيت هو نظام لا مركزي للتحكم في الإصدارات يستخدم لتتبع التغييرات في الكود.</div>
+        
       </div>
-    `;
-    chaptersContainer.appendChild(div);
-  }
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-terminal"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>2. Initialisation et Commits</h3></div>
+          <div data-cl-lang="en"><h3>2. Init & Commits</h3></div>
+          <div data-cl-lang="ar"><h3>2. التهيئة والـ Commits</h3></div>
+          <span class="badge badge-important">important</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Créez un dépôt et enregistrez vos premières modifications.</div>
+        <div data-cl-lang="en">Initialize a repository and save your first set of changes using commits.</div>
+        <div data-cl-lang="ar">قم بتهيئة مستودع جديد واحفظ تغييراتك الأولى.</div>
+        <div class="code-block"><pre>git init
+git add .
+git commit -m 'Premier commit'</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-history"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>3. Historique et Statut</h3></div>
+          <div data-cl-lang="en"><h3>3. History & Status</h3></div>
+          <div data-cl-lang="ar"><h3>3. التاريخ والحالة</h3></div>
+          <span class="badge badge-modern">modern</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Vérifiez l'état de vos fichiers et consultez l'historique des modifications.</div>
+        <div data-cl-lang="en">Check the state of your files and view the history of all changes made to the project.</div>
+        <div data-cl-lang="ar">تحقق من حالة ملفاتك واطلع على تاريخ التغييرات.</div>
+        <div class="code-block"><pre>git status
+git log --oneline</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-code-branch"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>4. Les Branches</h3></div>
+          <div data-cl-lang="en"><h3>4. Branching</h3></div>
+          <div data-cl-lang="ar"><h3>4. الفروع (Branches)</h3></div>
+          <span class="badge badge-important">important</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Créez des branches pour travailler sur de nouvelles fonctionnalités sans casser le code principal.</div>
+        <div data-cl-lang="en">Create branches to work on new features independently without affecting the main codebase.</div>
+        <div data-cl-lang="ar">أنشئ فروعاً للعمل على ميزات جديدة بشكل مستقل.</div>
+        <div class="code-block"><pre>git branch feature-x
+git checkout feature-x</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-object-group"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>5. Merge (Fusion)</h3></div>
+          <div data-cl-lang="en"><h3>5. Merging</h3></div>
+          <div data-cl-lang="ar"><h3>5. الدمج (Merge)</h3></div>
+          <span class="badge badge-modern">modern</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Fusionnez vos branches une fois le travail terminé.</div>
+        <div data-cl-lang="en">Merge your feature branches back into the main branch once the work is complete.</div>
+        <div data-cl-lang="ar">قم بدمج فروع الميزات في الفرع الرئيسي بعد انتهاء العمل.</div>
+        <div class="code-block"><pre>git checkout main
+git merge feature-x</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>6. Dépôts Distants (GitHub)</h3></div>
+          <div data-cl-lang="en"><h3>6. Remote Repos (GitHub)</h3></div>
+          <div data-cl-lang="ar"><h3>6. المستودعات البعيدة</h3></div>
+          <span class="badge badge-important">important</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Envoyez votre code sur des plateformes comme GitHub, GitLab ou Bitbucket.</div>
+        <div data-cl-lang="en">Connect your local repository to remote platforms like GitHub for backup and collaboration.</div>
+        <div data-cl-lang="ar">اربط مستودعك المحلي بمنصات مثل GitHub للنسخ الاحتياطي والتعاون.</div>
+        <div class="code-block"><pre>git remote add origin url
+git push -u origin main</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-sync-alt"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>7. Pull et Fetch</h3></div>
+          <div data-cl-lang="en"><h3>7. Pull & Fetch</h3></div>
+          <div data-cl-lang="ar"><h3>7. جلب التحديثات</h3></div>
+          <span class="badge badge-modern">modern</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Récupérez les dernières modifications de vos collaborateurs.</div>
+        <div data-cl-lang="en">Download and integrate the latest changes from your team into your local project.</div>
+        <div data-cl-lang="ar">قم بجلب وتحديث كودك بآخر تغييرات زملائك.</div>
+        <div class="code-block"><pre>git pull origin main</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-exclamation-triangle"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>8. Conflits de Fusion</h3></div>
+          <div data-cl-lang="en"><h3>8. Merge Conflicts</h3></div>
+          <div data-cl-lang="ar"><h3>8. تعارض الدمج</h3></div>
+          <span class="badge badge-pro">pro</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Apprenez à résoudre les conflits lorsque deux personnes modifient la même ligne.</div>
+        <div data-cl-lang="en">Learn how to resolve conflicts that occur when multiple people edit the same lines of code.</div>
+        <div data-cl-lang="ar">تعلم كيفية حل التعارضات عند تعديل نفس الأسطر من قبل أشخاص مختلفين.</div>
+        
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-undo"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>9. Revenir en arrière</h3></div>
+          <div data-cl-lang="en"><h3>9. Undoing Changes</h3></div>
+          <div data-cl-lang="ar"><h3>9. التراجع عن التغييرات</h3></div>
+          <span class="badge badge-pro">pro</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Utilisez reset, revert et stash pour annuler des erreurs ou sauvegarder temporairement votre travail.</div>
+        <div data-cl-lang="en">Use reset, revert, and stash to undo mistakes or temporarily save unfinished work.</div>
+        <div data-cl-lang="ar">استخدم reset و revert للتراجع عن الأخطاء أو stash لحفظ العمل مؤقتاً.</div>
+        <div class="code-block"><pre>git checkout -- file.txt
+git stash</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-check-double"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>10. Git Flow et Pull Requests</h3></div>
+          <div data-cl-lang="en"><h3>10. Git Flow & PRs</h3></div>
+          <div data-cl-lang="ar"><h3>10. مسارات العمل الاحترافية</h3></div>
+          <span class="badge badge-pro">pro</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Adoptez des flux de travail professionnels en utilisant les Pull Requests pour la revue de code.</div>
+        <div data-cl-lang="en">Adopt professional workflows using Pull Requests for team code reviews and quality control.</div>
+        <div data-cl-lang="ar">تبنَّ مسارات عمل احترافية باستخدام Pull Requests لمراجعة الكود.</div>
+        
+      </div>
+    </div>
+  </div>
+</div>
 
-  gitLessons.forEach(l => render(l));
-</script>
+
 
 <script src="docs.js" defer></script>
   <script src="site-polish.js" defer></script>

@@ -129,153 +129,192 @@
   </div>
 
   <div class="chapters" id="phpLessons">
-    <!-- Lessons will be injected here -->
-  </div>
-</div>
-
-<script>
-  const phpLessons = [
-    {
-      icon: "fa-info-circle",
-      badge: "badge-modern",
-      t_fr: "1. Qu'est-ce que PHP ?",
-      d_fr: "PHP (Hypertext Preprocessor) est un langage de script côté serveur très populaire pour le web.",
-      t_en: "1. What is PHP?",
-      d_en: "PHP (Hypertext Preprocessor) is a widely-used server-side scripting language for web development.",
-      t_ar: "1. ما هو PHP؟",
-      d_ar: "PHP هي لغة برمجة نصية لجانب السيرفر شائعة جداً في تطوير الويب."
-    },
-    {
-      icon: "fa-code",
-      badge: "badge-important",
-      t_fr: "2. Syntaxe de base",
-      d_fr: "Tout code PHP commence par <?php et se termine par ?>. Les variables commencent par un $.",
-      code: "<?php\n$nom = 'Ali';\necho 'Salut ' . $nom;\n?>",
-      t_en: "2. Basic Syntax",
-      d_en: "PHP code starts with <?php and ends with ?>. Variable names start with a $ sign.",
-      t_ar: "2. الأساسيات",
-      d_ar: "يبدأ كود PHP بـ <?php وينتهي بـ ?>. تبدأ المتغيرات بـ $."
-    },
-    {
-      icon: "fa-vial",
-      badge: "badge-modern",
-      t_fr: "3. Types de Données",
-      d_fr: "Découvrez les types : String, Integer, Float, Boolean, Array, et Object.",
-      code: "$age = 25;\n$notes = [15, 18, 12];",
-      t_en: "3. Data Types",
-      d_en: "Learn about various data types: String, Integer, Float, Boolean, Array, and Object.",
-      t_ar: "3. أنواع البيانات",
-      d_ar: "تعلم الأنواع المختلفة: النصوص، الأرقام، المصفوفات، والكائنات."
-    },
-    {
-      icon: "fa-code-branch",
-      badge: "badge-modern",
-      t_fr: "4. Conditions et Boucles",
-      d_fr: "Gérez la logique avec if/else, switch, for, while et foreach pour les tableaux.",
-      code: "foreach ($notes as $n) {\n  echo $n;\n}",
-      t_en: "4. Logic & Loops",
-      d_en: "Handle logic with if/else, switch, for, while, and the powerful foreach loop for arrays.",
-      t_ar: "4. المنطق والحلقات",
-      d_ar: "التعامل مع المنطق باستخدام if/else والحلقات مثل foreach للمصفوفات."
-    },
-    {
-      icon: "fa-rocket",
-      badge: "badge-important",
-      t_fr: "5. Fonctions",
-      d_fr: "Créez des blocs de code réutilisables pour simplifier votre application.",
-      code: "function saluer($nom) {\n  return 'Bonjour ' . $nom;\n}",
-      t_en: "5. Functions",
-      d_en: "Create reusable blocks of code to simplify and organize your backend logic.",
-      t_ar: "5. الدوال",
-      d_ar: "أنشئ كتل برمجية قابلة لإعادة الاستخدام لتبسيط تطبيقك."
-    },
-    {
-      icon: "fa-cube",
-      badge: "badge-pro",
-      t_fr: "6. Programmation Orientée Objet (POO)",
-      d_fr: "Utilisez les classes, les objets, l'héritage et les interfaces pour une architecture solide.",
-      code: "class User {\n  public $name;\n  public function __construct($n) { $this->name = $n; }\n}",
-      t_en: "6. Object-Oriented PHP",
-      d_en: "Learn classes, objects, inheritance, and interfaces to build robust software architectures.",
-      t_ar: "6. البرمجة الكائنية (POO)",
-      d_ar: "استخدم الكلاسات والوراثة والواجهات لبناء هيكلية برمجية قوية."
-    },
-    {
-      icon: "fa-database",
-      badge: "badge-important",
-      t_fr: "7. PHP et MySQL (PDO)",
-      d_fr: "Connectez-vous à une base de données en utilisant l'extension PDO pour plus de sécurité.",
-      code: "$pdo = new PDO('mysql:host=localhost;dbname=test', 'user', 'pass');",
-      t_en: "7. PHP & MySQL (PDO)",
-      d_en: "Connect to databases using the PDO extension for secure and portable data access.",
-      t_ar: "7. PHP و MySQL",
-      d_ar: "اتصل بقواعد البيانات باستخدام PDO لتأمين الوصول للبيانات."
-    },
-    {
-      icon: "fa-wpforms",
-      badge: "badge-modern",
-      t_fr: "8. Gestion des Formulaires",
-      d_fr: "Récupérez les données utilisateur en utilisant les variables superglobales $_GET et $_POST.",
-      code: "$nom = $_POST['nom'];",
-      t_en: "8. Form Handling",
-      d_en: "Process user input and form submissions using $_GET and $_POST superglobals.",
-      t_ar: "8. التعامل مع النماذج",
-      d_ar: "استقبل بيانات المستخدم باستخدام $_GET و $_POST."
-    },
-    {
-      icon: "fa-lock",
-      badge: "badge-pro",
-      t_fr: "9. Sessions et Cookies",
-      d_fr: "Gérez l'authentification et les préférences utilisateur avec les sessions.",
-      code: "session_start();\n$_SESSION['user_id'] = 1;",
-      t_en: "9. Sessions & Cookies",
-      d_en: "Manage user authentication and preferences across pages using sessions and cookies.",
-      t_ar: "9. الجلسات والكوكيز",
-      d_ar: "تعامل مع المصادقة وتفضيلات المستخدم باستخدام الجلسات."
-    },
-    {
-      icon: "fa-box-open",
-      badge: "badge-pro",
-      t_fr: "10. Composer et Frameworks",
-      d_fr: "Utilisez Composer pour gérer vos dépendances et découvrez Laravel ou Symfony.",
-      t_en: "10. Composer & Frameworks",
-      d_en: "Use Composer for dependency management and explore frameworks like Laravel or Symfony.",
-      t_ar: "10. كومبوزر وأطر العمل",
-      d_ar: "استخدم Composer لإدارة المكتبات واستكشف Laravel أو Symfony."
-    }
-  ];
-
-  const chaptersContainer = document.getElementById('phpLessons');
-  
-  function render(lesson) {
-    const div = document.createElement('div');
-    div.className = 'lesson-card reveal';
-    
-    let badgeHtml = lesson.badge ? `<span class="badge ${lesson.badge}">${lesson.badge.split('-')[1]}</span>` : '';
-    let codeHtml = lesson.code ? `<div class="code-block"><pre>${lesson.code.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre></div>` : '';
-    
-    div.innerHTML = `
-      <div class="lesson-header">
-        <div class="lesson-icon"><i class="fas ${lesson.icon}"></i></div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-info-circle"></i></div>
         <div class="lesson-info">
-          <div data-cl-lang="fr"><h3>${lesson.t_fr}</h3></div>
-          <div data-cl-lang="en"><h3>${lesson.t_en}</h3></div>
-          <div data-cl-lang="ar"><h3>${lesson.t_ar}</h3></div>
-          ${badgeHtml}
+          <div data-cl-lang="fr"><h3>1. Qu'est-ce que PHP ?</h3></div>
+          <div data-cl-lang="en"><h3>1. What is PHP?</h3></div>
+          <div data-cl-lang="ar"><h3>1. ما هو PHP؟</h3></div>
+          <span class="badge badge-modern">modern</span>
         </div>
       </div>
       <div class="lesson-content">
-        <div data-cl-lang="fr">${lesson.d_fr || ''}</div>
-        <div data-cl-lang="en">${lesson.d_en || ''}</div>
-        <div data-cl-lang="ar">${lesson.d_ar || ''}</div>
-        ${codeHtml}
+        <div data-cl-lang="fr">PHP (Hypertext Preprocessor) est un langage de script côté serveur très populaire pour le web.</div>
+        <div data-cl-lang="en">PHP (Hypertext Preprocessor) is a widely-used server-side scripting language for web development.</div>
+        <div data-cl-lang="ar">PHP هي لغة برمجة نصية لجانب السيرفر شائعة جداً في تطوير الويب.</div>
+        
       </div>
-    `;
-    chaptersContainer.appendChild(div);
-  }
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-code"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>2. Syntaxe de base</h3></div>
+          <div data-cl-lang="en"><h3>2. Basic Syntax</h3></div>
+          <div data-cl-lang="ar"><h3>2. الأساسيات</h3></div>
+          <span class="badge badge-important">important</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Tout code PHP commence par <?php et se termine par ?>. Les variables commencent par un $.</div>
+        <div data-cl-lang="en">PHP code starts with <?php and ends with ?>. Variable names start with a $ sign.</div>
+        <div data-cl-lang="ar">يبدأ كود PHP بـ <?php وينتهي بـ ?>. تبدأ المتغيرات بـ $.</div>
+        <div class="code-block"><pre>&lt;?php
+$nom = 'Ali';
+echo 'Salut ' . $nom;
+?&gt;</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-vial"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>3. Types de Données</h3></div>
+          <div data-cl-lang="en"><h3>3. Data Types</h3></div>
+          <div data-cl-lang="ar"><h3>3. أنواع البيانات</h3></div>
+          <span class="badge badge-modern">modern</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Découvrez les types : String, Integer, Float, Boolean, Array, et Object.</div>
+        <div data-cl-lang="en">Learn about various data types: String, Integer, Float, Boolean, Array, and Object.</div>
+        <div data-cl-lang="ar">تعلم الأنواع المختلفة: النصوص، الأرقام، المصفوفات، والكائنات.</div>
+        <div class="code-block"><pre>$age = 25;
+$notes = [15, 18, 12];</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-code-branch"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>4. Conditions et Boucles</h3></div>
+          <div data-cl-lang="en"><h3>4. Logic & Loops</h3></div>
+          <div data-cl-lang="ar"><h3>4. المنطق والحلقات</h3></div>
+          <span class="badge badge-modern">modern</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Gérez la logique avec if/else, switch, for, while et foreach pour les tableaux.</div>
+        <div data-cl-lang="en">Handle logic with if/else, switch, for, while, and the powerful foreach loop for arrays.</div>
+        <div data-cl-lang="ar">التعامل مع المنطق باستخدام if/else والحلقات مثل foreach للمصفوفات.</div>
+        <div class="code-block"><pre>foreach ($notes as $n) {
+  echo $n;
+}</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-rocket"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>5. Fonctions</h3></div>
+          <div data-cl-lang="en"><h3>5. Functions</h3></div>
+          <div data-cl-lang="ar"><h3>5. الدوال</h3></div>
+          <span class="badge badge-important">important</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Créez des blocs de code réutilisables pour simplifier votre application.</div>
+        <div data-cl-lang="en">Create reusable blocks of code to simplify and organize your backend logic.</div>
+        <div data-cl-lang="ar">أنشئ كتل برمجية قابلة لإعادة الاستخدام لتبسيط تطبيقك.</div>
+        <div class="code-block"><pre>function saluer($nom) {
+  return 'Bonjour ' . $nom;
+}</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-cube"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>6. Programmation Orientée Objet (POO)</h3></div>
+          <div data-cl-lang="en"><h3>6. Object-Oriented PHP</h3></div>
+          <div data-cl-lang="ar"><h3>6. البرمجة الكائنية (POO)</h3></div>
+          <span class="badge badge-pro">pro</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Utilisez les classes, les objets, l'héritage et les interfaces pour une architecture solide.</div>
+        <div data-cl-lang="en">Learn classes, objects, inheritance, and interfaces to build robust software architectures.</div>
+        <div data-cl-lang="ar">استخدم الكلاسات والوراثة والواجهات لبناء هيكلية برمجية قوية.</div>
+        <div class="code-block"><pre>class User {
+  public $name;
+  public function __construct($n) { $this-&gt;name = $n; }
+}</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-database"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>7. PHP et MySQL (PDO)</h3></div>
+          <div data-cl-lang="en"><h3>7. PHP & MySQL (PDO)</h3></div>
+          <div data-cl-lang="ar"><h3>7. PHP و MySQL</h3></div>
+          <span class="badge badge-important">important</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Connectez-vous à une base de données en utilisant l'extension PDO pour plus de sécurité.</div>
+        <div data-cl-lang="en">Connect to databases using the PDO extension for secure and portable data access.</div>
+        <div data-cl-lang="ar">اتصل بقواعد البيانات باستخدام PDO لتأمين الوصول للبيانات.</div>
+        <div class="code-block"><pre>$pdo = new PDO('mysql:host=localhost;dbname=test', 'user', 'pass');</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-wpforms"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>8. Gestion des Formulaires</h3></div>
+          <div data-cl-lang="en"><h3>8. Form Handling</h3></div>
+          <div data-cl-lang="ar"><h3>8. التعامل مع النماذج</h3></div>
+          <span class="badge badge-modern">modern</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Récupérez les données utilisateur en utilisant les variables superglobales $_GET et $_POST.</div>
+        <div data-cl-lang="en">Process user input and form submissions using $_GET and $_POST superglobals.</div>
+        <div data-cl-lang="ar">استقبل بيانات المستخدم باستخدام $_GET و $_POST.</div>
+        <div class="code-block"><pre>$nom = $_POST['nom'];</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-lock"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>9. Sessions et Cookies</h3></div>
+          <div data-cl-lang="en"><h3>9. Sessions & Cookies</h3></div>
+          <div data-cl-lang="ar"><h3>9. الجلسات والكوكيز</h3></div>
+          <span class="badge badge-pro">pro</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Gérez l'authentification et les préférences utilisateur avec les sessions.</div>
+        <div data-cl-lang="en">Manage user authentication and preferences across pages using sessions and cookies.</div>
+        <div data-cl-lang="ar">تعامل مع المصادقة وتفضيلات المستخدم باستخدام الجلسات.</div>
+        <div class="code-block"><pre>session_start();
+$_SESSION['user_id'] = 1;</pre></div>
+      </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+        <div class="lesson-icon"><i class="fas fa-box-open"></i></div>
+        <div class="lesson-info">
+          <div data-cl-lang="fr"><h3>10. Composer et Frameworks</h3></div>
+          <div data-cl-lang="en"><h3>10. Composer & Frameworks</h3></div>
+          <div data-cl-lang="ar"><h3>10. كومبوزر وأطر العمل</h3></div>
+          <span class="badge badge-pro">pro</span>
+        </div>
+      </div>
+      <div class="lesson-content">
+        <div data-cl-lang="fr">Utilisez Composer pour gérer vos dépendances et découvrez Laravel ou Symfony.</div>
+        <div data-cl-lang="en">Use Composer for dependency management and explore frameworks like Laravel or Symfony.</div>
+        <div data-cl-lang="ar">استخدم Composer لإدارة المكتبات واستكشف Laravel أو Symfony.</div>
+        
+      </div>
+    </div>
+  </div>
+</div>
 
-  phpLessons.forEach(l => render(l));
-</script>
+
 
 <script src="docs.js" defer></script>
   <script src="site-polish.js" defer></script>

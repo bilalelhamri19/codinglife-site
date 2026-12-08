@@ -48,177 +48,260 @@
   </div>
 
   <div class="chapters" id="courseLessons">
-    <!-- Lessons rendered via JS -->
-  </div>
-</div>
-
-<script>
-  const courseLessons = [
-    {
-      icon: "fa-shield-halved",
-      badge: "badge-modern",
-      t_en: "1. Why TypeScript & Architecture",
-      t_ar: "1. لماذا TypeScript وبنيتها؟",
-      t_fr: "1. Pourquoi TypeScript ?",
-      d_en: "TypeScript is a strongly typed superset of JavaScript developed by Microsoft. It catches syntax and type errors at compile-time before your code reaches production.",
-      d_ar: "تايب سكريبت هي لغة مطورة من مايكروسوفت مبنية فوق جافاسكريبت مع ميزة الأنواع الصارمة لكشف الأخطاء قبل تشغيل الكود في الإنتاج.",
-      d_fr: "TypeScript est un sur-ensemble typé de JavaScript développé par Microsoft pour détecter les bugs à la compilation.",
-      code: "function calculateTotal(price: number, taxRate: number = 0.2): number {\n  return price + (price * taxRate);\n}\n\nconst total: number = calculateTotal(100);"
-    },
-    {
-      icon: "fa-terminal",
-      badge: "badge-modern",
-      t_en: "2. Installing & tsconfig.json Setup",
-      t_ar: "2. التثبيت وإعداد tsconfig.json",
-      t_fr: "2. Installation & Configuration",
-      d_en: "Install TypeScript globally or as a project devDependency using npm. Configure compilation targets and strict mode in tsconfig.json.",
-      d_ar: "تثبيت TypeScript عبر npm وتخصيص إعدادات المترجم عبر ملف tsconfig.json لتمكين الوضع الصارم (strict mode).",
-      d_fr: "Installez TypeScript via npm et configurez tsconfig.json pour activer le mode strict.",
-      code: "npm install -D typescript @types/node\nnpx tsc --init"
-    },
-    {
-      icon: "fa-cube",
-      badge: "badge-modern",
-      t_en: "3. Primitives & Type Inference",
-      t_ar: "3. الأنواع الأساسية واستنتاج النوع",
-      t_fr: "3. Types Primitifs & Inférence",
-      d_en: "TypeScript features primitives like string, number, and boolean, plus intelligent type inference.",
-      d_ar: "توفر TypeScript أنواعاً أساسية صريحة مع ميزة الاستنتاج الذكي (Type Inference) لتحديد النوع تلقائياً.",
-      d_fr: "TypeScript supporte les types primitifs et déduit automatiquement le type de vos variables.",
-      code: "let devName: string = \"Bilal\";\nlet experienceYears: number = 5;\nlet isFullStack: boolean = true;\nlet inferredScore = 98;"
-    },
-    {
-      icon: "fa-list-ol",
-      badge: "badge-important",
-      t_en: "4. Arrays, Tuples & Readonly",
-      t_ar: "4. المصفوفات والتوبل والقراءة فقط",
-      t_fr: "4. Tableaux, Tuples & Readonly",
-      d_en: "Define typed arrays, fixed-length multi-type tuples, and immutable readonly collections.",
-      d_ar: "تحديد مصفوفات نوعية محددة وهياكل Tuple ذات الحجم والأنواع الثابتة وقوائم readonly.",
-      d_fr: "Définissez des tableaux typés, des tuples à taille fixe et des collections immuables.",
-      code: "let skills: string[] = [\"TypeScript\", \"React\", \"Node.js\"];\nlet httpResponse: [number, string] = [200, \"OK\"];\nconst roles: readonly string[] = [\"admin\", \"editor\"];"
-    },
-    {
-      icon: "fa-id-card",
-      badge: "badge-important",
-      t_en: "5. Interfaces & Object Contracts",
-      t_ar: "5. واجهات الكائنات (Interfaces)",
-      t_fr: "5. Interfaces & Contrats d'Objets",
-      d_en: "Interfaces describe the exact shape of objects with optional properties (?) and readonly fields.",
-      d_ar: "تحدد الواجهات هيكل الكائنات وخصائصها الإلزامية والاختيارية مع دعم الوراثة.",
-      d_fr: "Les interfaces décrivent la structure exacte des objets avec des propriétés optionnelles et readonly.",
-      code: "interface User {\n  readonly id: number;\n  name: string;\n  email: string;\n  avatarUrl?: string;\n}\n\ninterface AdminUser extends User {\n  permissions: string[];\n}"
-    },
-    {
-      icon: "fa-code-compare",
-      badge: "badge-important",
-      t_en: "6. Type Aliases vs Interfaces",
-      t_ar: "6. مقارنة Type Aliases و Interfaces",
-      t_fr: "6. Type Aliases vs Interfaces",
-      d_en: "Use type for unions and primitives; use interfaces for extensible object models.",
-      d_ar: "استخدم type للاتحادات والأنواع المركبة، واستخدم interface للكائنات القابلة للتوسيع.",
-      d_fr: "Utilisez type pour les unions et primitives, interface pour les objets extensibles.",
-      code: "type ID = string | number;\ntype Theme = \"light\" | \"dark\";\n\ninterface Product {\n  id: ID;\n  title: string;\n  price: number;\n}"
-    },
-    {
-      icon: "fa-arrows-split-up-and-left",
-      badge: "badge-pro",
-      t_en: "7. Union, Intersection & Literal Types",
-      t_ar: "7. أنواع الاتحاد والتقاطع والأنواع الحرفية",
-      t_fr: "7. Unions, Intersections & Littéraux",
-      d_en: "Compose flexible types using Union (|) and Intersection (&) with type narrowing.",
-      d_ar: "دمج الأنواع بمرونة عبر الاتحاد (|) والتقاطع (&) وتضييق النوع (Type Narrowing).",
-      d_fr: "Combinez des types avec les unions (|) et intersections (&) et filtrez-les avec le Type Narrowing.",
-      code: "type Status = \"loading\" | \"success\" | \"error\";\n\ninterface Timestamps { createdAt: Date; }\ntype DatabaseUser = User & Timestamps;"
-    },
-    {
-      icon: "fa-gears",
-      badge: "badge-pro",
-      t_en: "8. Typed Functions & Overloads",
-      t_ar: "8. كتابة الدوال والتحميل الزائد (Overloads)",
-      t_fr: "8. Fonctions Typées & Surcharges",
-      d_en: "Specify strict parameter types, return types, rest parameters, and default values.",
-      d_ar: "تحديد أنواع المعاملات والقيم المرجعة بدقة مع دعم المعاملات الافتراضية.",
-      d_fr: "Typez strictement les arguments, retours, et paramètres par défaut de vos fonctions.",
-      code: "type MathOperation = (x: number, y: number) => number;\nconst multiply: MathOperation = (a, b) => a * b;"
-    },
-    {
-      icon: "fa-sitemap",
-      badge: "badge-pro",
-      t_en: "9. Classes & Access Modifiers",
-      t_ar: "9. الأصناف ومحددات الوصول",
-      t_fr: "9. Classes & Modificateurs d'Accès",
-      d_en: "Master object-oriented class capabilities: public, private, protected, and readonly.",
-      d_ar: "تطبيق مفاهيم البرمجة الكائنية عبر محددات الوصول (public, private, protected).",
-      d_fr: "Maîtrisez la POO TypeScript avec public, private, protected et readonly.",
-      code: "class BankAccount {\n  constructor(public readonly id: string, private balance: number = 0) {}\n  public getBalance(): number { return this.balance; }\n}"
-    },
-    {
-      icon: "fa-boxes-stacked",
-      badge: "badge-pro",
-      t_en: "10. Generics & Generic Constraints",
-      t_ar: "10. القوالب العامة والقيود (Generics)",
-      t_fr: "10. Les Génériques (Generics)",
-      d_en: "Create reusable functions and interfaces that adapt to any data type with 100% type safety.",
-      d_ar: "إنشاء دوال وواجهات عامة قابلة لإعادة الاستخدام مع أي نوع بيانات بأمان كامل.",
-      d_fr: "Créez du code flexible et réutilisable qui s'adapte à tous les types en toute sécurité.",
-      code: "function getFirstItem<T>(items: T[]): T | undefined {\n  return items[0];\n}\n\nconst num = getFirstItem<number>([10, 20, 30]);"
-    },
-    {
-      icon: "fa-wrench",
-      badge: "badge-modern",
-      t_en: "11. Utility Types (Partial, Pick, Omit)",
-      t_ar: "11. أدوات الأنواع المساعدة (Utility Types)",
-      t_fr: "11. Les Types Utilitaires",
-      d_en: "Leverage built-in TypeScript helpers: Partial, Required, Pick, Omit, and Record.",
-      d_ar: "استخدام أدوات TypeScript المدمجة لتوليد أنواع مشتقة بسرعة: Partial و Pick و Omit و Record.",
-      d_fr: "Exploitez les types utilitaires natifs : Partial, Pick, Omit, Record pour modéliser sans duplication.",
-      code: "interface Article { id: number; title: string; content: string; }\ntype UpdateArticleInput = Partial<Article>;\ntype ArticlePreview = Pick<Article, \"title\">;"
-    },
-    {
-      icon: "fa-road",
-      badge: "badge-modern",
-      t_en: "12. Enterprise Projects & Roadmap",
-      t_ar: "12. مشاريع الإنتاج ومسار الاحتراف",
-      t_fr: "12. Projets d'Entreprise & Roadmap",
-      d_en: "Production best practices: using TypeScript with React, Next.js, and Node.js.",
-      d_ar: "أفضل الممارسات في مشاريع الإنتاج مع React و Next.js و Node.js ومسار الاحتراف المهني.",
-      d_fr: "Meilleures pratiques en entreprise : intégration avec React, Next.js, Node.js et gestion des déclarations.",
-      code: "interface ButtonProps {\n  label: string;\n  onClick: () => void;\n}\n\nconst Button = ({ label, onClick }: ButtonProps) => (\n  <button onClick={onClick}>{label}</button>\n);"
-    }
-  ];
-
-  const container = document.getElementById('courseLessons');
-  if (container) {
-    const curLang = localStorage.getItem('cl_lang') || 'en';
-    courseLessons.forEach(lesson => {
-      const div = document.createElement('div');
-      div.className = 'lesson-card reveal';
-      
-      let badgeHtml = lesson.badge ? `<span class="badge ${lesson.badge}">${lesson.badge.split('-')[1]}</span>` : '';
-      let codeHtml = lesson.code ? `<div class="code-block"><pre>${lesson.code.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre></div>` : '';
-      
-      div.innerHTML = `
-        <div class="lesson-header">
-          <div class="lesson-icon"><i class="fas ${lesson.icon}"></i></div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+          <div class="lesson-icon"><i class="fas fa-shield-halved"></i></div>
           <div class="lesson-info">
-            <div data-cl-lang="fr" class="${curLang === 'fr' ? 'cl-active-lang' : ''}"><h3>${lesson.t_fr}</h3></div>
-            <div data-cl-lang="en" class="${curLang === 'en' ? 'cl-active-lang' : ''}"><h3>${lesson.t_en}</h3></div>
-            <div data-cl-lang="ar" class="${curLang === 'ar' ? 'cl-active-lang' : ''}"><h3>${lesson.t_ar}</h3></div>
-            ${badgeHtml}
+            <div data-cl-lang="fr" class=""><h3>1. Pourquoi TypeScript ?</h3></div>
+            <div data-cl-lang="en"><h3>1. Why TypeScript & Architecture</h3></div>
+            <div data-cl-lang="ar" class=""><h3>1. لماذا TypeScript وبنيتها؟</h3></div>
+            <span class="badge badge-modern">modern</span>
           </div>
         </div>
         <div class="lesson-content">
-          <div data-cl-lang="fr" class="${curLang === 'fr' ? 'cl-active-lang' : ''}">${lesson.d_fr || ''}</div>
-          <div data-cl-lang="en" class="${curLang === 'en' ? 'cl-active-lang' : ''}">${lesson.d_en || ''}</div>
-          <div data-cl-lang="ar" class="${curLang === 'ar' ? 'cl-active-lang' : ''}">${lesson.d_ar || ''}</div>
-          ${codeHtml}
+          <div data-cl-lang="fr" class="">TypeScript est un sur-ensemble typé de JavaScript développé par Microsoft pour détecter les bugs à la compilation.</div>
+          <div data-cl-lang="en">TypeScript is a strongly typed superset of JavaScript developed by Microsoft. It catches syntax and type errors at compile-time before your code reaches production.</div>
+          <div data-cl-lang="ar" class="">تايب سكريبت هي لغة مطورة من مايكروسوفت مبنية فوق جافاسكريبت مع ميزة الأنواع الصارمة لكشف الأخطاء قبل تشغيل الكود في الإنتاج.</div>
+          <div class="code-block"><pre>function calculateTotal(price: number, taxRate: number = 0.2): number {
+  return price + (price * taxRate);
+}
+
+const total: number = calculateTotal(100);</pre></div>
         </div>
-      `;
-      container.appendChild(div);
-    });
-  }
-</script>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+          <div class="lesson-icon"><i class="fas fa-terminal"></i></div>
+          <div class="lesson-info">
+            <div data-cl-lang="fr" class=""><h3>2. Installation & Configuration</h3></div>
+            <div data-cl-lang="en"><h3>2. Installing & tsconfig.json Setup</h3></div>
+            <div data-cl-lang="ar" class=""><h3>2. التثبيت وإعداد tsconfig.json</h3></div>
+            <span class="badge badge-modern">modern</span>
+          </div>
+        </div>
+        <div class="lesson-content">
+          <div data-cl-lang="fr" class="">Installez TypeScript via npm et configurez tsconfig.json pour activer le mode strict.</div>
+          <div data-cl-lang="en">Install TypeScript globally or as a project devDependency using npm. Configure compilation targets and strict mode in tsconfig.json.</div>
+          <div data-cl-lang="ar" class="">تثبيت TypeScript عبر npm وتخصيص إعدادات المترجم عبر ملف tsconfig.json لتمكين الوضع الصارم (strict mode).</div>
+          <div class="code-block"><pre>npm install -D typescript @types/node
+npx tsc --init</pre></div>
+        </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+          <div class="lesson-icon"><i class="fas fa-cube"></i></div>
+          <div class="lesson-info">
+            <div data-cl-lang="fr" class=""><h3>3. Types Primitifs & Inférence</h3></div>
+            <div data-cl-lang="en"><h3>3. Primitives & Type Inference</h3></div>
+            <div data-cl-lang="ar" class=""><h3>3. الأنواع الأساسية واستنتاج النوع</h3></div>
+            <span class="badge badge-modern">modern</span>
+          </div>
+        </div>
+        <div class="lesson-content">
+          <div data-cl-lang="fr" class="">TypeScript supporte les types primitifs et déduit automatiquement le type de vos variables.</div>
+          <div data-cl-lang="en">TypeScript features primitives like string, number, and boolean, plus intelligent type inference.</div>
+          <div data-cl-lang="ar" class="">توفر TypeScript أنواعاً أساسية صريحة مع ميزة الاستنتاج الذكي (Type Inference) لتحديد النوع تلقائياً.</div>
+          <div class="code-block"><pre>let devName: string = "Bilal";
+let experienceYears: number = 5;
+let isFullStack: boolean = true;
+let inferredScore = 98;</pre></div>
+        </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+          <div class="lesson-icon"><i class="fas fa-list-ol"></i></div>
+          <div class="lesson-info">
+            <div data-cl-lang="fr" class=""><h3>4. Tableaux, Tuples & Readonly</h3></div>
+            <div data-cl-lang="en"><h3>4. Arrays, Tuples & Readonly</h3></div>
+            <div data-cl-lang="ar" class=""><h3>4. المصفوفات والتوبل والقراءة فقط</h3></div>
+            <span class="badge badge-important">important</span>
+          </div>
+        </div>
+        <div class="lesson-content">
+          <div data-cl-lang="fr" class="">Définissez des tableaux typés, des tuples à taille fixe et des collections immuables.</div>
+          <div data-cl-lang="en">Define typed arrays, fixed-length multi-type tuples, and immutable readonly collections.</div>
+          <div data-cl-lang="ar" class="">تحديد مصفوفات نوعية محددة وهياكل Tuple ذات الحجم والأنواع الثابتة وقوائم readonly.</div>
+          <div class="code-block"><pre>let skills: string[] = ["TypeScript", "React", "Node.js"];
+let httpResponse: [number, string] = [200, "OK"];
+const roles: readonly string[] = ["admin", "editor"];</pre></div>
+        </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+          <div class="lesson-icon"><i class="fas fa-id-card"></i></div>
+          <div class="lesson-info">
+            <div data-cl-lang="fr" class=""><h3>5. Interfaces & Contrats d'Objets</h3></div>
+            <div data-cl-lang="en"><h3>5. Interfaces & Object Contracts</h3></div>
+            <div data-cl-lang="ar" class=""><h3>5. واجهات الكائنات (Interfaces)</h3></div>
+            <span class="badge badge-important">important</span>
+          </div>
+        </div>
+        <div class="lesson-content">
+          <div data-cl-lang="fr" class="">Les interfaces décrivent la structure exacte des objets avec des propriétés optionnelles et readonly.</div>
+          <div data-cl-lang="en">Interfaces describe the exact shape of objects with optional properties (?) and readonly fields.</div>
+          <div data-cl-lang="ar" class="">تحدد الواجهات هيكل الكائنات وخصائصها الإلزامية والاختيارية مع دعم الوراثة.</div>
+          <div class="code-block"><pre>interface User {
+  readonly id: number;
+  name: string;
+  email: string;
+  avatarUrl?: string;
+}
+
+interface AdminUser extends User {
+  permissions: string[];
+}</pre></div>
+        </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+          <div class="lesson-icon"><i class="fas fa-code-compare"></i></div>
+          <div class="lesson-info">
+            <div data-cl-lang="fr" class=""><h3>6. Type Aliases vs Interfaces</h3></div>
+            <div data-cl-lang="en"><h3>6. Type Aliases vs Interfaces</h3></div>
+            <div data-cl-lang="ar" class=""><h3>6. مقارنة Type Aliases و Interfaces</h3></div>
+            <span class="badge badge-important">important</span>
+          </div>
+        </div>
+        <div class="lesson-content">
+          <div data-cl-lang="fr" class="">Utilisez type pour les unions et primitives, interface pour les objets extensibles.</div>
+          <div data-cl-lang="en">Use type for unions and primitives; use interfaces for extensible object models.</div>
+          <div data-cl-lang="ar" class="">استخدم type للاتحادات والأنواع المركبة، واستخدم interface للكائنات القابلة للتوسيع.</div>
+          <div class="code-block"><pre>type ID = string | number;
+type Theme = "light" | "dark";
+
+interface Product {
+  id: ID;
+  title: string;
+  price: number;
+}</pre></div>
+        </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+          <div class="lesson-icon"><i class="fas fa-arrows-split-up-and-left"></i></div>
+          <div class="lesson-info">
+            <div data-cl-lang="fr" class=""><h3>7. Unions, Intersections & Littéraux</h3></div>
+            <div data-cl-lang="en"><h3>7. Union, Intersection & Literal Types</h3></div>
+            <div data-cl-lang="ar" class=""><h3>7. أنواع الاتحاد والتقاطع والأنواع الحرفية</h3></div>
+            <span class="badge badge-pro">pro</span>
+          </div>
+        </div>
+        <div class="lesson-content">
+          <div data-cl-lang="fr" class="">Combinez des types avec les unions (|) et intersections (&) et filtrez-les avec le Type Narrowing.</div>
+          <div data-cl-lang="en">Compose flexible types using Union (|) and Intersection (&) with type narrowing.</div>
+          <div data-cl-lang="ar" class="">دمج الأنواع بمرونة عبر الاتحاد (|) والتقاطع (&) وتضييق النوع (Type Narrowing).</div>
+          <div class="code-block"><pre>type Status = "loading" | "success" | "error";
+
+interface Timestamps { createdAt: Date; }
+type DatabaseUser = User & Timestamps;</pre></div>
+        </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+          <div class="lesson-icon"><i class="fas fa-gears"></i></div>
+          <div class="lesson-info">
+            <div data-cl-lang="fr" class=""><h3>8. Fonctions Typées & Surcharges</h3></div>
+            <div data-cl-lang="en"><h3>8. Typed Functions & Overloads</h3></div>
+            <div data-cl-lang="ar" class=""><h3>8. كتابة الدوال والتحميل الزائد (Overloads)</h3></div>
+            <span class="badge badge-pro">pro</span>
+          </div>
+        </div>
+        <div class="lesson-content">
+          <div data-cl-lang="fr" class="">Typez strictement les arguments, retours, et paramètres par défaut de vos fonctions.</div>
+          <div data-cl-lang="en">Specify strict parameter types, return types, rest parameters, and default values.</div>
+          <div data-cl-lang="ar" class="">تحديد أنواع المعاملات والقيم المرجعة بدقة مع دعم المعاملات الافتراضية.</div>
+          <div class="code-block"><pre>type MathOperation = (x: number, y: number) =&gt; number;
+const multiply: MathOperation = (a, b) =&gt; a * b;</pre></div>
+        </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+          <div class="lesson-icon"><i class="fas fa-sitemap"></i></div>
+          <div class="lesson-info">
+            <div data-cl-lang="fr" class=""><h3>9. Classes & Modificateurs d'Accès</h3></div>
+            <div data-cl-lang="en"><h3>9. Classes & Access Modifiers</h3></div>
+            <div data-cl-lang="ar" class=""><h3>9. الأصناف ومحددات الوصول</h3></div>
+            <span class="badge badge-pro">pro</span>
+          </div>
+        </div>
+        <div class="lesson-content">
+          <div data-cl-lang="fr" class="">Maîtrisez la POO TypeScript avec public, private, protected et readonly.</div>
+          <div data-cl-lang="en">Master object-oriented class capabilities: public, private, protected, and readonly.</div>
+          <div data-cl-lang="ar" class="">تطبيق مفاهيم البرمجة الكائنية عبر محددات الوصول (public, private, protected).</div>
+          <div class="code-block"><pre>class BankAccount {
+  constructor(public readonly id: string, private balance: number = 0) {}
+  public getBalance(): number { return this.balance; }
+}</pre></div>
+        </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+          <div class="lesson-icon"><i class="fas fa-boxes-stacked"></i></div>
+          <div class="lesson-info">
+            <div data-cl-lang="fr" class=""><h3>10. Les Génériques (Generics)</h3></div>
+            <div data-cl-lang="en"><h3>10. Generics & Generic Constraints</h3></div>
+            <div data-cl-lang="ar" class=""><h3>10. القوالب العامة والقيود (Generics)</h3></div>
+            <span class="badge badge-pro">pro</span>
+          </div>
+        </div>
+        <div class="lesson-content">
+          <div data-cl-lang="fr" class="">Créez du code flexible et réutilisable qui s'adapte à tous les types en toute sécurité.</div>
+          <div data-cl-lang="en">Create reusable functions and interfaces that adapt to any data type with 100% type safety.</div>
+          <div data-cl-lang="ar" class="">إنشاء دوال وواجهات عامة قابلة لإعادة الاستخدام مع أي نوع بيانات بأمان كامل.</div>
+          <div class="code-block"><pre>function getFirstItem&lt;T&gt;(items: T[]): T | undefined {
+  return items[0];
+}
+
+const num = getFirstItem&lt;number&gt;([10, 20, 30]);</pre></div>
+        </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+          <div class="lesson-icon"><i class="fas fa-wrench"></i></div>
+          <div class="lesson-info">
+            <div data-cl-lang="fr" class=""><h3>11. Les Types Utilitaires</h3></div>
+            <div data-cl-lang="en"><h3>11. Utility Types (Partial, Pick, Omit)</h3></div>
+            <div data-cl-lang="ar" class=""><h3>11. أدوات الأنواع المساعدة (Utility Types)</h3></div>
+            <span class="badge badge-modern">modern</span>
+          </div>
+        </div>
+        <div class="lesson-content">
+          <div data-cl-lang="fr" class="">Exploitez les types utilitaires natifs : Partial, Pick, Omit, Record pour modéliser sans duplication.</div>
+          <div data-cl-lang="en">Leverage built-in TypeScript helpers: Partial, Required, Pick, Omit, and Record.</div>
+          <div data-cl-lang="ar" class="">استخدام أدوات TypeScript المدمجة لتوليد أنواع مشتقة بسرعة: Partial و Pick و Omit و Record.</div>
+          <div class="code-block"><pre>interface Article { id: number; title: string; content: string; }
+type UpdateArticleInput = Partial&lt;Article&gt;;
+type ArticlePreview = Pick&lt;Article, "title"&gt;;</pre></div>
+        </div>
+    </div>
+    <div class="lesson-card reveal">
+<div class="lesson-header">
+          <div class="lesson-icon"><i class="fas fa-road"></i></div>
+          <div class="lesson-info">
+            <div data-cl-lang="fr" class=""><h3>12. Projets d'Entreprise & Roadmap</h3></div>
+            <div data-cl-lang="en"><h3>12. Enterprise Projects & Roadmap</h3></div>
+            <div data-cl-lang="ar" class=""><h3>12. مشاريع الإنتاج ومسار الاحتراف</h3></div>
+            <span class="badge badge-modern">modern</span>
+          </div>
+        </div>
+        <div class="lesson-content">
+          <div data-cl-lang="fr" class="">Meilleures pratiques en entreprise : intégration avec React, Next.js, Node.js et gestion des déclarations.</div>
+          <div data-cl-lang="en">Production best practices: using TypeScript with React, Next.js, and Node.js.</div>
+          <div data-cl-lang="ar" class="">أفضل الممارسات في مشاريع الإنتاج مع React و Next.js و Node.js ومسار الاحتراف المهني.</div>
+          <div class="code-block"><pre>interface ButtonProps {
+  label: string;
+  onClick: () =&gt; void;
+}
+
+const Button = ({ label, onClick }: ButtonProps) =&gt; (
+  &lt;button onClick={onClick}&gt;{label}&lt;/button&gt;
+);</pre></div>
+        </div>
+    </div>
+  </div>
+</div>
+
+
 
 <script src="docs.js" defer></script>
 <script src="site-polish.js" defer></script>

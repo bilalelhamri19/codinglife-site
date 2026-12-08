@@ -342,6 +342,24 @@
     lessonCards.forEach(c => lessonsWrap.appendChild(c));
     main.appendChild(lessonsWrap);
 
+    const relatedBar = document.createElement('div');
+    relatedBar.className = 'docs-learn-card';
+    relatedBar.style.marginTop = '36px';
+    relatedBar.innerHTML = `
+      <h2 data-cl-lang="en" class="${currentLang === 'en' ? 'cl-active-lang' : ''}">Continue Learning</h2>
+      <h2 data-cl-lang="ar" class="${currentLang === 'ar' ? 'cl-active-lang' : ''}">واصل التعلم والتطبيق</h2>
+      <h2 data-cl-lang="fr" class="${currentLang === 'fr' ? 'cl-active-lang' : ''}">Poursuivre l'Apprentissage</h2>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:12px;">
+        <a href="dorous-albarmaja.html" class="docs-breadcrumb-pill">All 33 Courses</a>
+        <a href="quiz.html" class="docs-breadcrumb-pill">Skills Quiz</a>
+        <a href="playground.html" class="docs-breadcrumb-pill">Live Playground</a>
+        <a href="cheatsheets.html" class="docs-breadcrumb-pill">Cheatsheets</a>
+        <a href="blog.html" class="docs-breadcrumb-pill">Engineering Blog</a>
+        <a href="profile.html" class="docs-breadcrumb-pill">Developer Profile</a>
+      </div>
+    `;
+    main.appendChild(relatedBar);
+
     
 
     // Put into layout (Sidebar + Main Content only, no duplicate right TOC)
