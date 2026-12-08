@@ -464,22 +464,19 @@ app.get('/api/invoices/:id', async (req, res) => {
       <div class="toc-box">
         <div class="toc-title"><i class="fa-solid fa-list-check"></i> فهرس المقال</div>
         <ul class="toc-list">
-          <li><a href="#sec-1">1. مبدأ انعدام الثقة Zero-Trust في الواجهات البرمجية</a></li>
-          <li><a href="#sec-2">2. ثغرة BOLA/IDOR: الخطر الأكبر على بيانات المستخدمين</a></li>
-          <li><a href="#sec-3">3. تحصين توكنات JWT وتدوير Refresh Tokens</a></li>
-          <li><a href="#sec-4">4. تحديد معدل الطلبات عبر النافذة المنزلقة في Redis</a></li>
-          <li><a href="#sec-5">5. فحص المدخلات الصارم عبر Zod ضد ثغرات Mass Assignment</a></li>
-          <li><a href="#sec-6">6. قائمة الأمان الإلزامية لواجهات الإنتاج</a></li>
+          <li><a href="#ar-sec-1">1. مبدأ انعدام الثقة Zero-Trust في الواجهات البرمجية</a></li>
+          <li><a href="#ar-sec-2">2. ثغرة BOLA/IDOR: الخطر الأكبر على بيانات المستخدمين</a></li>
+          <li><a href="#ar-sec-3">3. تحصين توكنات JWT وتدوير Refresh Tokens</a></li>
         </ul>
       </div>
 
-      <h2 id="sec-1">1. مبدأ انعدام الثقة Zero-Trust</h2>
+      <h2 id="ar-sec-1">1. مبدأ انعدام الثقة Zero-Trust</h2>
       <p>الأمان التقليدي الذي يفترض أن السيرفر الداخلي آمن أصبح غير كافٍ. مبدأ Zero-Trust يفترض أن الشبكة مخترقة بالفعل، وبالتالي يجب التحقق من هوية وصلاحية كل طلب بشكل منفصل قبل لمس أي سجل في قاعدة البيانات.</p>
 
-      <h2 id="sec-2">2. ثغرة BOLA/IDOR وكيفية القضاء عليها</h2>
+      <h2 id="ar-sec-2">2. ثغرة BOLA/IDOR وكيفية القضاء عليها</h2>
       <p>أكبر خطأ يقع فيه المطور هو جلب الفاتورة برقم المعرف الممرر من المستخدم فقط دون التأكد من أن المستخدم الحالي هو المالك الحقيقي للفاتورة. الحل هو دمج شرط الملكية دائماً داخل جملة الاستعلام <code>WHERE tenant_id = ? AND user_id = ?</code>.</p>
 
-      <h2 id="sec-3">3. حماية توكنات JWT وتدوير التوكنات</h2>
+      <h2 id="ar-sec-3">3. حماية توكنات JWT وتدوير التوكنات</h2>
       <p>يجب تحديد عمر توكن الوصول بـ 15 دقيقة فقط، وتطبيق ميزة تدوير Refresh Token Rotation بحيث يتم إبطال التوكن القديم فور استخدامه لكشف أي محاولة سرقة للهوية فورياً.</p>
     
     </div>
@@ -488,13 +485,10 @@ app.get('/api/invoices/:id', async (req, res) => {
       <div class="toc-box">
         <div class="toc-title"><i class="fa-solid fa-list-check"></i> Sommaire</div>
         <ul class="toc-list">
-          <li><a href="#sec-1">1. Le Paradigme Zero-Trust pour les APIs</a></li>
-          <li><a href="#sec-2">2. Neutralisation des Failles BOLA/IDOR</a></li>
-          <li><a href="#sec-3">3. Durcissement des JWTs et Rotation des Refresh Tokens</a></li>
-          <li><a href="#sec-4">4. Rate-Limiting Distribué par Fenêtre Glissante</a></li>
+          <li><a href="#fr-sec-1">1. Le Paradigme Zero-Trust pour les APIs</a></li>
         </ul>
       </div>
-      <h2 id="sec-1">1. Zéro Confiance par Défaut</h2>
+      <h2 id="fr-sec-1">1. Zéro Confiance par Défaut</h2>
       <p>Chaque requête doit être rigoureusement authentifiée et autorisée au niveau de l'objet, même en provenance d'un réseau interne.</p>
     
     </div>

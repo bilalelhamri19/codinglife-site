@@ -201,6 +201,7 @@
     { t: "Docker", t_ar: "دوكر", t_fr: "Docker", d: "Containers, Compose, production images.", d_ar: "الحاويات و Compose وصور الإنتاج.", d_fr: "Conteneurs, Compose et images prod.", h: "docker.html" },
     { t: "Linux", t_ar: "لينكس", t_fr: "Linux", d: "Terminal, permissions, and bash.", d_ar: "الطرفية والصلاحيات وباش.", d_fr: "Terminal, permissions et bash.", h: "linux.html" },
     { t: "Git", t_ar: "جيت", t_fr: "Git", d: "Version control and collaboration.", d_ar: "إدارة النسخ والتعاون.", d_fr: "Contrôle de version et collaboration.", h: "git.html" },
+    { t: "Git Internals", t_ar: "أسرار Git الداخلية", t_fr: "Fonctionnement Interne de Git", d: "Objects, blobs, trees, reflog, and rebase.", d_ar: "الكائنات والـ reflog والـ rebase.", d_fr: "Objets, reflog et rebase interactif.", h: "git-internals.html" },
     { t: "Algorithms", t_ar: "الخوارزميات", t_fr: "Algorithmes", d: "Big-O, trees, and interview patterns.", d_ar: "التعقيد الزمني وهياكل البيانات.", d_fr: "Complexité, arbres et patterns.", h: "algorithms.html" },
     { t: "Cybersecurity", t_ar: "الأمن السيبراني", t_fr: "Cybersécurité", d: "OWASP, XSS, SQLi, and secure APIs.", d_ar: "OWASP وثغرات الويب وتأمين الـ API.", d_fr: "OWASP, XSS, SQLi et APIs sûres.", h: "cybersecurity.html" },
     { t: "Flutter", t_ar: "فلاتر", t_fr: "Flutter", d: "Multi-platform mobile apps.", d_ar: "تطبيقات الموبايل لكافة المنصات.", d_fr: "Apps mobiles multiplateformes.", h: "flutter.html" },

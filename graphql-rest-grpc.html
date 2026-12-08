@@ -368,7 +368,6 @@
           <li><a href="#sec-3">3. When to Choose REST: Public APIs & CDN Caching</a></li>
           <li><a href="#sec-4">4. When to Choose GraphQL: Complex Client-Driven Dashboards</a></li>
           <li><a href="#sec-5">5. When to Choose gRPC: High-Throughput Inter-Service RPC</a></li>
-          <li><a href="#sec-6">6. Architectural Decision Matrix & Benchmarks</a></li>
         </ul>
       </div>
 
@@ -438,18 +437,15 @@
       <div class="toc-box">
         <div class="toc-title"><i class="fa-solid fa-list-check"></i> فهرس المقال</div>
         <ul class="toc-list">
-          <li><a href="#sec-1">1. واقع بروتوكولات الاتصال في 2026</a></li>
-          <li><a href="#sec-2">2. المقارنة التقنية العميقة: حجم البيانات وسرعة المعالجة</a></li>
-          <li><a href="#sec-3">3. متى تختار REST؟ الواجهات العامة والكاش السحابي</a></li>
-          <li><a href="#sec-4">4. متى تختار GraphQL؟ تطبيقات الهاتف ولوحات التحكم المعقدة</a></li>
-          <li><a href="#sec-5">5. متى تختار gRPC؟ الاتصال الداخلي فائق السرعة بين الخدمات</a></li>
+          <li><a href="#ar-sec-1">1. واقع بروتوكولات الاتصال في 2026</a></li>
+          <li><a href="#ar-sec-2">2. المقارنة التقنية العميقة: حجم البيانات وسرعة المعالجة</a></li>
         </ul>
       </div>
 
-      <h2 id="sec-1">1. لا يوجد بروتوكول واحد يناسب كل الاحتياجات</h2>
+      <h2 id="ar-sec-1">1. لا يوجد بروتوكول واحد يناسب كل الاحتياجات</h2>
       <p>القاعدة المعمارية الذهبية: استخدم <strong>REST</strong> للواجهات العامة المفتوحة للشركاء، واستخدم <strong>GraphQL</strong> لتطبيقات الهاتف والواجهات الأمامية المعقدة، واستخدم <strong>gRPC</strong> للاتصال السريع بين خوادم المايكروسيرفيس الداخلية.</p>
 
-      <h2 id="sec-2">2. لماذا يتفوق gRPC في السيرفرات الداخلية؟</h2>
+      <h2 id="ar-sec-2">2. لماذا يتفوق gRPC في السيرفرات الداخلية؟</h2>
       <p>لأنه لا يرسل نصوص JSON ثقيلة، بل يضغط البيانات في صيغة ثنائية Binary عبر Protocol Buffers، مما يوفر 75% من حجم استهلاك الشبكة ويضاعف سرعة المعالجة 10 مرات مقارنة بالنصوص العادية.</p>
     
     </div>
@@ -458,12 +454,10 @@
       <div class="toc-box">
         <div class="toc-title"><i class="fa-solid fa-list-check"></i> Sommaire</div>
         <ul class="toc-list">
-          <li><a href="#sec-1">1. Le Panorama des Protocoles en 2026</a></li>
-          <li><a href="#sec-2">2. Comparatif de Performance et Sérialisation</a></li>
-          <li><a href="#sec-3">3. La Matrice de Décision d'Architecture</a></li>
+          <li><a href="#fr-sec-1">1. Le Panorama des Protocoles en 2026</a></li>
         </ul>
       </div>
-      <h2 id="sec-1">1. Choisir selon le Contexte</h2>
+      <h2 id="fr-sec-1">1. Choisir selon le Contexte</h2>
       <p>REST pour la compatibilité publique, GraphQL pour la flexibilité mobile, et gRPC pour la vitesse absolue en microservices.</p>
     
     </div>

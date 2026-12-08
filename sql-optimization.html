@@ -5,6 +5,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PostgreSQL & SQL Performance Tuning: The Production Field Guide - Coding Life</title>
+  <link rel="canonical" href="https://codinglife1.vercel.app/sql-optimization.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://codinglife1.vercel.app/sql-optimization.html">
+  <meta property="og:site_name" content="Coding Life">
+  <meta property="og:title" content="PostgreSQL &amp; SQL Performance Tuning: The Production Field Guide - Coding Life">
+  <meta property="og:description" content="Master EXPLAIN ANALYZE execution graphs, eliminate sequential table scans with composite B-Tree indexes, and fix catastrophic ORM N+1 leaks.">
+  <meta property="og:image" content="https://codinglife1.vercel.app/logo-icon.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="PostgreSQL &amp; SQL Performance Tuning: The Production Field Guide - Coding Life">
+  <meta name="twitter:description" content="Master EXPLAIN ANALYZE execution graphs, eliminate sequential table scans with composite B-Tree indexes, and fix catastrophic ORM N+1 leaks.">
+  <meta name="twitter:image" content="https://codinglife1.vercel.app/logo-icon.png">
   <meta name="description" content="Master EXPLAIN ANALYZE execution graphs, eliminate sequential table scans with composite B-Tree indexes, and fix catastrophic ORM N+1 leaks.">
   <link rel="icon" href="favicon.png" type="image/png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -335,8 +346,6 @@
         <li><a href="#sec-1">1. Reading EXPLAIN ANALYZE Like a Senior Database Engineer</a></li>
         <li><a href="#sec-2">2. Indexing Deep Dive: B-Tree vs. GIN vs. BRIN vs. GiST</a></li>
         <li><a href="#sec-3">3. Eliminating the Catastrophic ORM N+1 Query Anti-Pattern</a></li>
-        <li><a href="#sec-4">4. Connection Pooling Mastery: PgBouncer & Transaction Mode</a></li>
-        <li><a href="#sec-5">5. PostgreSQL Index Type Comparison Matrix</a></li>
         <li><a href="#sec-6">6. Post-Mortem Case Study: The Unindexed Foreign Key Deadlock</a></li>
         <li><a href="#sec-7">7. Production Database Tuning Checklist</a></li>
       </ul>
@@ -421,16 +430,13 @@ LIMIT 50;</pre>
     <div class="toc-box">
       <div class="toc-title"><i class="fa-solid fa-list-check"></i> فهرس محتويات الدليل</div>
       <ul class="toc-list">
-        <li><a href="#sec-1">1. احتراف قراءة مخططات التنفيذ EXPLAIN ANALYZE</a></li>
-        <li><a href="#sec-2">2. أسرار الفهارس في PostgreSQL: B-Tree و GIN و BRIN</a></li>
-        <li><a href="#sec-3">3. القضاء على كارثة استعلامات N+1 في الـ ORM</a></li>
-        <li><a href="#sec-6">6. دراسة حالة واقعية: انهيار قاعدة البيانات بسبب مفتاح أجنبي غير مفهرس</a></li>
-        <li><a href="#sec-7">7. قائمة التحقق الإلزامية لصيانة وتحسين أداء SQL</a></li>
+        <li><a href="#ar-sec-1">1. احتراف قراءة مخططات التنفيذ EXPLAIN ANALYZE</a></li>
+        <li><a href="#ar-sec-7">7. قائمة التحقق الإلزامية لصيانة وتحسين أداء SQL</a></li>
       </ul>
     </div>
-    <h2 id="sec-1">1. احتراف قراءة مخططات التنفيذ EXPLAIN ANALYZE</h2>
+    <h2 id="ar-sec-1">1. احتراف قراءة مخططات التنفيذ EXPLAIN ANALYZE</h2>
     <p>لا تقم بتحسين استعلامات SQL بالتخمين؛ أمر <code>EXPLAIN (ANALYZE, BUFFERS)</code> يكشف لك بالتفصيل الوقت الفعلي المستغرق وحجم قراءة الأقراص ونوع الفحص المطبق.</p>
-    <h2 id="sec-7">7. قائمة التحقق الإلزامية لصيانة وتحسين أداء SQL</h2>
+    <h2 id="ar-sec-7">7. قائمة التحقق الإلزامية لصيانة وتحسين أداء SQL</h2>
     <ul class="checklist">
       <li><i class="fa-solid fa-check"></i> فهرسة جميع حقول المفاتيح الأجنبية Foreign Keys لمنع أقفال الـ Deadlocks.</li>
       <li><i class="fa-solid fa-check"></i> استخدام الفهارس الجزئية (Partial Indexes) لتوفير 90% من حجم التخزين.</li>
@@ -443,13 +449,10 @@ LIMIT 50;</pre>
     <div class="toc-box">
       <div class="toc-title"><i class="fa-solid fa-list-check"></i> Sommaire du Guide</div>
       <ul class="toc-list">
-        <li><a href="#sec-1">1. Maîtriser EXPLAIN ANALYZE</a></li>
-        <li><a href="#sec-2">2. Comparatif des Index : B-Tree, GIN et BRIN</a></li>
-        <li><a href="#sec-3">3. Élimination du Piège N+1</a></li>
-        <li><a href="#sec-7">7. Checklist de Performance SQL</a></li>
+        <li><a href="#fr-sec-1">1. Maîtriser EXPLAIN ANALYZE</a></li>
       </ul>
     </div>
-    <h2 id="sec-1">1. Maîtriser EXPLAIN ANALYZE</h2>
+    <h2 id="fr-sec-1">1. Maîtriser EXPLAIN ANALYZE</h2>
     <p>L'analyse des plans d'exécution permet d'éliminer les scans séquentiels coûteux et d'optimiser les jointures complexes pour des temps de réponse sous la milliseconde.</p>
   
     </div>

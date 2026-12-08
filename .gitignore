@@ -1,3 +1,4 @@
 # Vercel local deployment metadata
 .vercel/
 .vercelignore
+desktop.ini

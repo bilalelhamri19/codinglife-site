@@ -5,6 +5,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Modern Full-Stack Developer Roadmap 2026: The Complete Journey - Coding Life</title>
+  <link rel="canonical" href="https://codinglife1.vercel.app/fullstack-roadmap.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://codinglife1.vercel.app/fullstack-roadmap.html">
+  <meta property="og:site_name" content="Coding Life">
+  <meta property="og:title" content="Modern Full-Stack Developer Roadmap 2026: The Complete Journey - Coding Life">
+  <meta property="og:description" content="Master Next.js 15 App Router, TypeScript strict mode, edge functions, vector databases, and full-stack DevOps workflows.">
+  <meta property="og:image" content="https://codinglife1.vercel.app/logo-icon.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Modern Full-Stack Developer Roadmap 2026: The Complete Journey - Coding Life">
+  <meta name="twitter:description" content="Master Next.js 15 App Router, TypeScript strict mode, edge functions, vector databases, and full-stack DevOps workflows.">
+  <meta name="twitter:image" content="https://codinglife1.vercel.app/logo-icon.png">
   <meta name="description" content="Master Next.js 15 App Router, TypeScript strict mode, edge functions, vector databases, and full-stack DevOps workflows.">
   <link rel="icon" href="favicon.png" type="image/png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -336,7 +347,6 @@
         <li><a href="#sec-2">2. Modern Frontend: Next.js 15 App Router, Server Components & Streaming</a></li>
         <li><a href="#sec-3">3. Type-Safe Backend Engineering: Server Actions, tRPC & Prisma/Drizzle</a></li>
         <li><a href="#sec-4">4. Modern Database Layer: Relational PostgreSQL, pgvector & Redis Caching</a></li>
-        <li><a href="#sec-5">5. Full-Stack Comparison: TRPC vs REST vs GraphQL in Production</a></li>
         <li><a href="#sec-6">6. Post-Mortem Case Study: The Cold-Start Memory Leak on Edge Functions</a></li>
         <li><a href="#sec-7">7. 2026 Full-Stack Engineering Proficiency Checklist</a></li>
       </ul>
@@ -443,26 +453,24 @@ export default function DashboardPage() {
     <div class="toc-box">
       <div class="toc-title"><i class="fa-solid fa-list-check"></i> فهرس محتويات الدليل</div>
       <ul class="toc-list">
-        <li><a href="#sec-1">1. واقع تطوير الويب 2026: نهاية حزمة MERN التقليدية</a></li>
-        <li><a href="#sec-2">2. الواجهات الأمامية الحديثة: Next.js 15 App Router ومكونات السيرفر</a></li>
-        <li><a href="#sec-3">3. هندسة الباك إند الآمنة: Server Actions و Drizzle ORM</a></li>
-        <li><a href="#sec-4">4. طبقة قواعد البيانات: سيطرة PostgreSQL و pgvector والكاش</a></li>
-        <li><a href="#sec-6">6. دراسة حالة واقعية: تسريب الذاكرة في دوال الـ Edge السحابية</a></li>
-        <li><a href="#sec-7">7. قائمة المهارات الإلزامية لمطور الويب المتكامل 2026</a></li>
+        <li><a href="#ar-sec-1">1. واقع تطوير الويب 2026: نهاية حزمة MERN التقليدية</a></li>
+        <li><a href="#ar-sec-2">2. الواجهات الأمامية الحديثة: Next.js 15 App Router ومكونات السيرفر</a></li>
+        <li><a href="#ar-sec-4">4. طبقة قواعد البيانات: سيطرة PostgreSQL و pgvector والكاش</a></li>
+        <li><a href="#ar-sec-7">7. قائمة المهارات الإلزامية لمطور الويب المتكامل 2026</a></li>
       </ul>
     </div>
 
-    <h2 id="sec-1">1. واقع تطوير الويب 2026: نهاية حزمة MERN التقليدية</h2>
+    <h2 id="ar-sec-1">1. واقع تطوير الويب 2026: نهاية حزمة MERN التقليدية</h2>
     <p>لسنوات طويلة، تم الترويج لحزمة MERN كخيار افتراضي للمبتدئين. لكن في عام 2026، بناء مشاريع إنتاجية عبر جافاسكريبت غير مقيدة بـ Typescript وقواعد بيانات MongoDB تفتقر للعلاقات الهندسية أصبح ممارسة قديمة ترفضها الشركات الكبرى.</p>
     <p>المعيار العالمي اليوم هو <strong>أمان الأنواع الشامل (End-to-End Type Safety)</strong>، والتنفيذ على حوسبة الحافة (Edge Computing)، والاعتماد على PostgreSQL مع مكونات خادم React Server Components.</p>
 
-    <h2 id="sec-2">2. الواجهات الأمامية الحديثة: Next.js 15 App Router</h2>
+    <h2 id="ar-sec-2">2. الواجهات الأمامية الحديثة: Next.js 15 App Router</h2>
     <p>في Next.js 15، كل مكون هو افتراضياً مكون سيرفر يتم تنفيذه في الخادم بأمان تام ودون إرسال أي بايت كود جافاسكريبت زائد للمتصفح، مما يمنح سرعة تحميل فائقة ومؤشرات Core Web Vitals ممتازة.</p>
 
-    <h2 id="sec-4">4. طبقة قواعد البيانات: سيطرة PostgreSQL و pgvector</h2>
+    <h2 id="ar-sec-4">4. طبقة قواعد البيانات: سيطرة PostgreSQL و pgvector</h2>
     <p>أصبحت PostgreSQL هي العمود الفقري للبرمجيات الحديثة. وبفضل إضافة <code>pgvector</code> للبحث الدلالي بالذكاء الاصطناعي، ودعم JSONB للفهارس السريعة، أصبحت قادرة على تعويض عدة قواعد بيانات منفصلة بكفاءة واستقرار عالي.</p>
 
-    <h2 id="sec-7">7. قائمة المهارات الإلزامية لمطور الويب المتكامل 2026</h2>
+    <h2 id="ar-sec-7">7. قائمة المهارات الإلزامية لمطور الويب المتكامل 2026</h2>
     <ul class="checklist">
       <li><i class="fa-solid fa-check"></i> احتراف TypeScript الصارم دون استخدام <code>any</code> أبداً.</li>
       <li><i class="fa-solid fa-check"></i> استخدام React Suspense لتدفق البيانات التدريجي المباشر.</li>
@@ -476,14 +484,10 @@ export default function DashboardPage() {
     <div class="toc-box">
       <div class="toc-title"><i class="fa-solid fa-list-check"></i> Sommaire du Guide</div>
       <ul class="toc-list">
-        <li><a href="#sec-1">1. Le Paysage Full-Stack 2026 : Fin du MERN Traditionnel</a></li>
-        <li><a href="#sec-2">2. Frontend Moderne : Next.js 15 et React Server Components</a></li>
-        <li><a href="#sec-3">3. Backend Typé de Bout en Bout avec Server Actions et Drizzle</a></li>
-        <li><a href="#sec-4">4. PostgreSQL et pgvector : Le Socle Universel</a></li>
-        <li><a href="#sec-7">7. Checklist de Compétences Full-Stack 2026</a></li>
+        <li><a href="#fr-sec-1">1. Le Paysage Full-Stack 2026 : Fin du MERN Traditionnel</a></li>
       </ul>
     </div>
-    <h2 id="sec-1">1. Le Paysage Full-Stack 2026 : Fin du MERN Traditionnel</h2>
+    <h2 id="fr-sec-1">1. Le Paysage Full-Stack 2026 : Fin du MERN Traditionnel</h2>
     <p>En 2026, la sécurité de typage de bout en bout et l'exécution sur architectures Edge sont devenues indispensables. Next.js 15, TypeScript et PostgreSQL forment le trio d'or de l'industrie logicielle.</p>
   
     </div>

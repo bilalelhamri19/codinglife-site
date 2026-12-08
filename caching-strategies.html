@@ -557,23 +557,23 @@ hash-max-ziplist-value 64</pre>
       <div class="toc-box">
         <div class="toc-title"><i class="fa-solid fa-list-check"></i> فهرس المقال</div>
         <ul class="toc-list">
-          <li><a href="#sec-1">1. وهم "ضع خادم Redis أمام كل شيء"</a></li>
-          <li><a href="#sec-2">2. مقارنة أنماط الكاش: Cache-Aside و Write-Through و Write-Behind</a></li>
-          <li><a href="#sec-3">3. تدافع الكاش وتأثير القطيع: تطبيق خوارزمية XFetch</a></li>
-          <li><a href="#sec-4">4. أسرار ذاكرة Redis وتحسين هياكل البيانات</a></li>
-          <li><a href="#sec-5">5. المعماريات عالية التوفر: Redis Sentinel و Redis Cluster</a></li>
-          <li><a href="#sec-6">6. دراسة حالة واقعية: عطل الـ 12 دقيقة الذي كلف 40,000 دولار</a></li>
-          <li><a href="#sec-7">7. قائمة التحقق الإلزامية لبيئات الإنتاج</a></li>
+          <li><a href="#ar-sec-1">1. وهم "ضع خادم Redis أمام كل شيء"</a></li>
+          <li><a href="#ar-sec-2">2. مقارنة أنماط الكاش: Cache-Aside و Write-Through و Write-Behind</a></li>
+          <li><a href="#ar-sec-3">3. تدافع الكاش وتأثير القطيع: تطبيق خوارزمية XFetch</a></li>
+          <li><a href="#ar-sec-4">4. أسرار ذاكرة Redis وتحسين هياكل البيانات</a></li>
+          <li><a href="#ar-sec-5">5. المعماريات عالية التوفر: Redis Sentinel و Redis Cluster</a></li>
+          <li><a href="#ar-sec-6">6. دراسة حالة واقعية: عطل الـ 12 دقيقة الذي كلف 40,000 دولار</a></li>
+          <li><a href="#ar-sec-7">7. قائمة التحقق الإلزامية لبيئات الإنتاج</a></li>
         </ul>
       </div>
 
-      <h2 id="sec-1">1. وهم "ضع خادم Redis أمام كل شيء"</h2>
+      <h2 id="ar-sec-1">1. وهم "ضع خادم Redis أمام كل شيء"</h2>
       <p>في هندسة البرمجيات، يُنظر إلى التخزين المؤقت أحياناً كحل سحري لأي استعلام بطيء في قاعدة البيانات. لكن الحقيقة هي أن التخزين المؤقت يضيف حالة موزعة (Distributed State)، ومشاكل اتساق البيانات، وخطر الانهيار التام في حال سقوط طبقة الكاش.</p>
       <p>عندما تستقبل قاعدة بياناتك 500 طلب في الثانية، بينما يستقبل Redis حوالي 45,000 طلب في الثانية، فتطبيقك لم يعد معتمداً على قاعدة البيانات بل أصبح معتمداً بنسبة 99% على الذاكرة المؤقتة. إذا سقط Redis فجأة، ستسقط قاعدة البيانات فوراً نتيجة عجزها عن تلبية آلاف الطلبات في نفس اللحظة.</p>
 
       <div class="quote-box">"الكاش ليس عصا سحرية لتسريع الأداء؛ بل هو بروتوكول مزامنة موزع بين الذاكرة المتطايرة والتخزين الدائم."</div>
 
-      <h2 id="sec-2">2. مقارنة أنماط الكاش: Cache-Aside و Write-Through و Write-Behind</h2>
+      <h2 id="ar-sec-2">2. مقارنة أنماط الكاش: Cache-Aside و Write-Through و Write-Behind</h2>
       <p>اختيار النمط الأنسب يعتمد على طبيعة نظامك: هل هو كثير القراءة أم كثير الكتابة؟</p>
       <ul>
         <li><strong>Cache-Aside (التحميل الكسول):</strong> التطبيق يبحث في الكاش أولاً، وإذا لم يجد البيانات يجلبها من قاعدة البيانات ويحفظها في الكاش. ممتاز للأنظمة كثيرة القراءة كالمتاجر والمواقع الإخبارية.</li>
@@ -581,20 +581,20 @@ hash-max-ziplist-value 64</pre>
         <li><strong>Write-Behind (Write-Back):</strong> الكتابة السريعة في الكاش أولاً، ثم ترحيل البيانات لقاعدة البيانات في دفعات غير متزامنة لاحقاً. أقصى سرعة ممكنة ولكن مع احتمال فقدان البيانات في حال انقطاع السيرفر.</li>
       </ul>
 
-      <h2 id="sec-3">3. تدافع الكاش وتأثير القطيع: تطبيق خوارزمية XFetch</h2>
+      <h2 id="ar-sec-3">3. تدافع الكاش وتأثير القطيع: تطبيق خوارزمية XFetch</h2>
       <p>ظاهرة <strong>Cache Stampede</strong> تحدث عندما تنتهي صلاحية مفتاح كاش عليه إقبال هائل. لو وصل 5,000 طلب في نفس الجزء من الثانية، سيفشل الكاش في تلبية جميع هذه الطلبات، وستتوجه 5,000 عملية استعلام ثقيلة لقاعدة البيانات معاً، مما يسبب انهيار خادم PostgreSQL فوراً.</p>
       <p>الحل الرياضي والهندسي الأمثل هو <strong>خوارزمية XFetch</strong> (المعتمدة في مؤتمر VLDB العالمي)، والتي تقوم باحتساب وقت التجديد مسبقاً وتحديث الكاش في الخلفية دون أن يشعر المستخدم بأي بطء، مع إرجاع القيمة القديمة في 0.8 ميلي ثانية أثناء التحديث.</p>
 
-      <h2 id="sec-4">4. أسرار ذاكرة Redis وتحسين هياكل البيانات</h2>
+      <h2 id="ar-sec-4">4. أسرار ذاكرة Redis وتحسين هياكل البيانات</h2>
       <p>تكلفة خوادم Redis تعتمد كلياً على حجم الرام RAM. تخزين البيانات كسلاسل نصية JSON عادية يضيع الذاكرة بشكل كبير. استخدام <strong>Redis Hashes</strong> يوفر حتى 65% من استهلاك الذاكرة لأن Redis يضغطها داخلياً عبر ziplists متصلة، واستخدام <strong>HyperLogLog</strong> يحسب ملايين الزوار الفريدين بدقة 99% باستخدام 12 كيلوبايت فقط من الذاكرة!</p>
 
-      <h2 id="sec-5">5. المعماريات عالية التوفر: Redis Sentinel و Redis Cluster</h2>
+      <h2 id="ar-sec-5">5. المعماريات عالية التوفر: Redis Sentinel و Redis Cluster</h2>
       <p>في بيئات الإنتاج الحقيقية، لا يُسمح بتشغيل خادم Redis فردي لأنه نقطة فشل وحيدة (Single Point of Failure). يجب استخدام <strong>Redis Sentinel</strong> للتبديل التلقائي للخادم الاحتياطي في أقل من 3 ثوانٍ، أو <strong>Redis Cluster</strong> لتقسيم البيانات على 16,384 شريحة عبر خوادم متعددة.</p>
 
-      <h2 id="sec-6">6. دراسة حالة واقعية: عطل الـ 12 دقيقة الذي كلف 40,000 دولار</h2>
+      <h2 id="ar-sec-6">6. دراسة حالة واقعية: عطل الـ 12 دقيقة الذي كلف 40,000 دولار</h2>
       <p>في موسم التخفيضات الكبرى، تم ضبط كاش المنتجات بمدة انتهاء ثابتة 60 دقيقة بالضبط. بعد مرور ساعة، انتهت صلاحية جميع المنتجات في نفس الثانية! تدفق 12,000 زائر إلى قاعدة البيانات دفعة واحدة، نفدت قنوات الاتصال بالكامل، وسقطت المنصة لمدة 12 دقيقة مما تسبب في خسائر فادحة قبل إعادة تشغيل النظام بإضافة تباين عشوائي (Jitter) وتطبيق XFetch.</p>
 
-      <h2 id="sec-7">7. قائمة التحقق الإلزامية لبيئات الإنتاج</h2>
+      <h2 id="ar-sec-7">7. قائمة التحقق الإلزامية لبيئات الإنتاج</h2>
       <ul class="checklist">
         <li><i class="fa-solid fa-check"></i> إضافة تباين زمني عشوائي (Jitter بنسبة 5-10%) لكل فترات الصلاحية لمنع انتهاء المفاتيح معاً.</li>
         <li><i class="fa-solid fa-check"></i> تفعيل سياسة إخلاء الذاكرة الصارمة <code>maxmemory-policy allkeys-lru</code>.</li>
@@ -608,26 +608,23 @@ hash-max-ziplist-value 64</pre>
       <div class="toc-box">
         <div class="toc-title"><i class="fa-solid fa-list-check"></i> Sommaire</div>
         <ul class="toc-list">
-          <li><a href="#sec-1">1. L'Illusion du "Mettez Simplement Redis Devant"</a></li>
-          <li><a href="#sec-2">2. Comparatif : Cache-Aside vs Write-Through vs Write-Behind</a></li>
-          <li><a href="#sec-3">3. Avalanches de Cache & Effet de Meute : L'Algorithme XFetch</a></li>
-          <li><a href="#sec-4">4. Optimisation Mémoire et Structures Redis</a></li>
-          <li><a href="#sec-5">5. Haute Disponibilité : Redis Sentinel et Cluster</a></li>
-          <li><a href="#sec-6">6. Autopsie d'Incident Réel : La Panne de 12 Minutes à 40 000 $</a></li>
-          <li><a href="#sec-7">7. Checklist de Déploiement en Production</a></li>
+          <li><a href="#fr-sec-1">1. L'Illusion du "Mettez Simplement Redis Devant"</a></li>
+          <li><a href="#fr-sec-2">2. Comparatif : Cache-Aside vs Write-Through vs Write-Behind</a></li>
+          <li><a href="#fr-sec-3">3. Avalanches de Cache & Effet de Meute : L'Algorithme XFetch</a></li>
+          <li><a href="#fr-sec-4">4. Optimisation Mémoire et Structures Redis</a></li>
         </ul>
       </div>
 
-      <h2 id="sec-1">1. L'Illusion du "Mettez Simplement Redis Devant"</h2>
+      <h2 id="fr-sec-1">1. L'Illusion du "Mettez Simplement Redis Devant"</h2>
       <p>Le caching est souvent traité comme un pansement magique pour masquer des requêtes SQL non indexées. Cependant, il introduit un état distribué, des risques d'incohérence et des défaillances systémiques destructrices comme les avalanches de cache (Cache Stampede).</p>
 
-      <h2 id="sec-2">2. Comparatif des Modèles de Caching</h2>
+      <h2 id="fr-sec-2">2. Comparatif des Modèles de Caching</h2>
       <p>Cache-Aside pour la lecture massive, Write-Through pour la cohérence stricte des stocks financiers, et Write-Behind pour les débits extrêmes de télémétrie.</p>
 
-      <h2 id="sec-3">3. L'Algorithme XFetch Contre le Stampede</h2>
+      <h2 id="fr-sec-3">3. L'Algorithme XFetch Contre le Stampede</h2>
       <p>En recalculant de façon probabiliste et asynchrone la valeur avant son expiration réelle, XFetch garantit une latence utilisateur constante de 0.8ms sans surcharger la base de données.</p>
 
-      <h2 id="sec-4">4. Optimisation Mémoire Interne</h2>
+      <h2 id="fr-sec-4">4. Optimisation Mémoire Interne</h2>
       <p>Les Hashes Redis compressés en mémoire permettent d'économiser jusqu'à 65% de RAM. L'utilisation d'HyperLogLog offre une estimation de cardinalité à 99% avec seulement 12 Ko fixes.</p>
     
     </div>

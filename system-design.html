@@ -5,6 +5,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Microservices vs. Modular Monoliths: Architectural Realities in 2026 - Coding Life</title>
+  <link rel="canonical" href="https://codinglife1.vercel.app/system-design.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://codinglife1.vercel.app/system-design.html">
+  <meta property="og:site_name" content="Coding Life">
+  <meta property="og:title" content="Microservices vs. Modular Monoliths: Architectural Realities in 2026 - Coding Life">
+  <meta property="og:description" content="Why leading engineering teams are returning to modular monoliths, and how to design distributed architectures without operational regret.">
+  <meta property="og:image" content="https://codinglife1.vercel.app/logo-icon.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Microservices vs. Modular Monoliths: Architectural Realities in 2026 - Coding Life">
+  <meta name="twitter:description" content="Why leading engineering teams are returning to modular monoliths, and how to design distributed architectures without operational regret.">
+  <meta name="twitter:image" content="https://codinglife1.vercel.app/logo-icon.png">
   <meta name="description" content="Why leading engineering teams are returning to modular monoliths, and how to design distributed architectures without operational regret.">
   <link rel="icon" href="favicon.png" type="image/png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -335,8 +346,6 @@
         <li><a href="#sec-1">1. The Pendulum Swings: Why Big Tech Regrets Premature Microservices</a></li>
         <li><a href="#sec-2">2. The Hidden "Distributed Systems Tax": Latency, Serialization & Network Failures</a></li>
         <li><a href="#sec-3">3. Designing Clean Modular Monoliths with Strict Boundaries</a></li>
-        <li><a href="#sec-4">4. When to Actually Split into Microservices: Concurrency & Team Scaling</a></li>
-        <li><a href="#sec-5">5. Architectural Tradeoff Matrix: Monolith vs Microservices vs Service-Oriented</a></li>
         <li><a href="#sec-6">6. Post-Mortem Case Study: The Cascading Timeout Outage</a></li>
         <li><a href="#sec-7">7. Enterprise System Architecture Decision Checklist</a></li>
       </ul>
@@ -441,23 +450,20 @@
     <div class="toc-box">
       <div class="toc-title"><i class="fa-solid fa-list-check"></i> فهرس محتويات الدليل</div>
       <ul class="toc-list">
-        <li><a href="#sec-1">1. تراجع هوس المايكروسيرفيس: لماذا تعود كبرى الشركات للمونوليث؟</a></li>
-        <li><a href="#sec-2">2. ضريبة الأنظمة الموزعة: بطء الشبكة وضياع البيانات</a></li>
-        <li><a href="#sec-3">3. تصميم المونوليث النمطي (Modular Monolith) بحدود صارمة</a></li>
-        <li><a href="#sec-5">5. جدول المفاضلة والمقارنة المعمارية الشاملة</a></li>
-        <li><a href="#sec-6">6. دراسة حالة واقعية: كارثة السقوط المتسلسل للخدمات</a></li>
-        <li><a href="#sec-7">7. قائمة التحقق المعمارية لاتخاذ القرار الصحيح</a></li>
+        <li><a href="#ar-sec-1">1. تراجع هوس المايكروسيرفيس: لماذا تعود كبرى الشركات للمونوليث؟</a></li>
+        <li><a href="#ar-sec-2">2. ضريبة الأنظمة الموزعة: بطء الشبكة وضياع البيانات</a></li>
+        <li><a href="#ar-sec-7">7. قائمة التحقق المعمارية لاتخاذ القرار الصحيح</a></li>
       </ul>
     </div>
 
-    <h2 id="sec-1">1. تراجع هوس المايكروسيرفيس: لماذا تعود كبرى الشركات للمونوليث؟</h2>
+    <h2 id="ar-sec-1">1. تراجع هوس المايكروسيرفيس: لماذا تعود كبرى الشركات للمونوليث؟</h2>
     <p>بين 2016 و 2022، حاولت شركات ناشئة صغيرة تقليد معمارية Netflix عبر تقسيم تطبيقاتها إلى عشرات الخدمات المصغرة. النتيجة كانت فوضى تشغيلية وتكاليف سحابية باهظة وصعوبة مستحيلة في تتبع الأخطاء.</p>
     <p>في 2026، أثبتت التجارب الواقعية (مثل انتقال Amazon Prime Video من الخدمات السحابية المصغرة إلى مونوليث موحد وتوفير 90% من التكلفة) أن التقسيم النظيف للكود داخل مشروع واحد هو الحل الأمثل لأغلب الأنظمة.</p>
 
-    <h2 id="sec-2">2. ضريبة الأنظمة الموزعة (Distributed Systems Tax)</h2>
+    <h2 id="ar-sec-2">2. ضريبة الأنظمة الموزعة (Distributed Systems Tax)</h2>
     <p>استدعاء دالة برمجية داخل نفس السيرفر يستغرق <strong>12 نانو ثانية</strong> في الذاكرة. بينما استدعاء نفس الدالة عبر الشبكة كخدمة مصغرة يضيف مصافحات TCP وتشفير TLS وتحويل البيانات لـ JSON مما يهدر بين 20 إلى 150 ميلي ثانية قبل تنفيذ أي سطر كود حقيقي!</p>
 
-    <h2 id="sec-7">7. قائمة التحقق المعمارية لاتخاذ القرار الصحيح</h2>
+    <h2 id="ar-sec-7">7. قائمة التحقق المعمارية لاتخاذ القرار الصحيح</h2>
     <ul class="checklist">
       <li><i class="fa-solid fa-check"></i> ابدأ دائماً بـ Modular Monolith ولا تفصل الخدمات إلا عند الحاجة القصوى.</li>
       <li><i class="fa-solid fa-check"></i> امنع مشاركة جداول قاعدة البيانات بين الخدمات المختلفة واعتمد على واجهات APIs أو الأحداث.</li>
@@ -470,13 +476,10 @@
     <div class="toc-box">
       <div class="toc-title"><i class="fa-solid fa-list-check"></i> Sommaire du Guide</div>
       <ul class="toc-list">
-        <li><a href="#sec-1">1. Le Retour du Balancier : Pourquoi le Monolithe Modulaire Triomphe</a></li>
-        <li><a href="#sec-2">2. La Taxe des Systèmes Distribués</a></li>
-        <li><a href="#sec-3">3. Conception d'un Monolithe Modulaire aux Frontières Strictes</a></li>
-        <li><a href="#sec-7">7. Checklist Décisionnelle d'Architecture Système</a></li>
+        <li><a href="#fr-sec-1">1. Le Retour du Balancier : Pourquoi le Monolithe Modulaire Triomphe</a></li>
       </ul>
     </div>
-    <h2 id="sec-1">1. Le Retour du Balancier : Pourquoi le Monolithe Modulaire Triomphe</h2>
+    <h2 id="fr-sec-1">1. Le Retour du Balancier : Pourquoi le Monolithe Modulaire Triomphe</h2>
     <p>Le découpage prématuré en microservices génère une complexité opérationnelle démesurée. Le monolithe modulaire permet de concilier une vitesse d'exécution intra-mémoire et une excellente isolation fonctionnelle.</p>
   
     </div>

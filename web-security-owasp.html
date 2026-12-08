@@ -453,21 +453,19 @@ Object.freeze(Array.prototype);
       <div class="toc-box">
         <div class="toc-title"><i class="fa-solid fa-list-check"></i> فهرس المقال</div>
         <ul class="toc-list">
-          <li><a href="#sec-1">1. نهاية كلمات المرور وثورة مفاتيح المرور Passkeys</a></li>
-          <li><a href="#sec-2">2. آلية عمل معيار WebAuthn والتشفير بالمفاتيح العامة</a></li>
-          <li><a href="#sec-3">3. سياسة أمان المحتوى الصارمة CSP وكود Nonce العشوائي</a></li>
-          <li><a href="#sec-4">4. حماية الجلسات من هجمات CSRF و SameSite Cookies</a></li>
-          <li><a href="#sec-5">5. حماية محركات الجافاسكريبت من ثغرات Prototype Pollution</a></li>
+          <li><a href="#ar-sec-1">1. نهاية كلمات المرور وثورة مفاتيح المرور Passkeys</a></li>
+          <li><a href="#ar-sec-2">2. آلية عمل معيار WebAuthn والتشفير بالمفاتيح العامة</a></li>
+          <li><a href="#ar-sec-3">3. سياسة أمان المحتوى الصارمة CSP وكود Nonce العشوائي</a></li>
         </ul>
       </div>
 
-      <h2 id="sec-1">1. ثورة مفاتيح المرور Passkeys ونهاية كلمات المرور</h2>
+      <h2 id="ar-sec-1">1. ثورة مفاتيح المرور Passkeys ونهاية كلمات المرور</h2>
       <p>كلمات المرور أصبحت عبئاً أمنياً خطيراً. معيار WebAuthn يعتمد على التشفير غير المتماثل، حيث يبقى المفتاح الخاص محفوظاً في معالج الأمان داخل هاتف أو حاسوب المستخدم (بصمة الإصبع أو الوجه)، ولا يتم إرسال أي كلمة مرور للسيرفر، مما يجعل التصيد الاحتيالي مستحيلاً برمجياً.</p>
 
-      <h2 id="sec-2">2. القضاء على ثغرات XSS بسياسات CSP</h2>
+      <h2 id="ar-sec-2">2. القضاء على ثغرات XSS بسياسات CSP</h2>
       <p>ترويسات أمان المحتوى CSP تمنع المتصفح تماماً من تشغيل أي كود جافاسكريبت غير معتمد. توليد كود Nonce عشوائي لكل زيارة يضمن أنه حتى لو نجح المخترق في حقن وسم <code>&lt;script&gt;</code> داخل الصفحة، سيرفض المتصفح تنفيذه فوراً.</p>
 
-      <h2 id="sec-3">3. تجميد النماذج الأولية في Node.js</h2>
+      <h2 id="ar-sec-3">3. تجميد النماذج الأولية في Node.js</h2>
       <p>استخدام <code>Object.freeze(Object.prototype)</code> في بداية تشغيل خادم Node.js يمنع هجمات Prototype Pollution التي تستهدف حقن دوال خبيثة في كائنات النظام الأساسية.</p>
     
     </div>
@@ -476,12 +474,10 @@ Object.freeze(Array.prototype);
       <div class="toc-box">
         <div class="toc-title"><i class="fa-solid fa-list-check"></i> Sommaire</div>
         <ul class="toc-list">
-          <li><a href="#sec-1">1. La Révolution des Passkeys et la Fin des Mots de Passe</a></li>
-          <li><a href="#sec-2">2. Intégration Cryptographique de WebAuthn</a></li>
-          <li><a href="#sec-3">3. CSP Stricte à base de Nonces Contre les Failles XSS</a></li>
+          <li><a href="#fr-sec-1">1. La Révolution des Passkeys et la Fin des Mots de Passe</a></li>
         </ul>
       </div>
-      <h2 id="sec-1">1. Cryptographie Asymétrique Matérielle</h2>
+      <h2 id="fr-sec-1">1. Cryptographie Asymétrique Matérielle</h2>
       <p>Les Passkeys éliminent définitivement le risque de phishing en isolant la clé privée dans l'enclave sécurisée du terminal utilisateur.</p>
     
     </div>

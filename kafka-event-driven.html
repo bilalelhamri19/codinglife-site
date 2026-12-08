@@ -452,25 +452,23 @@ await kafkaProducer.send('order.created', order);</pre>
       <div class="toc-box">
         <div class="toc-title"><i class="fa-solid fa-list-check"></i> فهرس المقال</div>
         <ul class="toc-list">
-          <li><a href="#sec-1">1. سجل الأحداث Commit Log: الفرق الجذري بين كافكا وطوابير الرسائل</a></li>
-          <li><a href="#sec-2">2. استراتيجيات تقسيم البيانات Partitions وتوازن المستهلكين</a></li>
-          <li><a href="#sec-3">3. فخ الكتابة المزدوجة ونمط Transactional Outbox Pattern</a></li>
-          <li><a href="#sec-4">4. ضمان معالجة الأحداث بدقة Exactly-Once والحماية من التكرار</a></li>
-          <li><a href="#sec-5">5. نمط Saga للمعاملات المالية الموزعة بين الخدمات المصغرة</a></li>
-          <li><a href="#sec-6">6. طوابير الرسائل التالفة Dead Letter Queue وطرق التعافي</a></li>
+          <li><a href="#ar-sec-1">1. سجل الأحداث Commit Log: الفرق الجذري بين كافكا وطوابير الرسائل</a></li>
+          <li><a href="#ar-sec-2">2. استراتيجيات تقسيم البيانات Partitions وتوازن المستهلكين</a></li>
+          <li><a href="#ar-sec-3">3. فخ الكتابة المزدوجة ونمط Transactional Outbox Pattern</a></li>
+          <li><a href="#ar-sec-4">4. ضمان معالجة الأحداث بدقة Exactly-Once والحماية من التكرار</a></li>
         </ul>
       </div>
 
-      <h2 id="sec-1">1. الفرق الجذري بين كافكا وطوابير الرسائل التقليدية</h2>
+      <h2 id="ar-sec-1">1. الفرق الجذري بين كافكا وطوابير الرسائل التقليدية</h2>
       <p>في طوابير الرسائل مثل RabbitMQ، تُحذف الرسالة فور قراءتها. أما في Apache Kafka، فالأحداث تُسجل كسجل تاريخي غير قابل للتعديل (Append-Only Log) وتبقى محفوظة لسنوات، مما يسمح لأي خدمة جديدة بإعادة قراءة تاريخ النظام كاملاً في أي وقت.</p>
 
-      <h2 id="sec-2">2. نمط Transactional Outbox لحل مشكلة الكتابة المزدوجة</h2>
+      <h2 id="ar-sec-2">2. نمط Transactional Outbox لحل مشكلة الكتابة المزدوجة</h2>
       <p>كتابة البيانات في قاعدة البيانات ثم إرسال الحدث لكافكا عبر كود عادي قد يؤدي لضياع الأحداث في حال انقطاع السيرفر. الحل هو حفظ الحدث في نفس معاملة قاعدة البيانات (Outbox Table) واستخدام أداة CDC مثل Debezium لترحيلها لكافكا دون فقدان أي رسالة.</p>
 
-      <h2 id="sec-3">3. التعامل مع الرسائل المكررة Idempotency</h2>
+      <h2 id="ar-sec-3">3. التعامل مع الرسائل المكررة Idempotency</h2>
       <p>بسبب طبيعة الشبكات، وصول رسائل مكررة أمر حتمي. يجب تصميم كل معالج أحداث ليكون غير قابل للتكرار باستخدام معرف الحدث Event ID ومخزن فحص سريع في Redis.</p>
 
-      <h2 id="sec-4">4. نمط Saga وتنسيق المعاملات الموزعة</h2>
+      <h2 id="ar-sec-4">4. نمط Saga وتنسيق المعاملات الموزعة</h2>
       <p>في الخدمات المصغرة، يتم تنفيذ العمليات المعقدة كسلسلة من الخطوات المستقلة، مع تجهيز عمليات عكسية تعويضية (Compensating Transactions) لإرجاع الأموال وإلغاء الحجز في حال فشل أي خطوة في السلسلة.</p>
     
     </div>
@@ -479,16 +477,13 @@ await kafkaProducer.send('order.created', order);</pre>
       <div class="toc-box">
         <div class="toc-title"><i class="fa-solid fa-list-check"></i> Sommaire</div>
         <ul class="toc-list">
-          <li><a href="#sec-1">1. L'Abstraction du Commit Log Immuable</a></li>
-          <li><a href="#sec-2">2. Le Problème de la Double Écriture & Pattern Outbox</a></li>
-          <li><a href="#sec-3">3. Traitement Idempotent et Dédoublonnage</a></li>
-          <li><a href="#sec-4">4. Le Pattern Saga pour Transactions Distribuées</a></li>
-          <li><a href="#sec-5">5. Dead Letter Queues et Résilience</a></li>
+          <li><a href="#fr-sec-1">1. L'Abstraction du Commit Log Immuable</a></li>
+          <li><a href="#fr-sec-2">2. Le Problème de la Double Écriture & Pattern Outbox</a></li>
         </ul>
       </div>
-      <h2 id="sec-1">1. Le Journal Immuable</h2>
+      <h2 id="fr-sec-1">1. Le Journal Immuable</h2>
       <p>Contrairement aux files de messages qui détruisent la donnée après lecture, Kafka persiste les faits historiques, autorisant le rejeu et la scalabilité massive.</p>
-      <h2 id="sec-2">2. Pattern Transactional Outbox</h2>
+      <h2 id="fr-sec-2">2. Pattern Transactional Outbox</h2>
       <p>Enregistrez l'événement dans la même transaction ACID que l'entité métier pour garantir une synchronisation sans faille via CDC vers Kafka.</p>
     
     </div>

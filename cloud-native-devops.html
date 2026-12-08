@@ -5,6 +5,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kubernetes & Docker in Production: Zero-Downtime Deployment Secrets - Coding Life</title>
+  <link rel="canonical" href="https://codinglife1.vercel.app/cloud-native-devops.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://codinglife1.vercel.app/cloud-native-devops.html">
+  <meta property="og:site_name" content="Coding Life">
+  <meta property="og:title" content="Kubernetes &amp; Docker in Production: Zero-Downtime Deployment Secrets - Coding Life">
+  <meta property="og:description" content="Configure liveness/readiness probes, pod disruption budgets, resource limits, and progressive canary rollouts without dropping user connections.">
+  <meta property="og:image" content="https://codinglife1.vercel.app/logo-icon.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Kubernetes &amp; Docker in Production: Zero-Downtime Deployment Secrets - Coding Life">
+  <meta name="twitter:description" content="Configure liveness/readiness probes, pod disruption budgets, resource limits, and progressive canary rollouts without dropping user connections.">
+  <meta name="twitter:image" content="https://codinglife1.vercel.app/logo-icon.png">
   <meta name="description" content="Configure liveness/readiness probes, pod disruption budgets, resource limits, and progressive canary rollouts without dropping user connections.">
   <link rel="icon" href="favicon.png" type="image/png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -333,10 +344,6 @@
       <div class="toc-title"><i class="fa-solid fa-list-check"></i> Table of Contents</div>
       <ul class="toc-list">
         <li><a href="#sec-1">1. The Illusion of Zero-Downtime in Default Kubernetes</a></li>
-        <li><a href="#sec-2">2. Graceful Shutdown & The PreStop Sleep Hook</a></li>
-        <li><a href="#sec-3">3. Health Probes: Readiness vs. Liveness vs. Startup</a></li>
-        <li><a href="#sec-4">4. Resource Requests, Limits & Avoiding OOMKilled Cascades</a></li>
-        <li><a href="#sec-5">5. Progressive Delivery: Canary Rollouts with Argo Rollouts</a></li>
         <li><a href="#sec-6">6. Post-Mortem Case Study: The Cascading 502 Bad Gateway Outage</a></li>
         <li><a href="#sec-7">7. Kubernetes Production Hardening Checklist</a></li>
       </ul>
@@ -394,15 +401,13 @@ spec:
     <div class="toc-box">
       <div class="toc-title"><i class="fa-solid fa-list-check"></i> فهرس محتويات الدليل</div>
       <ul class="toc-list">
-        <li><a href="#sec-1">1. وهم عدم الانقطاع الافتراضي في كوبرنتس</a></li>
-        <li><a href="#sec-2">2. الإغلاق السلس واستخدام preStop Hook</a></li>
-        <li><a href="#sec-3">3. مجسات الجاهزية والحياة (Readiness & Liveness)</a></li>
-        <li><a href="#sec-7">7. قائمة التحقق الإلزامية لبيئات الإنتاج في كوبرنتس</a></li>
+        <li><a href="#ar-sec-1">1. وهم عدم الانقطاع الافتراضي في كوبرنتس</a></li>
+        <li><a href="#ar-sec-7">7. قائمة التحقق الإلزامية لبيئات الإنتاج في كوبرنتس</a></li>
       </ul>
     </div>
-    <h2 id="sec-1">1. وهم عدم الانقطاع الافتراضي في كوبرنتس</h2>
+    <h2 id="ar-sec-1">1. وهم عدم الانقطاع الافتراضي في كوبرنتس</h2>
     <p>كوبرنتس لا يضمن عدم الانقطاع تلقائياً إلا إذا كان تطبيقك يستجيب لإشارة SIGTERM بسلاسة وتتأكد من أن مجسات الجاهزية تمنع تحويل الزوار لحاويات لم تكتمل تهيئتها بعد.</p>
-    <h2 id="sec-7">7. قائمة التحقق الإلزامية لبيئات الإنتاج في كوبرنتس</h2>
+    <h2 id="ar-sec-7">7. قائمة التحقق الإلزامية لبيئات الإنتاج في كوبرنتس</h2>
     <ul class="checklist">
       <li><i class="fa-solid fa-check"></i> ضبط <code>maxUnavailable: 0</code> لمنع إغلاق الحاويات النشطة قبل جاهزية الحاويات الجديدة.</li>
       <li><i class="fa-solid fa-check"></i> استخدام preStop sleep hook لمنح خادم التوجيه وقتاً كافياً لإنهاء الاتصالات النشطة.</li>
@@ -415,12 +420,10 @@ spec:
     <div class="toc-box">
       <div class="toc-title"><i class="fa-solid fa-list-check"></i> Sommaire du Guide</div>
       <ul class="toc-list">
-        <li><a href="#sec-1">1. L'Illusion du Zéro-Downtime</a></li>
-        <li><a href="#sec-2">2. Arrêt Propre et Hook preStop</a></li>
-        <li><a href="#sec-7">7. Checklist de Production Kubernetes</a></li>
+        <li><a href="#fr-sec-1">1. L'Illusion du Zéro-Downtime</a></li>
       </ul>
     </div>
-    <h2 id="sec-1">1. L'Illusion du Zéro-Downtime</h2>
+    <h2 id="fr-sec-1">1. L'Illusion du Zéro-Downtime</h2>
     <p>Assurez des déploiements fluides sans interruption grâce aux sondes de disponibilité et aux hooks preStop pour purger le trafic actif.</p>
   
     </div>

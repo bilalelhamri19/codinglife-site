@@ -109,13 +109,13 @@
       e.preventDefault();
       status.style.display = "block";
       status.style.color = "var(--cl-brand)";
-      const lang = localStorage.getItem('cl-lang') || 'fr';
+      const lang = localStorage.getItem('cl-lang') || 'en';
       const msgs = {
         en: { sending: "Sending...", success: "Message Sent Successfully! ✅", error: "Oops! Error sending message. Please try again." },
         ar: { sending: "جاري الإرسال...", success: "تم إرسال الرسالة بنجاح! ✅", error: "عذراً! حدث خطأ في الإرسال. يرجى المحاولة مرة أخرى." },
         fr: { sending: "Envoi en cours...", success: "Message envoyé avec succès ! ✅", error: "Oups ! Erreur lors de l'envoi. Veuillez réessayer." }
       };
-      const currentMsgs = msgs[lang] || msgs.fr;
+      const currentMsgs = msgs[lang] || msgs.en;
       status.innerHTML = currentMsgs.sending;
 
       try {

@@ -368,7 +368,6 @@
           <li><a href="#sec-3">3. Test Sharding: Slashing 2,000 Tests from 25 Minutes to 3 Minutes</a></li>
           <li><a href="#sec-4">4. Monorepo Affected Builds with Turbo & Nx</a></li>
           <li><a href="#sec-5">5. Automated Health Verifications & Instant Rollback Hooks</a></li>
-          <li><a href="#sec-6">6. Production CI/CD Pipeline Blueprint</a></li>
         </ul>
       </div>
 
@@ -425,21 +424,19 @@
       <div class="toc-box">
         <div class="toc-title"><i class="fa-solid fa-list-check"></i> فهرس المقال</div>
         <ul class="toc-list">
-          <li><a href="#sec-1">1. مقياس سرعة الإنجاز: لماذا تدمر خطوط البناء البطيئة إنتاجية الفريق؟</a></li>
-          <li><a href="#sec-2">2. تسريع بناء Docker عبر التخزين المؤقت للطبقات Docker Buildx</a></li>
-          <li><a href="#sec-3">3. تقسيم الاختبارات Sharding: تقليص زمن الفحص من 25 دقيقة إلى 3 دقائق</a></li>
-          <li><a href="#sec-4">4. البناء الذكي في Monorepo عبر أدوات Turbo و Nx</a></li>
-          <li><a href="#sec-5">5. المراقبة التلقائية والتراجع الفوري عند الأخطاء (Auto-Rollback)</a></li>
+          <li><a href="#ar-sec-1">1. مقياس سرعة الإنجاز: لماذا تدمر خطوط البناء البطيئة إنتاجية الفريق؟</a></li>
+          <li><a href="#ar-sec-2">2. تسريع بناء Docker عبر التخزين المؤقت للطبقات Docker Buildx</a></li>
+          <li><a href="#ar-sec-3">3. تقسيم الاختبارات Sharding: تقليص زمن الفحص من 25 دقيقة إلى 3 دقائق</a></li>
         </ul>
       </div>
 
-      <h2 id="sec-1">1. لماذا يجب ألا يتجاوز البناء 5 دقائق؟</h2>
+      <h2 id="ar-sec-1">1. لماذا يجب ألا يتجاوز البناء 5 دقائق؟</h2>
       <p>انتظار نصف ساعة لفحص Pull Request يقطع تركيز المطورين ويؤخر إصلاح الأخطاء الطارئة. الفرق التقنية المتطورة تحرص على ألا يتجاوز زمن الفحص الكامل 5 دقائق باستخدام الاختبارات المتوازية والكاش السحابي.</p>
 
-      <h2 id="sec-2">2. تقسيم الاختبارات Sharding عبر خوادم متوازية</h2>
+      <h2 id="ar-sec-2">2. تقسيم الاختبارات Sharding عبر خوادم متوازية</h2>
       <p>بدلاً من تشغيل 2,000 اختبار على سيرفر واحد بشكل متسلسل، يتم تقسيمها عبر مصفوفة GitHub Actions Matrix لتعمل على 8 خوادم في نفس اللحظة، مما يخفض وقت الانتظار بنسبة 85%.</p>
 
-      <h2 id="sec-3">3. التراجع التلقائي الآمن Auto-Rollback</h2>
+      <h2 id="ar-sec-3">3. التراجع التلقائي الآمن Auto-Rollback</h2>
       <p>بعد نشر التحديث في السيرفر، يراقب النظام مؤشرات الأداء لمدة 5 دقائق، وفي حال رصد أي ارتفاع في أخطاء 5xx أو زمن الاستجابة، يتم استرجاع النسخة السابقة آلياً دون الحاجة لتدخل أي مهندس.</p>
     
     </div>
@@ -448,13 +445,10 @@
       <div class="toc-box">
         <div class="toc-title"><i class="fa-solid fa-list-check"></i> Sommaire</div>
         <ul class="toc-list">
-          <li><a href="#sec-1">1. L'Impératif de la Vélocité CI/CD</a></li>
-          <li><a href="#sec-2">2. Optimisation du Cache Docker Buildx</a></li>
-          <li><a href="#sec-3">3. Sharding Parallèle des Suites de Tests</a></li>
-          <li><a href="#sec-4">4. Détection des Anomalies et Rollback Automatisé</a></li>
+          <li><a href="#fr-sec-1">1. L'Impératif de la Vélocité CI/CD</a></li>
         </ul>
       </div>
-      <h2 id="sec-1">1. La Règle des 5 Minutes</h2>
+      <h2 id="fr-sec-1">1. La Règle des 5 Minutes</h2>
       <p>Un pipeline véloce encourage les micro-déploiements fréquents et élimine les goulots d'étranglement de livraison logicielle.</p>
     
     </div>
