@@ -567,54 +567,18 @@
     `;
   }
 
-  function bindFooterEvents() {
-    const form = document.getElementById("cl-newsletter-form");
-    const status = document.getElementById("newsletter-status");
-    if (!form) return;
-
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const email = form.querySelector('input[type="email"]').value;
-      status.style.display = "block";
-      status.style.color = "var(--cl-brand)";
-      status.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Subscribing...';
-
-      try {
-        const response = await fetch("https://formsubmit.co/ajax/codinglife06@gmail.com", {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({ email: email, _subject: "New Subscriber - Coding Life", message: "New subscriber: " + email, _captcha: "false" })
-        });
-        const result = await response.json();
-        if (result.success === "true" || result.success === true) {
-          status.style.color = "var(--cl-success)";
-          status.innerHTML = '<i class="fa-solid fa-check-circle"></i> Thank you! You are subscribed.';
-          form.reset();
-          setTimeout(() => { status.style.display = "none"; }, 5000);
-        } else {
-          throw new Error();
-        }
-      } catch (err) {
-        status.style.color = "var(--cl-error)";
-        status.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i> Oops! Something went wrong.';
-      }
-    });
-  }
-
   function createFooter() {
     const footer = document.createElement("footer");
     footer.className = "cl-footer";
     footer.id = "cl-main-footer";
     footer.innerHTML = buildFooterHTML();
     document.body.appendChild(footer);
-    bindFooterEvents();
   }
 
   function refreshFooter() {
     const footer = document.getElementById("cl-main-footer");
     if (footer) {
       footer.innerHTML = buildFooterHTML();
-      bindFooterEvents();
       mountAds();
     }
   }
@@ -894,10 +858,6 @@
     });
   }
 
-  function initReadingTime() {
-    return;
-  }
-
   function initCookieConsent() {
     if (localStorage.getItem('cl-cookie-consent')) return;
     const tr = t().cookies;
@@ -942,98 +902,6 @@
         setTimeout(() => banner.remove(), 300);
       });
     }
-  }
-
-  function initCourseProgress() {
-    return; // Disabled Mark as Completed
-    const lessonCards = document.querySelectorAll(".lesson-card");
-    if (!lessonCards || lessonCards.length === 0) return;
-
-    const pageId = window.location.pathname.split("/").pop().replace(".html", "") || "course";
-    const isAr = currentLang === "ar";
-    const txtTitle = isAr ? "مؤشر إنجاز المسار التدريبي" : "Course Progress";
-    const txtDone = isAr ? "مكتمل" : "Completed";
-    const txtMark = isAr ? "تحديد كمكتمل" : "Mark as Completed";
-    const txtCelebration = isAr ? "🎉 مبروك! لقد أتممت جميع دروس هذا المسار بنجاح!" : "🎉 Congratulations! You completed all lessons in this course!";
-
-    const getDoneCount = () => {
-      let count = 0;
-      lessonCards.forEach((_, i) => {
-        if (localStorage.getItem(`cl_prog_${pageId}_${i}`) === "true") count++;
-      });
-      return count;
-    };
-
-    const card = document.createElement("div");
-    card.className = "cl-course-progress-card reveal";
-    card.innerHTML = `
-      <div class="cl-progress-header">
-        <div class="cl-progress-title">
-          <i class="fa-solid fa-graduation-cap" style="color:var(--cl-brand);"></i>
-          <span>${txtTitle}</span>
-        </div>
-        <div class="cl-progress-stats" id="clProgressStats">0 / ${lessonCards.length} (0%)</div>
-      </div>
-      <div class="cl-progress-bar-bg">
-        <div class="cl-progress-bar-fill" id="clProgressBarFill" style="width: 0%;"></div>
-      </div>
-    `;
-
-    const targetHeader = document.querySelector(".course-header");
-    if (targetHeader && targetHeader.nextElementSibling) {
-      targetHeader.parentNode.insertBefore(card, targetHeader.nextElementSibling);
-    } else if (lessonCards[0]) {
-      lessonCards[0].parentNode.insertBefore(card, lessonCards[0]);
-    }
-
-    const updateStats = () => {
-      const done = getDoneCount();
-      const total = lessonCards.length;
-      const pct = Math.round((done / total) * 100);
-      const statsEl = document.getElementById("clProgressStats");
-      const barEl = document.getElementById("clProgressBarFill");
-      if (statsEl) statsEl.innerText = `${done} / ${total} (${pct}%)`;
-      if (barEl) barEl.style.width = `${pct}%`;
-      if (done === total && total > 0) {
-        if (typeof window.clToast === "function") window.clToast(txtCelebration, "success");
-      }
-    };
-
-    lessonCards.forEach((lCard, idx) => {
-      const isDone = localStorage.getItem(`cl_prog_${pageId}_${idx}`) === "true";
-      if (isDone) lCard.classList.add("cl-completed");
-
-      const footer = document.createElement("div");
-      footer.className = "cl-lesson-footer";
-      footer.innerHTML = `
-        <button class="cl-lesson-toggle-btn ${isDone ? 'completed' : ''}" type="button">
-          <i class="fa-${isDone ? 'solid' : 'regular'} fa-circle-check"></i>
-          <span>${isDone ? txtDone : txtMark}</span>
-        </button>
-      `;
-      lCard.appendChild(footer);
-
-      const btn = footer.querySelector(".cl-lesson-toggle-btn");
-      btn.addEventListener("click", () => {
-        const currentlyDone = lCard.classList.contains("cl-completed");
-        if (currentlyDone) {
-          lCard.classList.remove("cl-completed");
-          btn.classList.remove("completed");
-          btn.querySelector("i").className = "fa-regular fa-circle-check";
-          btn.querySelector("span").innerText = txtMark;
-          localStorage.removeItem(`cl_prog_${pageId}_${idx}`);
-        } else {
-          lCard.classList.add("cl-completed");
-          btn.classList.add("completed");
-          btn.querySelector("i").className = "fa-solid fa-circle-check";
-          btn.querySelector("span").innerText = txtDone;
-          localStorage.setItem(`cl_prog_${pageId}_${idx}`, "true");
-        }
-        updateStats();
-      });
-    });
-
-    updateStats();
   }
 
   function initDailyDevTip() {
@@ -1112,14 +980,11 @@
     injectSchema();
     polishCodeBlocks();
     initScrollProgress();
-    initReadingTime();
     initBackToTop();
     initAnimations();
-    bindFooterEvents();
     refreshPageContent();
     initCookieConsent();
     mountAds();
-    initCourseProgress();
     initDailyDevTip();
 
     // Register PWA Service Worker
