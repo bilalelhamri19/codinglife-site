@@ -855,43 +855,192 @@ SELECT * FROM users;"></textarea>
     return /\b(COUNT|SUM|AVG|MIN|MAX|ROUND)\b/i.test(rawCols);
   }
 
-  // Evaluate WHERE conditions
+  // Evaluate WHERE conditions safely without dynamic code execution
   function evaluateCondition(condStr, row) {
     try {
-      // Replace AND / OR / NOT
-      let jsCond = condStr;
-      
-      // Handle = (single equals to ==)
-      jsCond = jsCond.replace(/([a-zA-Z0-9_.]+)\s*=\s*(['"][^'"]*['"]|\d+(\.\d+)?)/g, (m, k, v) => {
-        const val = row[k] !== undefined ? JSON.stringify(row[k]) : JSON.stringify(row[k.split('.').pop()]);
-        return `${val} == ${v}`;
-      });
+      if (!condStr || !condStr.trim()) return true;
 
-      // Handle != or <>
-      jsCond = jsCond.replace(/([a-zA-Z0-9_.]+)\s*(?:!=|<>)\s*(['"][^'"]*['"]|\d+(\.\d+)?)/g, (m, k, v) => {
-        const val = row[k] !== undefined ? JSON.stringify(row[k]) : JSON.stringify(row[k.split('.').pop()]);
-        return `${val} != ${v}`;
-      });
+      const tokens = [];
+      let i = 0;
+      const len = condStr.length;
 
-      // Handle >= and <=
-      jsCond = jsCond.replace(/([a-zA-Z0-9_.]+)\s*(>=|<=|>|<)\s*(\d+(\.\d+)?)/g, (m, k, op, v) => {
-        const val = row[k] !== undefined ? row[k] : row[k.split('.').pop()];
-        return `${val} ${op} ${v}`;
-      });
+      while (i < len) {
+        const ch = condStr[i];
+        if (/\s/.test(ch)) { i++; continue; }
+        if (ch === '(') { tokens.push({ type: 'LPAREN' }); i++; continue; }
+        if (ch === ')') { tokens.push({ type: 'RPAREN' }); i++; continue; }
 
-      // Handle LIKE '%str%'
-      jsCond = jsCond.replace(/([a-zA-Z0-9_.]+)\s+LIKE\s+['"]%?([^'"%]+)%?['"]/gi, (m, k, needle) => {
-        const val = String(row[k] !== undefined ? row[k] : row[k.split('.').pop()] || "");
-        return val.toLowerCase().includes(needle.toLowerCase()) ? "true" : "false";
-      });
+        const two = condStr.slice(i, i + 2);
+        if (two === '!=' || two === '<>' || two === '>=' || two === '<=') {
+          tokens.push({ type: 'OP', val: two });
+          i += 2;
+          continue;
+        }
+        if (ch === '=' || ch === '>' || ch === '<') {
+          tokens.push({ type: 'OP', val: ch });
+          i++;
+          continue;
+        }
 
-      // Replace keywords
-      jsCond = jsCond.replace(/\bAND\b/gi, "&&").replace(/\bOR\b/gi, "||").replace(/\bNOT\b/gi, "!");
+        if (ch === "'" || ch === '"') {
+          const quote = ch;
+          i++;
+          let str = '';
+          while (i < len && condStr[i] !== quote) {
+            if (condStr[i] === '\\' && i + 1 < len) {
+              i++;
+            }
+            str += condStr[i++];
+          }
+          if (i < len && condStr[i] === quote) i++;
+          tokens.push({ type: 'STRING', val: str });
+          continue;
+        }
 
-      // Execute safely
-      return Boolean(new Function(`return (${jsCond});`)());
+        const numMatch = condStr.slice(i).match(/^-?\d+(\.\d+)?/);
+        if (numMatch && (tokens.length === 0 || ['LPAREN', 'OP', 'IDENT'].includes(tokens[tokens.length - 1].type))) {
+          tokens.push({ type: 'NUMBER', val: Number(numMatch[0]) });
+          i += numMatch[0].length;
+          continue;
+        }
+
+        const idMatch = condStr.slice(i).match(/^[a-zA-Z_][a-zA-Z0-9_.]*/);
+        if (idMatch) {
+          tokens.push({ type: 'IDENT', val: idMatch[0] });
+          i += idMatch[0].length;
+          continue;
+        }
+
+        i++;
+      }
+
+      let pos = 0;
+      const peek = () => tokens[pos];
+      const consume = () => tokens[pos++];
+      const peekUpper = () => (tokens[pos] && tokens[pos].type === 'IDENT') ? tokens[pos].val.toUpperCase() : '';
+
+      const getColVal = (key) => {
+        if (Object.prototype.hasOwnProperty.call(row, key)) return row[key];
+        const shortKey = key.includes('.') ? key.split('.').pop() : key;
+        return row[shortKey];
+      };
+
+      const resolveOperand = (tok) => {
+        if (!tok) return undefined;
+        if (tok.type === 'NUMBER' || tok.type === 'STRING') return tok.val;
+        if (tok.type === 'IDENT') {
+          const upper = tok.val.toUpperCase();
+          if (upper === 'TRUE') return true;
+          if (upper === 'FALSE') return false;
+          if (upper === 'NULL') return null;
+          return getColVal(tok.val);
+        }
+        return undefined;
+      };
+
+      const matchLike = (val, pattern) => {
+        const text = String(val !== undefined && val !== null ? val : '');
+        const patStr = String(pattern !== undefined && pattern !== null ? pattern : '');
+        const escaped = patStr.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+          .replace(/%/g, '.*')
+          .replace(/_/g, '.');
+        return new RegExp('^' + escaped + '$', 'i').test(text);
+      };
+
+      const compareValues = (left, op, right) => {
+        if (left === undefined || right === undefined) return false;
+        if (op === '=') return left == right;
+        if (op === '!=' || op === '<>') return left != right;
+        const lNum = typeof left === 'number' ? left : Number(left);
+        const rNum = typeof right === 'number' ? right : Number(right);
+        const bothNumeric = !Number.isNaN(lNum) && !Number.isNaN(rNum) && left !== '' && right !== '';
+        const a = bothNumeric ? lNum : String(left);
+        const b = bothNumeric ? rNum : String(right);
+        if (op === '>') return a > b;
+        if (op === '>=') return a >= b;
+        if (op === '<') return a < b;
+        if (op === '<=') return a <= b;
+        return false;
+      };
+
+      function parseOr() {
+        let left = parseAnd();
+        while (peekUpper() === 'OR') {
+          consume();
+          const right = parseAnd();
+          left = left || right;
+        }
+        return left;
+      }
+
+      function parseAnd() {
+        let left = parseNot();
+        while (peekUpper() === 'AND') {
+          consume();
+          const right = parseNot();
+          left = left && right;
+        }
+        return left;
+      }
+
+      function parseNot() {
+        if (peekUpper() === 'NOT') {
+          consume();
+          return !parseNot();
+        }
+        return parsePrimary();
+      }
+
+      function parsePrimary() {
+        const tok = peek();
+        if (!tok) return true;
+
+        if (tok.type === 'LPAREN') {
+          consume();
+          const val = parseOr();
+          if (peek() && peek().type === 'RPAREN') consume();
+          return Boolean(val);
+        }
+
+        const leftTok = consume();
+        const leftVal = resolveOperand(leftTok);
+
+        if (peekUpper() === 'IS') {
+          consume();
+          let isNot = false;
+          if (peekUpper() === 'NOT') {
+            consume();
+            isNot = true;
+          }
+          if (peekUpper() === 'NULL') consume();
+          const isNull = leftVal === null || leftVal === undefined;
+          return isNot ? !isNull : isNull;
+        }
+
+        if (peekUpper() === 'NOT' && tokens[pos + 1] && tokens[pos + 1].type === 'IDENT' && tokens[pos + 1].val.toUpperCase() === 'LIKE') {
+          consume();
+          consume();
+          const patVal = resolveOperand(consume());
+          return !matchLike(leftVal, patVal);
+        }
+
+        if (peekUpper() === 'LIKE') {
+          consume();
+          const patVal = resolveOperand(consume());
+          return matchLike(leftVal, patVal);
+        }
+
+        if (peek() && peek().type === 'OP') {
+          const op = consume().val;
+          const rightVal = resolveOperand(consume());
+          return compareValues(leftVal, op, rightVal);
+        }
+
+        return Boolean(leftVal);
+      }
+
+      return parseOr();
     } catch (e) {
-      // Fallback simple true to prevent break
       return true;
     }
   }

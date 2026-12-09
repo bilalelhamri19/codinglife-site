@@ -191,6 +191,7 @@
     let courseTitle = 'Course';
     let courseLead = '';
     let metaHtml = '';
+    const langHeaders = [];
 
     if (courseHeader) {
       const h1 = courseHeader.querySelector(`[data-cl-lang="${currentLang}"] h1`) || courseHeader.querySelector('h1');
@@ -199,6 +200,20 @@
       if (p) courseLead = p.textContent.trim();
       const meta = courseHeader.querySelector('.course-meta');
       if (meta) metaHtml = meta.outerHTML;
+      ['en', 'ar', 'fr'].forEach(l => {
+        const block = courseHeader.querySelector(`[data-cl-lang="${l}"]`);
+        if (block) {
+          const lh1 = block.querySelector('h1');
+          const lp = block.querySelector('p');
+          if (lh1) {
+            langHeaders.push({
+              lang: l,
+              title: lh1.textContent.trim(),
+              lead: lp ? lp.textContent.trim() : ''
+            });
+          }
+        }
+      });
     }
 
     // Hide old toc if exists
@@ -320,18 +335,46 @@
     // Module Header Area
     const heroArea = document.createElement('div');
     heroArea.className = 'docs-module-header-area';
+    const headerBlocksHtml = langHeaders.length > 0
+      ? langHeaders.map(lh => `
+        <div data-cl-lang="${lh.lang}">
+          <h1 class="docs-module-title">${escapeHtml(lh.title)}</h1>
+          ${lh.lead ? `<p class="docs-module-lead">${escapeHtml(lh.lead)}</p>` : ''}
+        </div>
+      `).join('')
+      : `<h1 class="docs-module-title">${escapeHtml(courseTitle)}</h1>${courseLead ? `<p class="docs-module-lead">${escapeHtml(courseLead)}</p>` : ''}`;
+
     heroArea.innerHTML = `
-      <h1 class="docs-module-title">${escapeHtml(courseTitle)}</h1>
-      ${courseLead ? `<p class="docs-module-lead">${escapeHtml(courseLead)}</p>` : ''}
+      ${headerBlocksHtml}
       ${metaHtml ? `<div style="margin-bottom:24px;">${metaHtml}</div>` : ''}
       <div class="docs-learn-card">
-        <h2>What You'll Learn</h2>
-        <ul>
-          <li>Comprehensive step-by-step masterclass from scratch</li>
-          <li>Production-ready best practices and real-world architectures</li>
-          <li>Interactive code samples and hands-on demonstrations</li>
-          <li>Direct roadmap to professional programming competency</li>
-        </ul>
+        <div data-cl-lang="en">
+          <h2>What You'll Learn</h2>
+          <ul>
+            <li>Comprehensive step-by-step masterclass from scratch</li>
+            <li>Production-ready best practices and real-world architectures</li>
+            <li>Interactive code samples and hands-on demonstrations</li>
+            <li>Direct roadmap to professional programming competency</li>
+          </ul>
+        </div>
+        <div data-cl-lang="ar">
+          <h2>ماذا ستتعلم في هذا المسار</h2>
+          <ul>
+            <li>شرح تدريجي متكامل من الصفر حتى مستوى الاحتراف</li>
+            <li>أفضل الممارسات العملية والهيكلة المعتمدة في المشاريع الحقيقية</li>
+            <li>أمثلة برمجية تفاعلية وتطبيقات واضحة خطوة بخطوة</li>
+            <li>مسار عملي مباشر لبناء مهاراتك البرمجية بثقة</li>
+          </ul>
+        </div>
+        <div data-cl-lang="fr">
+          <h2>Ce que vous allez apprendre</h2>
+          <ul>
+            <li>Parcours structuré étape par étape, de zéro à la maîtrise</li>
+            <li>Bonnes pratiques et architectures utilisées en production</li>
+            <li>Exemples de code interactifs et démonstrations pratiques</li>
+            <li>Feuille de route claire vers un niveau professionnel</li>
+          </ul>
+        </div>
       </div>
     `;
     main.appendChild(heroArea);
@@ -449,18 +492,23 @@
       }
     }
 
-    // Scrollspy
-    window.addEventListener('scroll', () => {
+    // Scrollspy (rAF-throttled with cached offsets)
+    let scrollTicking = false;
+    let cardTops = [];
+    const refreshOffsets = () => {
+      cardTops = lessonCards.map(c => c.offsetTop);
+    };
+    const updateScrollspy = () => {
+      scrollTicking = false;
+      if (cardTops.length !== lessonCards.length) refreshOffsets();
       let activeIndex = 0;
       const scrollPos = window.scrollY + 140;
 
-      lessonCards.forEach((card, idx) => {
-        if (card.offsetTop <= scrollPos) {
-          activeIndex = idx;
-        }
-      });
+      for (let idx = 0; idx < cardTops.length; idx++) {
+        if (cardTops[idx] <= scrollPos) activeIndex = idx;
+      }
 
-      if (activeIndex !== currentLessonIdx) {
+      if (activeIndex !== currentLessonIdx && lessonCards[activeIndex]) {
         currentLessonIdx = activeIndex;
         const currentId = lessonCards[activeIndex].id;
 
@@ -470,7 +518,14 @@
 
         updatePager();
       }
-    });
+    };
+    window.addEventListener('scroll', () => {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        requestAnimationFrame(updateScrollspy);
+      }
+    }, { passive: true });
+    window.addEventListener('resize', () => { cardTops = []; }, { passive: true });
 
     // Expose global helpers
     window.CL_DOCS = {

@@ -1,0 +1,40 @@
+# Coding Life
+
+> Free, trilingual (English, Arabic, French) interactive programming education platform with structured roadmaps, 33 full-length courses, browser-based developer tools, cheatsheets, and skill assessments.
+
+Coding Life (`https://codinglife1.vercel.app/`) is a static, zero-dependency learning ecosystem designed to help beginners and intermediate developers master modern software engineering, web development, databases, DevOps, and cybersecurity.
+
+## Core Hubs
+
+- [Home](https://codinglife1.vercel.app/index.html): Platform overview, interactive roadmaps, and featured tracks.
+- [All Courses](https://codinglife1.vercel.app/dorous-albarmaja.html): Complete directory of 33 programming courses across frontend, backend, mobile, data, and security.
+- [Developer Tools](https://codinglife1.vercel.app/tools.html): Hub linking to browser-based coding utilities.
+- [Cheatsheets Hub](https://codinglife1.vercel.app/cheatsheets.html): 37 quick-reference syntax guides and CLI command snippets.
+- [Skills Quiz](https://codinglife1.vercel.app/quiz.html): 12 interactive technical quizzes with 120 questions and instant feedback.
+- [Engineering Blog](https://codinglife1.vercel.app/blog.html): 21 technical articles on architecture, clean code, careers, and developer mindset.
+- [Workshops & Projects](https://codinglife1.vercel.app/workshops.html): Hands-on guided project workshops.
+
+## Interactive Developer Tools
+
+- [Live Web Playground](https://codinglife1.vercel.app/playground.html): Real-time HTML, CSS, and JavaScript editor with templates, console output, and HTML export.
+- [SQL Playground](https://codinglife1.vercel.app/sql-playground.html): Interactive in-browser SQL query runner with sample tables.
+- [Code Formatter](https://codinglife1.vercel.app/formatter.html): Instant HTML, CSS, JavaScript, and JSON formatter and minifier.
+- [Typing Speed Test](https://codinglife1.vercel.app/typing-test.html): Developer-focused typing speed and accuracy trainer.
+- [Color Palette Studio](https://codinglife1.vercel.app/colors.html): Palette generator (monochromatic, analogous, complementary, triadic) with contrast checks.
+- [CSS Unit Converter](https://codinglife1.vercel.app/css-converter.html): PX, REM, EM, VW, and VH converter.
+- [Developer Calculator](https://codinglife1.vercel.app/calculator.html): Programmer and math calculator.
+
+## Course Tracks
+
+- [HTML5](https://codinglife1.vercel.app/html.html), [CSS3](https://codinglife1.vercel.app/css.html), [Tailwind CSS](https://codinglife1.vercel.app/tailwind.html), [JavaScript](https://codinglife1.vercel.app/javascript.html), [TypeScript](https://codinglife1.vercel.app/typescript.html), [React](https://codinglife1.vercel.app/react.html), [Vue.js](https://codinglife1.vercel.app/vue.html), [Next.js](https://codinglife1.vercel.app/nextjs.html)
+- [Python](https://codinglife1.vercel.app/python.html), [Node.js](https://codinglife1.vercel.app/nodejs.html), [PHP](https://codinglife1.vercel.app/php.html), [Java](https://codinglife1.vercel.app/java.html), [C#](https://codinglife1.vercel.app/csharp.html), [Kotlin](https://codinglife1.vercel.app/kotlin.html), [Flutter](https://codinglife1.vercel.app/flutter.html)
+- [SQL](https://codinglife1.vercel.app/sql.html), [MongoDB](https://codinglife1.vercel.app/mongodb.html), [Git & GitHub](https://codinglife1.vercel.app/git.html), [Docker](https://codinglife1.vercel.app/docker.html), [Linux](https://codinglife1.vercel.app/linux.html), [Algorithms](https://codinglife1.vercel.app/algorithms.html), [Cybersecurity](https://codinglife1.vercel.app/cybersecurity.html), [Freelance](https://codinglife1.vercel.app/freelance.html)
+
+## Developer Mindset & Career
+
+- [Coding Philosophy](https://codinglife1.vercel.app/coding.html)
+- [Productivity](https://codinglife1.vercel.app/productivity.html)
+- [Mental Health](https://codinglife1.vercel.app/mental_health.html)
+- [Motivation](https://codinglife1.vercel.app/motivation.html)
+- [Soft Skills](https://codinglife1.vercel.app/soft-skills.html)
+- [About](https://codinglife1.vercel.app/about.html) & [Contact](https://codinglife1.vercel.app/contact.html)
