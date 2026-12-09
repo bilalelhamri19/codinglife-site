@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(){try{var t=localStorage.getItem("theme")||"dark";document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Production AI Agents &amp; Hybrid RAG Systems: Tool Calling, Memory &amp; Evaluation - Coding Life</title>
+  <link rel="canonical" href="https://codinglife1.vercel.app/llm-agents-production.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://codinglife1.vercel.app/llm-agents-production.html">
+  <meta property="og:site_name" content="Coding Life">
+  <meta property="og:title" content="Production AI Agents & Hybrid RAG Systems: Tool Calling, Memory & Evaluation - Coding Life">
+  <meta property="og:description" content="Practical architecture blueprint for tool-using AI agents, hybrid vector + BM25 retrieval, structured JSON outputs, loop budgets, and automated eval pipelines.">
+  <meta property="og:image" content="https://codinglife1.vercel.app/logo-icon.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Production AI Agents & Hybrid RAG Systems - Coding Life">
+  <meta name="twitter:description" content="Practical architecture blueprint for tool-using AI agents, hybrid vector + BM25 retrieval, structured outputs, and automated evals.">
+  <meta name="twitter:image" content="https://codinglife1.vercel.app/logo-icon.png">
+  <meta name="description" content="Practical architecture blueprint for tool-using AI agents, hybrid vector + BM25 retrieval, structured JSON outputs, loop budgets, and automated eval pipelines.">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <meta name="theme-color" content="#020617">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Pacifico&family=Fira+Code:wght@400;600&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site-polish.css">
+  <style>
+    .article-container {
+      max-width: 920px;
+      margin: 120px auto 80px;
+      padding: 0 24px;
+    }
+    .article-header-card {
+      background: var(--cl-surface);
+      border: 1px solid var(--cl-line);
+      border-radius: 28px;
+      padding: 48px 40px;
+      margin-bottom: 40px;
+      box-shadow: var(--cl-shadow-sm);
+    }
+    .article-badge {
+      display: inline-block;
+      padding: 5px 16px;
+      border-radius: 9999px;
+      background: var(--cl-brand-soft);
+      color: var(--cl-brand);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .article-header-card h1 {
+      font-size: clamp(2rem, 3.5vw, 2.7rem);
+      color: var(--cl-ink);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 18px;
+    }
+    .article-lead {
+      font-size: 1.15rem;
+      color: var(--cl-muted);
+      line-height: 1.8;
+      margin-bottom: 26px;
+    }
+    .article-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding-top: 22px;
+      border-top: 1px solid var(--cl-line);
+      font-size: 0.92rem;
+      color: var(--cl-muted);
+    }
+    .article-meta-row span {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .toc-box {
+      background: var(--cl-bg);
+      border: 1px solid var(--cl-line);
+      border-radius: 16px;
+      padding: 24px 28px;
+      margin: 28px 0 36px;
+    }
+    .toc-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--cl-brand);
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .toc-list {
+      margin: 0;
+      padding-left: 20px;
+      list-style-type: none;
+    }
+    [dir="rtl"] .toc-list {
+      padding-left: 0;
+      padding-right: 20px;
+    }
+    .toc-list li {
+      margin-bottom: 10px;
+    }
+    .toc-list li a {
+      color: var(--cl-text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+    .toc-list li a:hover {
+      color: var(--cl-brand);
+      text-decoration: underline;
+    }
+    .article-body-content {
+      background: var(--cl-surface);
+      border: 1px solid var(--cl-line);
+      border-radius: 28px;
+      padding: 50px 44px;
+      line-height: 1.95;
+      font-size: 1.08rem;
+      color: var(--cl-text);
+      box-shadow: var(--cl-shadow-sm);
+    }
+    @media (max-width: 600px) {
+      .article-body-content { padding: 30px 20px; }
+      .article-header-card { padding: 30px 20px; }
+    }
+    .article-body-content h2 {
+      font-size: 1.7rem;
+      color: var(--cl-ink);
+      font-weight: 800;
+      margin: 44px 0 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--cl-line);
+    }
+    .article-body-content h2:first-child { margin-top: 0; }
+    .article-body-content h3 {
+      font-size: 1.3rem;
+      color: var(--cl-ink);
+      font-weight: 700;
+      margin: 28px 0 14px;
+    }
+    .quote-box {
+      background: var(--cl-bg);
+      border-left: 5px solid var(--cl-brand);
+      border-radius: 14px;
+      padding: 24px 28px;
+      margin: 32px 0;
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--cl-ink);
+      line-height: 1.75;
+    }
+    [dir="rtl"] .quote-box {
+      border-left: none;
+      border-right: 5px solid var(--cl-brand);
+    }
+    .tip-box {
+      background: var(--cl-brand-soft);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 14px;
+      padding: 22px 26px;
+      margin: 30px 0;
+      color: var(--cl-text);
+      font-size: 1rem;
+    }
+    .warning-box {
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      border-radius: 14px;
+      padding: 22px 26px;
+      margin: 30px 0;
+      color: var(--cl-text);
+      font-size: 1rem;
+    }
+    .warning-box strong { color: #ef4444; }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 30px 0;
+      border-radius: 14px;
+      border: 1px solid var(--cl-line);
+    }
+    .article-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+      text-align: left;
+    }
+    [dir="rtl"] .article-table { text-align: right; }
+    .article-table th {
+      background: var(--cl-bg);
+      padding: 14px 18px;
+      font-weight: 700;
+      color: var(--cl-ink);
+      border-bottom: 1px solid var(--cl-line);
+    }
+    .article-table td {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--cl-line);
+    }
+    .article-table tr:last-child td { border-bottom: none; }
+    .code-block {
+      background: #090d16;
+      color: #e2e8f0;
+      border: 1px solid var(--cl-line);
+      border-radius: 16px;
+      padding: 22px;
+      margin: 28px 0;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.92rem;
+      overflow-x: auto;
+    }
+    .code-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      color: #38bdf8;
+      margin-bottom: 10px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    .code-block pre { margin: 0; font-family: inherit; }
+    .checklist {
+      list-style-type: none;
+      padding: 0 !important;
+      margin: 24px 0;
+    }
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--cl-line);
+    }
+    .checklist li:last-child { border-bottom: none; }
+    .checklist li i {
+      color: #10b981;
+      font-size: 1.1rem;
+      margin-top: 5px;
+    }
+    .back-btn-row { margin-bottom: 24px; }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 20px;
+      border-radius: 12px;
+      background: var(--cl-surface);
+      border: 1px solid var(--cl-line);
+      color: var(--cl-text);
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .back-btn:hover {
+      border-color: var(--cl-brand);
+      color: var(--cl-brand);
+      transform: translateX(-3px);
+    }
+    [dir="rtl"] .back-btn:hover { transform: translateX(3px); }
+  </style>
+</head>
+<body>
+
+<div class="article-container">
+
+  <div class="back-btn-row">
+    <a href="blog.html" class="back-btn">
+      <i class="fa-solid fa-arrow-left"></i>
+      <span data-cl-lang="en">Back to All Guides</span>
+      <span data-cl-lang="ar">العودة لجميع المقالات</span>
+      <span data-cl-lang="fr">Retour aux articles</span>
+    </a>
+  </div>
+
+  <div class="article-header-card">
+    <span class="article-badge">AI Agents &amp; RAG Architecture</span>
+
+    <div data-cl-lang="en">
+      <h1>Production AI Agents &amp; Hybrid RAG Systems: Tool Calling, Memory &amp; Evaluation</h1>
+      <p class="article-lead">A practical engineering blueprint for shipping reliable LLM agents with hybrid vector + BM25 retrieval, strict JSON tool contracts, loop budgets, and continuous offline evals.</p>
+    </div>
+    <div data-cl-lang="ar">
+      <h1>بناء وكلاء الذكاء الاصطناعي وأنظمة RAG الهجينة للإنتاج: الأدوات، الذاكرة، والتقييم</h1>
+      <p class="article-lead">دليل هندسي عملي لبناء وكلاء ذكاء اصطناعي موثوقين في بيئة الإنتاج عبر البحث الهجين (Vector + BM25)، عقود استدعاء الأدوات الصارمة، ضبط التكلفة، واختبارات التقييم الآلية.</p>
+    </div>
+    <div data-cl-lang="fr">
+      <h1>Agents IA en Production &amp; RAG Hybride : Outils, Mémoire et Évaluation</h1>
+      <p class="article-lead">Un guide d'architecture concret pour déployer des agents LLM fiables : recherche hybride vecteur + BM25, contrats d'outils JSON stricts, budgets d'itération et pipelines d'évaluation continue.</p>
+    </div>
+
+    <div class="article-meta-row">
+      <span><i class="fa-solid fa-user-gear" style="color:var(--cl-brand);"></i> Coding Life AI Systems Team</span>
+      <span><i class="fa-solid fa-clock" style="color:var(--cl-brand);"></i> 16 min read</span>
+      <span><i class="fa-solid fa-calendar-check" style="color:var(--cl-brand);"></i> 2026 Edition</span>
+      <span><i class="fa-solid fa-layer-group" style="color:#10b981;"></i> Production Blueprint</span>
+    </div>
+  </div>
+
+  <div class="article-body-content">
+
+    <!-- ENGLISH -->
+    <div data-cl-lang="en">
+      <div class="toc-box">
+        <div class="toc-title"><i class="fa-solid fa-list-check"></i> Table of Contents</div>
+        <ul class="toc-list">
+          <li><a href="#en-1">1. Why Demo Agents Fail in Production</a></li>
+          <li><a href="#en-2">2. Hybrid RAG: Combining Dense Vectors, BM25 &amp; Reranking</a></li>
+          <li><a href="#en-3">3. Typed Tool Contracts, Step Budgets &amp; Circuit Breakers</a></li>
+          <li><a href="#en-4">4. Short-Term vs. Long-Term Agent Memory Design</a></li>
+          <li><a href="#en-5">5. Automated Evaluation: Measuring Groundedness &amp; Tool Precision</a></li>
+        </ul>
+      </div>
+
+      <h2 id="en-1">1. Why Demo Agents Fail in Production</h2>
+      <p>Building a notebook prototype that answers five curated prompts takes an afternoon. Operating that same agent on live customer traffic takes disciplined distributed systems engineering. Production inputs contain ambiguous queries, expired auth tokens, partial tool outages, and adversarial prompt injections.</p>
+      <p>Reliable agent systems treat the LLM as a fallible planner sitting inside a strict orchestration harness: every tool call is schema-validated, side-effecting actions require idempotency keys or human approval, and infinite reasoning loops are bounded by explicit step and token budgets.</p>
+
+      <div class="quote-box">"Never grant an autonomous loop unlimited retries or unvalidated write permissions. Bounded execution turns probabilistic reasoning into predictable software."</div>
+
+      <h2 id="en-2">2. Hybrid RAG: Combining Dense Vectors, BM25 &amp; Reranking</h2>
+      <p>Pure semantic vector search excels at conceptual similarity ("how to speed up slow database reads") but often fails on exact identifiers such as error codes (`ERR_CONN_RESET`), invoice IDs, or API version strings. Pairing dense embeddings with lexical BM25 keyword search via <strong>Reciprocal Rank Fusion (RRF)</strong> and a lightweight cross-encoder reranker raises recall dramatically.</p>
+
+      <div class="table-wrap">
+        <table class="article-table">
+          <thead>
+            <tr>
+              <th>Retrieval Layer</th>
+              <th>Strengths</th>
+              <th>Blind Spots</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Dense Vector Search</td>
+              <td>Paraphrased queries, multilingual concepts</td>
+              <td>Exact SKU numbers, stack traces, rare acronyms</td>
+            </tr>
+            <tr>
+              <td>Lexical BM25 Search</td>
+              <td>Exact symbols, SQL error codes, flags</td>
+              <td>Synonyms and conceptual phrasing</td>
+            </tr>
+            <tr>
+              <td>Hybrid RRF + Reranker</td>
+              <td>High precision + high recall in top-5 chunks</td>
+              <td>+40–90ms extra latency per retrieval hop</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="en-3">3. Typed Tool Contracts, Step Budgets &amp; Circuit Breakers</h2>
+      <p>Every tool exposed to an agent should behave like an internal RPC endpoint: enforce strict schemas, return structured error hints (so the model can recover cleanly instead of hallucinating), and cap iteration count per request.</p>
+
+      <div class="code-block">
+        <div class="code-label">TypeScript — Bounded Agent Loop with Schema &amp; Budget Guard</div>
+        <pre>async function runBoundedAgent(userGoal: string, maxSteps = 6) {
+  const history = [{ role: 'user', content: userGoal }];
+
+  for (let step = 0; step &lt; maxSteps; step++) {
+    const reply = await callModelWithTools(history);
+    if (!reply.toolCall) {
+      return reply.finalAnswer;
+    }
+
+    const parsed = validateToolArgs(reply.toolCall.name, reply.toolCall.args);
+    if (!parsed.ok) {
+      history.push({ role: 'tool', content: `Invalid args: ${parsed.error}` });
+      continue;
+    }
+
+    const result = await executeReadOnlyOrGuardedTool(reply.toolCall.name, parsed.data);
+    history.push({ role: 'tool', content: JSON.stringify(result) });
+  }
+
+  return { status: 'escalated', reason: 'Max reasoning step budget reached' };
+}</pre>
+      </div>
+
+      <h2 id="en-4">4. Short-Term vs. Long-Term Agent Memory Design</h2>
+      <p>Split memory into two explicit stores: <strong>ephemeral session scratchpad</strong> (rolling window + summarized tool observations kept lean to protect latency) and <strong>scoped persistent memory</strong> (user preferences or verified workflow facts keyed by `tenant_id`, never leaked across users).</p>
+
+      <div class="warning-box"><strong>Security Rule:</strong> Always enforce tenant isolation at the vector database filter layer (`WHERE tenant_id = ?`) before retrieval results ever reach the prompt window.</div>
+
+      <h2 id="en-5">5. Automated Evaluation: Measuring Groundedness &amp; Tool Precision</h2>
+      <ul class="checklist">
+        <li><i class="fa-solid fa-circle-check"></i><span>Maintain a 50–100 case golden dataset covering edge queries, missing permissions, and tool timeouts.</span></li>
+        <li><i class="fa-solid fa-circle-check"></i><span>Track Retrieval Recall@5, Faithfulness (claims backed by retrieved chunks), and Tool Argument Accuracy on every prompt edit.</span></li>
+        <li><i class="fa-solid fa-circle-check"></i><span>Log trace spans (latency, tokens, tool failures) so regressions are caught before shipping to production.</span></li>
+      </ul>
+    </div>
+
+    <!-- ARABIC -->
+    <div data-cl-lang="ar">
+      <div class="toc-box">
+        <div class="toc-title"><i class="fa-solid fa-list-check"></i> فهرس المحتويات</div>
+        <ul class="toc-list">
+          <li><a href="#ar-1">1. لماذا تفشل نماذج الوكلاء التجريبية عند الإطلاق الفعلي؟</a></li>
+          <li><a href="#ar-2">2. نظام RAG الهجين: الجمع بين المتجهات و BM25 وإعادة الترتيب</a></li>
+          <li><a href="#ar-3">3. عقود الأدوات الصارمة وميزانية الخطوات وقواطع الدائرة</a></li>
+          <li><a href="#ar-4">4. تصميم الذاكرة قصيرة وطويلة المدى للوكلاء</a></li>
+          <li><a href="#ar-5">5. التقييم الآلي المستمر: قياس الدقة ومنع الهلوسة</a></li>
+        </ul>
+      </div>
+
+      <h2 id="ar-1">1. لماذا تفشل نماذج الوكلاء التجريبية عند الإطلاق الفعلي؟</h2>
+      <p>بناء نموذج أولي يجيب عن بضعة أمثلة في بيئة اختبار لا يتطلب سوى ساعات قليلة، لكن تشغيل وكيل ذكاء اصطناعي أمام مستخدمين فعليين يحتاج إلى هندسة نظم دقيقة. المدخلات الحقيقية تتضمن أسئلة غامضة، أعطالاً مؤقتة في واجهات API، ومحاولات اختراق عبر حقن الأوامر (Prompt Injection).</p>
+      <p>لذلك تتعامل الأنظمة الاحترافية مع نموذج اللغة كمخطط قابل للخطأ يعمل داخل بيئة محكومة: كل استدعاء أداة يمر عبر تحقق صارم من المدخلات، والعمليات الحساسة تحتاج تأكيداً بشرياً، وحلقات التفكير مقيّدة بحد أقصى للخطوات والتكلفة.</p>
+
+      <div class="quote-box">"لا تمنح أي حلقة ذكاء اصطناعي عدداً لا نهائياً من المحاولات أو صلاحيات كتابة غير مفحوصة. القيود الواضحة هي ما يحوّل الاستنتاج الاحتمالي إلى برمجيات يعتمد عليها."</div>
+
+      <h2 id="ar-2">2. نظام RAG الهجين: الجمع بين المتجهات و BM25 وإعادة الترتيب</h2>
+      <p>البحث الدلالي بالمتجهات (Dense Vectors) يتفوق في فهم المعنى العام، لكنه يضعف غالباً عند البحث عن رموز الأخطاء الدقيقة مثل `ERR_CONN_RESET` أو أرقام الفواتير. دمج البحث الدلالي مع البحث اللفظي (BM25) عبر خوارزمية <strong>Reciprocal Rank Fusion (RRF)</strong> ثم إعادة الترتيب (Reranking) يرفع دقة الاسترجاع بشكل ملموس.</p>
+
+      <div class="table-wrap">
+        <table class="article-table">
+          <thead>
+            <tr>
+              <th>طبقة الاسترجاع</th>
+              <th>نقاط القوة</th>
+              <th>نقاط الضعف</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>البحث الدلالي (Vectors)</td>
+              <td>فهم الصياغات المختلفة وتعدد اللغات</td>
+              <td>رموز الأخطاء الحرفية والمعرّفات الدقيقة</td>
+            </tr>
+            <tr>
+              <td>البحث اللفظي (BM25)</td>
+              <td>تطابق تام مع الأكواد والأسماء التقنية</td>
+              <td>لا يلتقط المرادفات والمعاني المتقاربة</td>
+            </tr>
+            <tr>
+              <td>الهجين RRF + Reranker</td>
+              <td>أعلى دقة وتغطية ضمن أول 5 نتائج</td>
+              <td>زيادة زمن استجابة طفيفة (+40 إلى 90 مللي ثانية)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="ar-3">3. عقود الأدوات الصارمة وميزانية الخطوات وقواطع الدائرة</h2>
+      <p>يجب أن تعمل كل أداة متاحة للوكيل كواجهة RPC منضبطة: تتحقق من الأنواع (Schema Validation)، وتعيد رسائل خطأ مهيكلة تسمح للنموذج بالتصحيح، وتتوقف فوراً عند بلوغ الحد الأقصى للتكرار (`maxSteps`).</p>
+
+      <div class="code-block">
+        <div class="code-label">TypeScript — حلقة وكيل مقيّدة بالخطوات والتحقق</div>
+        <pre>async function runBoundedAgent(userGoal: string, maxSteps = 6) {
+  const history = [{ role: 'user', content: userGoal }];
+
+  for (let step = 0; step &lt; maxSteps; step++) {
+    const reply = await callModelWithTools(history);
+    if (!reply.toolCall) {
+      return reply.finalAnswer;
+    }
+
+    const parsed = validateToolArgs(reply.toolCall.name, reply.toolCall.args);
+    if (!parsed.ok) {
+      history.push({ role: 'tool', content: `Invalid args: ${parsed.error}` });
+      continue;
+    }
+
+    const result = await executeReadOnlyOrGuardedTool(reply.toolCall.name, parsed.data);
+    history.push({ role: 'tool', content: JSON.stringify(result) });
+  }
+
+  return { status: 'escalated', reason: 'Max reasoning step budget reached' };
+}</pre>
+      </div>
+
+      <h2 id="ar-4">4. تصميم الذاكرة قصيرة وطويلة المدى للوكلاء</h2>
+      <p>افصل بين <strong>الذاكرة الآنية للجلسة</strong> (تلخيص مخرجات الأدوات لتقليل استهلاك التوكنات) و<strong>الذاكرة الدائمة المعزولة</strong> المرتبطة بمعرّف المستخدم (`tenant_id`) لضمان عدم تسرّب أي بيانات بين الحسابات.</p>
+
+      <div class="warning-box"><strong>قاعدة أمنية:</strong> طبّق فلتر العزل (`WHERE tenant_id = ?`) داخل محرك البحث وقواعد المتجهات قبل وصول أي مستند إلى نافذة السياق.</div>
+
+      <h2 id="ar-5">5. التقييم الآلي المستمر: قياس الدقة ومنع الهلوسة</h2>
+      <ul class="checklist">
+        <li><i class="fa-solid fa-circle-check"></i><span>الاحتفاظ بمجموعة اختبار مرجعية (50 إلى 100 حالة) تشمل الحالات الحدية وانقطاع الأدوات.</span></li>
+        <li><i class="fa-solid fa-circle-check"></i><span>قياس نسبة الاسترجاع (Recall@5)، والالتزام بالمصادر، ودقة معاملات الأدوات مع كل تعديل في الـ Prompt.</span></li>
+        <li><i class="fa-solid fa-circle-check"></i><span>تسجيل تتبع التنفيذ (Traces) لزمن الاستجابة والتكلفة لاكتشاف التراجعات مبكراً.</span></li>
+      </ul>
+    </div>
+
+    <!-- FRENCH -->
+    <div data-cl-lang="fr">
+      <div class="toc-box">
+        <div class="toc-title"><i class="fa-solid fa-list-check"></i> Sommaire</div>
+        <ul class="toc-list">
+          <li><a href="#fr-1">1. Pourquoi les prototypes d'agents échouent en production</a></li>
+          <li><a href="#fr-2">2. RAG Hybride : Vecteurs denses, BM25 et Reranking</a></li>
+          <li><a href="#fr-3">3. Contrats d'outils typés et budgets d'exécution</a></li>
+          <li><a href="#fr-4">4. Mémoire éphémère vs mémoire persistante cloisonnée</a></li>
+          <li><a href="#fr-5">5. Évaluation continue : mesurer la fiabilité avant déploiement</a></li>
+        </ul>
+      </div>
+
+      <h2 id="fr-1">1. Pourquoi les prototypes d'agents échouent en production</h2>
+      <p>Un prototype fonctionnel sur cinq requêtes choisies se construit en un après-midi. Exploiter un agent IA face au trafic réel exige une ingénierie logicielle rigoureuse : requêtes ambiguës, latence API, pannes partielles d'outils et tentatives d'injection de prompt.</p>
+      <p>Les architectures fiables encadrent le LLM par un harnais déterministe : validation stricte des arguments d'outils, clés d'idempotence pour les écritures, et plafonnement strict du nombre d'itérations et de jetons.</p>
+
+      <div class="quote-box">« Ne donnez jamais à une boucle autonome des tentatives illimitées ou des droits d'écriture non validés. Les bornes déterministes transforment un modèle probabiliste en service fiable. »</div>
+
+      <h2 id="fr-2">2. RAG Hybride : Vecteurs denses, BM25 et Reranking</h2>
+      <p>La recherche vectorielle pure excelle sur le sens conceptuel, mais peine sur les identifiants exacts comme `ERR_CONN_RESET` ou les numéros de version. La fusion des vecteurs et du scoring lexical BM25 via <strong>Reciprocal Rank Fusion (RRF)</strong> couplée à un reranker augmente nettement le rappel.</p>
+
+      <div class="table-wrap">
+        <table class="article-table">
+          <thead>
+            <tr>
+              <th>Couche de recherche</th>
+              <th>Points forts</th>
+              <th>Limites</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Vecteurs denses</td>
+              <td>Synonymes, reformulations, multilingue</td>
+              <td>Codes d'erreur exacts, identifiants techniques</td>
+            </tr>
+            <tr>
+              <td>BM25 lexical</td>
+              <td>Correspondance exacte de symboles et flags</td>
+              <td>Insensible aux paraphrases conceptuelles</td>
+            </tr>
+            <tr>
+              <td>Hybride RRF + Reranker</td>
+              <td>Précision et rappel optimaux dans le Top-5</td>
+              <td>Surcoût de latence maîtrisé (+40 à 90 ms)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="fr-3">3. Contrats d'outils typés et budgets d'exécution</h2>
+      <p>Chaque outil exposé à l'agent doit valider ses entrées par schéma strict, renvoyer des erreurs structurées exploitables par le modèle et s'interrompre proprement si le budget maximal d'étapes est atteint.</p>
+
+      <div class="code-block">
+        <div class="code-label">TypeScript — Boucle d'agent bornée avec validation de schéma</div>
+        <pre>async function runBoundedAgent(userGoal: string, maxSteps = 6) {
+  const history = [{ role: 'user', content: userGoal }];
+
+  for (let step = 0; step &lt; maxSteps; step++) {
+    const reply = await callModelWithTools(history);
+    if (!reply.toolCall) {
+      return reply.finalAnswer;
+    }
+
+    const parsed = validateToolArgs(reply.toolCall.name, reply.toolCall.args);
+    if (!parsed.ok) {
+      history.push({ role: 'tool', content: `Invalid args: ${parsed.error}` });
+      continue;
+    }
+
+    const result = await executeReadOnlyOrGuardedTool(reply.toolCall.name, parsed.data);
+    history.push({ role: 'tool', content: JSON.stringify(result) });
+  }
+
+  return { status: 'escalated', reason: 'Max reasoning step budget reached' };
+}</pre>
+      </div>
+
+      <h2 id="fr-4">4. Mémoire éphémère vs mémoire persistante cloisonnée</h2>
+      <p>Séparez le contexte temporaire de session (résumé des observations outils) de la mémoire persistante filtrée strictement par `tenant_id` afin d'éviter toute fuite inter-utilisateurs.</p>
+
+      <div class="warning-box"><strong>Règle de sécurité :</strong> Appliquez toujours le filtre multi-tenant (`WHERE tenant_id = ?`) côté base vectorielle avant l'injection dans le prompt.</div>
+
+      <h2 id="fr-5">5. Évaluation continue : mesurer la fiabilité avant déploiement</h2>
+      <ul class="checklist">
+        <li><i class="fa-solid fa-circle-check"></i><span>Conserver un jeu d'évaluation de 50 à 100 scénarios couvrant les pannes d'outils et cas limites.</span></li>
+        <li><i class="fa-solid fa-circle-check"></i><span>Mesurer Recall@5, fidélité aux sources et précision des appels d'outils à chaque modification de prompt.</span></li>
+        <li><i class="fa-solid fa-circle-check"></i><span>Tracer chaque exécution (latence, tokens, erreurs) pour détecter toute régression.</span></li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<script src="site-polish.js" defer></script>
+</body>
+</html>

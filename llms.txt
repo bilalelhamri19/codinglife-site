@@ -12,6 +12,7 @@ Coding Life (`https://codinglife1.vercel.app/`) is a static, zero-dependency lea
 - [Cheatsheets Hub](https://codinglife1.vercel.app/cheatsheets.html): 37 quick-reference syntax guides and CLI command snippets.
 - [Skills Quiz](https://codinglife1.vercel.app/quiz.html): 12 interactive technical quizzes with 120 questions and instant feedback.
 - [Engineering Blog](https://codinglife1.vercel.app/blog.html): 21 technical articles on architecture, clean code, careers, and developer mindset.
+- [Production AI Agents & Hybrid RAG](https://codinglife1.vercel.app/llm-agents-production.html): Tool calling, hybrid retrieval, memory isolation, and evaluation pipelines.
 - [Workshops & Projects](https://codinglife1.vercel.app/workshops.html): Hands-on guided project workshops.
 
 ## Interactive Developer Tools
