@@ -522,6 +522,10 @@
       <h1><i class="fa-solid fa-calculator" style="color: var(--cl-brand);"></i> آلة حاسبة علمية وبرمجية متطورة</h1>
       <p>منظومة حسابية متكاملة للمطورين والمهندسين والطلاب: العمليات الحسابية، الدوال المثلثية، التحويل بين الأنظمة العددية (HEX, DEC, BIN)، وحساب أبعاد الشاشة.</p>
     </div>
+    <div data-cl-lang="fr">
+      <h1><i class="fa-solid fa-calculator" style="color: var(--cl-brand);"></i> Calculatrice Scientifique &amp; Développeur</h1>
+      <p>Suite de calcul complète pour développeurs et ingénieurs : calcul scientifique, conversions HEX/DEC/BIN, opérations binaires et ratios d'écran.</p>
+    </div>
   </div>
 
   <div class="calc-main-grid">
@@ -535,16 +539,19 @@
           <i class="fa-solid fa-calculator"></i>
           <span data-cl-lang="en">Standard</span>
           <span data-cl-lang="ar">قياسية</span>
+          <span data-cl-lang="fr">Standard</span>
         </button>
         <button class="calc-tab-btn" id="tab-sci" onclick="switchCalcMode('scientific')">
           <i class="fa-solid fa-square-root-variable"></i>
           <span data-cl-lang="en">Scientific</span>
           <span data-cl-lang="ar">علمية</span>
+          <span data-cl-lang="fr">Scientifique</span>
         </button>
         <button class="calc-tab-btn" id="tab-aspect" onclick="switchCalcMode('aspect')">
           <i class="fa-solid fa-display"></i>
           <span data-cl-lang="en">Aspect Ratio</span>
           <span data-cl-lang="ar">الأبعاد</span>
+          <span data-cl-lang="fr">Format d'écran</span>
         </button>
       </div>
 
@@ -613,6 +620,7 @@
           <i class="fa-regular fa-keyboard"></i>
           <span data-cl-lang="en">Full keyboard support (0-9, + - * / Enter Backspace Esc)</span>
           <span data-cl-lang="ar">دعم كامل للوحة المفاتيح (0-9، العمليات، Enter، Backspace)</span>
+          <span data-cl-lang="fr">Prise en charge clavier complète (0-9, + - * / Entrée Retour Échap)</span>
         </div>
 
       </div>
@@ -627,12 +635,17 @@
           <h2 style="font-size: 1.15rem; margin-bottom: 8px;">حاسبة نسب أبعاد الشاشات والفيديو</h2>
           <p style="color: var(--cl-muted); font-size: 0.9rem; margin-bottom: 16px;">حساب دقيق لأبعاد البكسل ونسب العرض إلى الارتفاع للشاشات والمحتوى.</p>
         </div>
+        <div data-cl-lang="fr">
+          <h2 style="font-size: 1.15rem; margin-bottom: 8px;">Ratio d'Aspect Écran &amp; Vidéo</h2>
+          <p style="color: var(--cl-muted); font-size: 0.9rem; margin-bottom: 16px;">Calculez les dimensions exactes en pixels et ratios pour le design et la vidéo.</p>
+        </div>
 
         <div class="aspect-inputs">
           <div class="aspect-field">
             <label>
               <span data-cl-lang="en">Width (Pixels)</span>
               <span data-cl-lang="ar">العرض (بكسل)</span>
+              <span data-cl-lang="fr">Largeur (Pixels)</span>
             </label>
             <input type="number" id="aspectWidth" aria-label="Aspect ratio width" value="1920" oninput="calcAspectRatio()">
           </div>
@@ -640,6 +653,7 @@
             <label>
               <span data-cl-lang="en">Height (Pixels)</span>
               <span data-cl-lang="ar">الارتفاع (بكسل)</span>
+              <span data-cl-lang="fr">Hauteur (Pixels)</span>
             </label>
             <input type="number" id="aspectHeight" aria-label="Aspect ratio height" value="1080" oninput="calcAspectRatio()">
           </div>
@@ -659,6 +673,7 @@
           <div style="font-size: 0.85rem; color: var(--cl-muted); margin-bottom: 4px;">
             <span data-cl-lang="en">Simplified Ratio & Megapixels</span>
             <span data-cl-lang="ar">النسبة المبسطة والميغابكسل</span>
+            <span data-cl-lang="fr">Ratio Simplifié &amp; Mégapixels</span>
           </div>
           <div class="aspect-result-val" id="aspectResult">16 : 9 (2.07 MP)</div>
         </div>
@@ -675,6 +690,7 @@
           <i class="fa-solid fa-network-wired" style="color: var(--cl-brand);"></i>
           <span data-cl-lang="en">Developer Base Inspector</span>
           <span data-cl-lang="ar">المحول البرمجي للأنظمة العددية</span>
+          <span data-cl-lang="fr">Convertisseur de Bases Numériques</span>
         </div>
 
         <div class="base-row" onclick="copyValue(document.getElementById('base-hex').innerText, 'HEX')">
@@ -698,6 +714,7 @@
         <div style="margin-top: 14px; font-size: 0.85rem; font-weight: 700; color: var(--cl-muted);">
           <span data-cl-lang="en">Bitwise Operations</span>
           <span data-cl-lang="ar">العمليات الثنائية (Bitwise)</span>
+          <span data-cl-lang="fr">Opérations Binaires (Bitwise)</span>
         </div>
         <div class="bitwise-grid">
           <button class="btn-bit" onclick="appendToken(' & ')">AND (&)</button>
@@ -716,10 +733,12 @@
             <i class="fa-solid fa-clock-rotate-left" style="color: var(--cl-brand);"></i>
             <span data-cl-lang="en">History</span>
             <span data-cl-lang="ar">السجل</span>
+            <span data-cl-lang="fr">Historique</span>
           </div>
           <button onclick="clearHistory()" style="background: none; border: none; color: #ef4444; font-size: 0.8rem; cursor: pointer; font-weight: 700;">
             <span data-cl-lang="en">Clear</span>
             <span data-cl-lang="ar">مسح</span>
+            <span data-cl-lang="fr">Effacer</span>
           </button>
         </div>
 
@@ -727,6 +746,7 @@
           <div class="history-empty" id="history-empty-msg">
             <span data-cl-lang="en">No calculations yet</span>
             <span data-cl-lang="ar">لا توجد عمليات سابقة</span>
+            <span data-cl-lang="fr">Aucun calcul récent</span>
           </div>
         </div>
       </div>

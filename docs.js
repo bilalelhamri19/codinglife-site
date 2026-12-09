@@ -187,21 +187,22 @@
 
     const currentLang = localStorage.getItem('cl-lang') || localStorage.getItem('cl_lang') || 'en';
 
-    const courseHeader = document.querySelector('.course-header');
+    const courseHeaders = Array.from(document.querySelectorAll('.course-header'));
+    const courseHeader = courseHeaders[0] || null;
     let courseTitle = 'Course';
     let courseLead = '';
     let metaHtml = '';
     const langHeaders = [];
 
-    if (courseHeader) {
-      const h1 = courseHeader.querySelector(`[data-cl-lang="${currentLang}"] h1`) || courseHeader.querySelector('h1');
+    if (courseHeaders.length > 0) {
+      const h1 = document.querySelector(`.course-header[data-cl-lang="${currentLang}"] h1, .course-header [data-cl-lang="${currentLang}"] h1, .course-header h1`);
       if (h1) courseTitle = h1.textContent.trim();
-      const p = courseHeader.querySelector(`[data-cl-lang="${currentLang}"] p`) || courseHeader.querySelector('p');
+      const p = document.querySelector(`.course-header[data-cl-lang="${currentLang}"] p, .course-header [data-cl-lang="${currentLang}"] p, .course-header p`);
       if (p) courseLead = p.textContent.trim();
       const meta = courseHeader.querySelector('.course-meta');
       if (meta) metaHtml = meta.outerHTML;
       ['en', 'ar', 'fr'].forEach(l => {
-        const block = courseHeader.querySelector(`[data-cl-lang="${l}"]`);
+        const block = document.querySelector(`.course-header[data-cl-lang="${l}"], .course-header [data-cl-lang="${l}"]`);
         if (block) {
           const lh1 = block.querySelector('h1');
           const lp = block.querySelector('p');
@@ -216,9 +217,8 @@
       });
     }
 
-    // Hide old toc if exists
-    const oldToc = document.querySelector('.toc');
-    if (oldToc) oldToc.style.display = 'none';
+    // Hide old toc(s) if present
+    document.querySelectorAll('.toc').forEach(toc => { toc.style.display = 'none'; });
 
     // Collect lesson metadata
     const lessonsData = lessonCards.map((card, idx) => {

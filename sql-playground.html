@@ -449,10 +449,17 @@
     <p>اكتب ونفّذ استعلامات SQL الحقيقية مباشرة داخل المتصفح. تدرّب على SELECT و JOIN و GROUP BY والدوال التجميعية بدون أي تنصيب.</p>
   </div>
 
+  <!-- Header FR -->
+  <div class="sql-header" data-cl-lang="fr">
+    <div class="sql-badge"><i class="fa-solid fa-database"></i> Moteur Relationnel Live</div>
+    <h1>Playground SQL Interactif dans le Navigateur</h1>
+    <p>Écrivez et exécutez de vraies requêtes SQL instantanément : SELECT, JOIN, GROUP BY et agrégations sans aucune installation.</p>
+  </div>
+
   <!-- Quick Presets -->
   <div style="margin-bottom: 18px;">
     <div style="font-size: 0.8rem; font-weight: 700; color: var(--cl-muted); margin-bottom: 8px; text-transform: uppercase;">
-      <i class="fa-solid fa-wand-magic-sparkles"></i> <span data-cl-lang="en">Example Queries:</span><span data-cl-lang="ar">استعلامات جاهزة للتجربة:</span>
+      <i class="fa-solid fa-wand-magic-sparkles"></i> <span data-cl-lang="en">Example Queries:</span><span data-cl-lang="ar">استعلامات جاهزة للتجربة:</span><span data-cl-lang="fr">Exemples de requêtes :</span>
     </div>
     <div class="sql-presets">
       <button class="sql-preset-pill" data-query="SELECT * FROM users LIMIT 5;">
@@ -483,9 +490,9 @@ SELECT * FROM products ORDER BY id DESC LIMIT 3;">
     <!-- Left: Schema Explorer -->
     <div class="sql-panel">
       <div class="sql-panel-title">
-        <span><i class="fa-solid fa-table-cells"></i> <span data-cl-lang="en">Database Schema</span><span data-cl-lang="ar">جداول قاعدة البيانات</span></span>
+        <span><i class="fa-solid fa-table-cells"></i> <span data-cl-lang="en">Database Schema</span><span data-cl-lang="ar">جداول قاعدة البيانات</span><span data-cl-lang="fr">Schéma de la base</span></span>
         <button class="sql-export-btn" id="resetDbBtn" title="Reset tables to default initial data">
-          <i class="fa-solid fa-rotate-left"></i> <span data-cl-lang="en">Reset</span><span data-cl-lang="ar">إعادة ضبط</span>
+          <i class="fa-solid fa-rotate-left"></i> <span data-cl-lang="en">Reset</span><span data-cl-lang="ar">إعادة ضبط</span><span data-cl-lang="fr">Réinitialiser</span>
         </button>
       </div>
 
@@ -538,7 +545,7 @@ SELECT * FROM products ORDER BY id DESC LIMIT 3;">
       </div>
 
       <div style="font-size:0.78rem; color:var(--cl-muted); text-align:center; margin-top:12px;">
-        <i class="fa-solid fa-lightbulb" style="color:var(--cl-brand);"></i> <span data-cl-lang="en">Click table header to insert into editor</span><span data-cl-lang="ar">انقر على الجدول لإدراجه في المحرر</span>
+        <i class="fa-solid fa-lightbulb" style="color:var(--cl-brand);"></i> <span data-cl-lang="en">Click table header to insert into editor</span><span data-cl-lang="ar">انقر على الجدول لإدراجه في المحرر</span><span data-cl-lang="fr">Cliquez sur une table pour l'insérer dans l'éditeur</span>
       </div>
     </div>
 
@@ -555,19 +562,19 @@ SELECT * FROM products ORDER BY id DESC LIMIT 3;">
           </div>
           <div class="sql-toolbar-actions">
             <button class="sql-btn sql-btn-ghost" id="formatSqlBtn" title="Format SQL keywords">
-              <i class="fa-solid fa-align-left"></i> <span data-cl-lang="en">Format</span><span data-cl-lang="ar">تنسيق</span>
+              <i class="fa-solid fa-align-left"></i> <span data-cl-lang="en">Format</span><span data-cl-lang="ar">تنسيق</span><span data-cl-lang="fr">Formater</span>
             </button>
             <button class="sql-btn sql-btn-ghost" id="clearSqlBtn" title="Clear Query">
-              <i class="fa-solid fa-trash-can"></i> <span data-cl-lang="en">Clear</span><span data-cl-lang="ar">مسح</span>
+              <i class="fa-solid fa-trash-can"></i> <span data-cl-lang="en">Clear</span><span data-cl-lang="ar">مسح</span><span data-cl-lang="fr">Effacer</span>
             </button>
             <button class="sql-btn sql-btn-run" id="runSqlBtn">
-              <i class="fa-solid fa-play"></i> <span data-cl-lang="en">Run Query</span><span data-cl-lang="ar">تشغيل الاستعلام</span>
+              <i class="fa-solid fa-play"></i> <span data-cl-lang="en">Run Query</span><span data-cl-lang="ar">تشغيل الاستعلام</span><span data-cl-lang="fr">Exécuter</span>
             </button>
           </div>
         </div>
         <div class="sql-editor-body">
           <div class="sql-linenums" id="lineNumbers">1</div>
-          <textarea id="sqlInput" class="sql-textarea" spellcheck="false" placeholder="-- Enter your SQL query here
+          <textarea id="sqlInput" class="sql-textarea" aria-label="SQL query editor" spellcheck="false" placeholder="-- Enter your SQL query here
 SELECT * FROM users;"></textarea>
         </div>
       </div>

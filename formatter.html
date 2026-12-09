@@ -273,11 +273,14 @@
         <i class="fa-solid fa-code"></i>
         <span data-cl-lang="en">Developer Utility</span>
         <span data-cl-lang="ar">أداة المطورين</span>
+        <span data-cl-lang="fr">Utilitaire Développeur</span>
       </div>
       <h1 data-cl-lang="en">Code Formatter & Minifier</h1>
       <h1 data-cl-lang="ar">منسق وضواغط الأكواد البرمجية</h1>
+      <h1 data-cl-lang="fr">Formateur &amp; Minificateur de Code</h1>
       <p data-cl-lang="en">Beautify messy code, detect syntax errors, or compress for production. Works 100% locally in your browser for absolute privacy.</p>
       <p data-cl-lang="ar">تنسيق وتجميل الأكواد الملخبطة، فحص صحة التركيب (Syntax)، أو ضغط الملفات للإنتاج بسرعة وخصوصية تامة داخل متصفحك.</p>
+      <p data-cl-lang="fr">Embellissez votre code, détectez les erreurs de syntaxe ou minifiez pour la production. Traitement 100 % local dans votre navigateur.</p>
     </div>
 
     <!-- Toolbar -->
@@ -321,7 +324,7 @@
           <span><i class="fa-regular fa-file-code"></i> Input Code</span>
           <span id="inputCharCount">0 chars</span>
         </div>
-        <textarea id="rawInput" class="fmt-textarea" placeholder="Paste your raw, messy, or minified code here..." spellcheck="false"></textarea>
+        <textarea id="rawInput" class="fmt-textarea" aria-label="Raw code input" placeholder="Paste your raw, messy, or minified code here..." spellcheck="false"></textarea>
       </div>
 
       <!-- Output Pane -->
@@ -337,7 +340,7 @@
             </button>
           </div>
         </div>
-        <textarea id="cleanOutput" class="fmt-textarea" readonly placeholder="Output will appear here cleanly formatted or minified..." spellcheck="false"></textarea>
+        <textarea id="cleanOutput" class="fmt-textarea" aria-label="Formatted or minified code output" readonly placeholder="Output will appear here cleanly formatted or minified..." spellcheck="false"></textarea>
       </div>
     </div>
 
