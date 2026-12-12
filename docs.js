@@ -398,7 +398,6 @@
         <a href="playground.html" class="docs-breadcrumb-pill">Live Playground</a>
         <a href="cheatsheets.html" class="docs-breadcrumb-pill">Cheatsheets</a>
         <a href="blog.html" class="docs-breadcrumb-pill">Engineering Blog</a>
-        <a href="profile.html" class="docs-breadcrumb-pill">Developer Profile</a>
       </div>
     `;
     main.appendChild(relatedBar);

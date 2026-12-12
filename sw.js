@@ -1,5 +1,5 @@
 // Coding Life - Progressive Web App Service Worker
-const CACHE_NAME = 'codinglife-v22';
+const CACHE_NAME = 'codinglife-v23';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

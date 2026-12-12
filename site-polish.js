@@ -27,7 +27,6 @@
         workshops: "Workshops",
         quiz: "Skills Quiz",
         blog: "Blog",
-        profile: "Learner Profile",
         contactUs: "Contact Us",
         about: "About",
         privacy: "Privacy Policy",
@@ -65,7 +64,6 @@
         workshops: "ورشات العمل",
         quiz: "اختبارات المهارات",
         blog: "المدونة",
-        profile: "ملف المتعلم",
         contactUs: "تواصل معنا",
         about: "من نحن",
         privacy: "سياسة الخصوصية",
@@ -103,7 +101,6 @@
         workshops: "Ateliers",
         quiz: "Quiz de Compétences",
         blog: "Blog",
-        profile: "Profil Apprenant",
         contactUs: "Contactez-nous",
         about: "À propos",
         privacy: "Politique de Confidentialité",
@@ -220,7 +217,6 @@
     { t: "Code Formatter", t_ar: "منسق الأكواد", t_fr: "Formateur de code", d: "Beautify and minify JSON, HTML, CSS, JS.", d_ar: "تنسيق وضغط JSON و HTML و CSS و JS.", d_fr: "Embellir et minifier le code.", h: "formatter.html" },
     { t: "Typing Speed Test", t_ar: "اختبار سرعة الكتابة", t_fr: "Test de frappe", d: "Code typing WPM challenge.", d_ar: "تحدي سرعة كتابة الأكواد.", d_fr: "Défi de vitesse de frappe.", h: "typing-test.html" },
     { t: "Calculator", t_ar: "آلة حاسبة", t_fr: "Calculatrice", d: "Scientific and programmer calculator.", d_ar: "حاسبة علمية وبرمجية.", d_fr: "Calculatrice scientifique et dev.", h: "calculator.html" },
-    { t: "Learner Profile", t_ar: "ملف المتعلم", t_fr: "Profil apprenant", d: "Track your learning profile.", d_ar: "تتبع ملفك التعلمي.", d_fr: "Suivi de votre profil d'apprentissage.", h: "profile.html" },
     { t: "Courses Catalog", t_ar: "فهرس الدروس", t_fr: "Catalogue des cours", d: "All programming tracks.", d_ar: "دليل جميع الدروس البرمجية.", d_fr: "Tous les parcours de programmation.", h: "dorous-albarmaja.html" },
     { t: "Coding Roadmap", t_ar: "خارطة طريق البرمجة", t_fr: "Feuille de route", d: "What to learn and in which order.", d_ar: "ماذا تتعلم وبأي ترتيب.", d_fr: "Quoi apprendre et dans quel ordre.", h: "coding.html" },
     { t: "Productivity", t_ar: "الإنتاجية", t_fr: "Productivité", d: "Focus and deep work for developers.", d_ar: "التركيز والعمل العميق للمبرمجين.", d_fr: "Focus et deep work.", h: "productivity.html" },
@@ -547,7 +543,6 @@
           <a href="workshops.html">${tr.workshops}</a>
           <a href="tools.html">${t().nav.tools}</a>
           <a href="blog.html">${tr.blog}</a>
-          <a href="profile.html">${tr.profile}</a>
         </div>
         <div class="footer-links">
           <h2>${tr.support}</h2>
