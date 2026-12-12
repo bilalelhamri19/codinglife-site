@@ -286,9 +286,9 @@
     .faq-header h3 { margin: 0; font-size: 1.1rem; color: var(--cl-ink); font-weight: 700; }
     .faq-icon { color: #38bdf8; transition: transform 0.3s; font-size: 0.9rem; }
     .faq-body { max-height: 0; overflow: hidden; transition: max-height 0.35s ease-out, padding 0.35s ease; padding: 0 24px; color: #94a3b8; line-height: 1.8; }
-    .faq-item.active .faq-header { border-bottom: 1px solid rgba(255,255,255,0.05); }
-    .faq-item.active .faq-icon { transform: rotate(180deg); }
-    .faq-item.active .faq-body { max-height: 300px; padding: 18px 24px 24px; }
+    .faq-item.open .faq-header { border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .faq-item.open .faq-icon { transform: rotate(180deg); }
+    .faq-item.open .faq-body { max-height: 420px; padding: 18px 24px 24px; }
 
     /* Responsive */
     @media (max-width: 1024px) {
@@ -759,7 +759,7 @@
 
       <div class="faq-list">
         
-        <div class="faq-item active reveal">
+        <div class="faq-item open reveal">
           <div class="faq-header" onclick="toggleFaq(this)">
             <div data-cl-lang="en"><h3>Do I need a computer science degree to get hired?</h3></div>
             <div data-cl-lang="ar"><h3>واش خاصني ديبلوم جامعي باش نخدم كمبرمج؟</h3></div>
@@ -877,10 +877,10 @@ print(<span style="color: #f59e0b;">f'Welcome {dev.name} to Coding Life!'</span>
     // FAQ Accordion
     function toggleFaq(header) {
       const item = header.parentElement;
-      const wasActive = item.classList.contains('active');
-      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
-      if (!wasActive) {
-        item.classList.add('active');
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!wasOpen) {
+        item.classList.add('open');
       }
     }
   </script>
